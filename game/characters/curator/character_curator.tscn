@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://caemgqmcrnmqa"]
+
+[ext_resource type="Script" path="res://game/characters/curator/character_curator.gd" id="1_kratl"]
+
+[node name="CharacterCurator" type="Area2D" unique_id=938428950]
+script = ExtResource("1_kratl")
+script_name = "Curator"
+description = "Curator"
+cursor = 8
+interaction_polygon = PackedVector2Array()
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=490366]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=244700914]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=715828231]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=624925333]
+visible = false
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1176336287]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

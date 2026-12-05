@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bqi5dl74pl3xl"]
+
+[ext_resource type="Script" path="res://game/rooms/back_lab/hotspots/rock_saw/hotspot_rock_saw.gd" id="1_e0sca"]
+
+[node name="RockSaw" type="Area2D" unique_id=914815442]
+script = ExtResource("1_e0sca")
+script_name = "RockSaw"
+description = "Rock Saw"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=160257152]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bmyv6l5dmq7pn"]
+
+[ext_resource type="Script" path="res://game/inventory_items/penknife/inventory_item_penknife_state.gd" id="1_kd0jj"]
+
+[resource]
+resource_name = "Penknife"
+script = ExtResource("1_kd0jj")
+script_name = "Penknife"
+scene = "res://game/inventory_items/penknife/inventory_item_penknife.tscn"

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dbv4kdkfmn2pi"]
+
+[ext_resource type="Script" path="res://game/inventory_items/quartz/inventory_item_quartz_state.gd" id="1_5ykqb"]
+
+[resource]
+resource_name = "Quartz"
+script = ExtResource("1_5ykqb")
+script_name = "Quartz"
+scene = "res://game/inventory_items/quartz/inventory_item_quartz.tscn"

@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://c2e0akr5djhgu"]
+
+[ext_resource type="Script" path="res://game/rooms/grand_hall/room_grand_hall.gd" id="1_hgqs3"]
+[ext_resource type="PackedScene" uid="uid://crjxutghxjvjp" path="res://game/rooms/grand_hall/walkable_areas/floor/walkable_area_floor.tscn" id="2_stakw"]
+[ext_resource type="PackedScene" uid="uid://ci2ukrd7bjksb" path="res://game/rooms/grand_hall/hotspots/reception/hotspot_reception.tscn" id="3_btvkd"]
+[ext_resource type="PackedScene" uid="uid://cw7vmvlhj37bo" path="res://game/rooms/grand_hall/props/ichthyosaur/prop_ichthyosaur.tscn" id="3_ex7g1"]
+[ext_resource type="PackedScene" uid="uid://bog0ky6uolax8" path="res://game/rooms/grand_hall/hotspots/gift_shop/hotspot_gift_shop.tscn" id="4_dkc01"]
+[ext_resource type="PackedScene" uid="uid://cel8o3rkdaw0b" path="res://game/rooms/grand_hall/props/mohs_case/prop_mohs_case.tscn" id="4_evf3y"]
+[ext_resource type="PackedScene" uid="uid://0a7km0qsesvh" path="res://game/rooms/grand_hall/hotspots/geode/hotspot_geode.tscn" id="5_1frin"]
+[ext_resource type="PackedScene" uid="uid://knrpv35kg74u" path="res://game/rooms/grand_hall/props/shutter/prop_shutter.tscn" id="5_rngcu"]
+[ext_resource type="PackedScene" uid="uid://d33g6kh6paoua" path="res://game/rooms/grand_hall/hotspots/meteorite/hotspot_meteorite.tscn" id="6_0e4ld"]
+[ext_resource type="PackedScene" uid="uid://dvow2ivgfrqf0" path="res://game/rooms/grand_hall/props/crystal_milky/prop_crystal_milky.tscn" id="6_i2scq"]
+[ext_resource type="PackedScene" uid="uid://u0jrkcdaqiyj" path="res://game/rooms/grand_hall/props/crystal_purple/prop_crystal_purple.tscn" id="7_cibtr"]
+[ext_resource type="PackedScene" uid="uid://be08edmuuu453" path="res://game/rooms/grand_hall/hotspots/cafe/hotspot_cafe.tscn" id="7_qrqc2"]
+[ext_resource type="PackedScene" uid="uid://bgboea86vkmkb" path="res://game/rooms/grand_hall/props/crystal_clear/prop_crystal_clear.tscn" id="8_cgiac"]
+[ext_resource type="PackedScene" uid="uid://bobwetis016be" path="res://game/rooms/grand_hall/hotspots/plant_pot/hotspot_plant_pot.tscn" id="8_fra5n"]
+[ext_resource type="PackedScene" uid="uid://83knjal3xqbl" path="res://game/rooms/grand_hall/hotspots/lab_door/hotspot_lab_door.tscn" id="9_hwphg"]
+
+[node name="RoomGrandHall" type="Node2D" unique_id=1465627046]
+script = ExtResource("1_hgqs3")
+script_name = "GrandHall"
+width = 1280
+height = 720
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1020018783]
+
+[node name="Floor" parent="WalkableAreas" unique_id=479959348 instance=ExtResource("2_stakw")]
+position = Vector2(640, 360)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+
+[node name="Props" type="Node2D" parent="." unique_id=1092421744]
+
+[node name="Ichthyosaur" parent="Props" unique_id=1359862116 instance=ExtResource("3_ex7g1")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="MohsCase" parent="Props" unique_id=1988119925 instance=ExtResource("4_evf3y")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Shutter" parent="Props" unique_id=1930500902 instance=ExtResource("5_rngcu")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="CrystalMilky" parent="Props" unique_id=541349624 instance=ExtResource("6_i2scq")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="CrystalPurple" parent="Props" unique_id=1844739774 instance=ExtResource("7_cibtr")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="CrystalClear" parent="Props" unique_id=324510970 instance=ExtResource("8_cgiac")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1540494112]
+
+[node name="Reception" parent="Hotspots" unique_id=1970733569 instance=ExtResource("3_btvkd")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="GiftShop" parent="Hotspots" unique_id=974686462 instance=ExtResource("4_dkc01")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Geode" parent="Hotspots" unique_id=1302164385 instance=ExtResource("5_1frin")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Meteorite" parent="Hotspots" unique_id=1932232590 instance=ExtResource("6_0e4ld")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Cafe" parent="Hotspots" unique_id=125534994 instance=ExtResource("7_qrqc2")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="PlantPot" parent="Hotspots" unique_id=1895145421 instance=ExtResource("8_fra5n")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="LabDoor" parent="Hotspots" unique_id=692852298 instance=ExtResource("9_hwphg")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1281895950]
+
+[node name="Markers" type="Node2D" parent="." unique_id=476858432]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1016812861]

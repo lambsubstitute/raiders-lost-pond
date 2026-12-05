@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://bhxe5a1kcpjf2"]
+
+[ext_resource type="Script" path="res://game/rooms/back_lab/room_back_lab.gd" id="1_apypb"]
+[ext_resource type="PackedScene" uid="uid://cuoamuw2ujeim" path="res://game/rooms/back_lab/walkable_areas/floor/walkable_area_floor.tscn" id="2_suolo"]
+[ext_resource type="PackedScene" uid="uid://d3ss5gdg2lapv" path="res://game/rooms/back_lab/hotspots/hall_door/hotspot_hall_door.tscn" id="3_0pp3i"]
+[ext_resource type="PackedScene" uid="uid://xh5867mioj7x" path="res://game/rooms/back_lab/props/sniffer/prop_sniffer.tscn" id="3_qb3t2"]
+[ext_resource type="PackedScene" uid="uid://sbtw7nle4mwh" path="res://game/rooms/back_lab/hotspots/desk/hotspot_desk.tscn" id="4_i8q3u"]
+[ext_resource type="PackedScene" uid="uid://tt173tahtrtp" path="res://game/rooms/back_lab/props/tray_quartz/prop_tray_quartz.tscn" id="4_jeq03"]
+[ext_resource type="PackedScene" uid="uid://fcpeu2as51r8" path="res://game/rooms/back_lab/props/tray_spar/prop_tray_spar.tscn" id="5_8vrnk"]
+[ext_resource type="PackedScene" uid="uid://bd36538ghlpsw" path="res://game/rooms/back_lab/hotspots/microscope/hotspot_microscope.tscn" id="5_cyn85"]
+[ext_resource type="PackedScene" uid="uid://bqi5dl74pl3xl" path="res://game/rooms/back_lab/hotspots/rock_saw/hotspot_rock_saw.tscn" id="6_prvk5"]
+[ext_resource type="PackedScene" uid="uid://kiewyqd22s6k" path="res://game/rooms/back_lab/hotspots/seismograph/hotspot_seismograph.tscn" id="7_gysfi"]
+[ext_resource type="PackedScene" uid="uid://533irfpeag4u" path="res://game/rooms/back_lab/hotspots/globe/hotspot_globe.tscn" id="8_yrv6t"]
+
+[node name="RoomBackLab" type="Node2D" unique_id=1200411283]
+script = ExtResource("1_apypb")
+script_name = "BackLab"
+width = 1280
+height = 720
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=977084042]
+
+[node name="Floor" parent="WalkableAreas" unique_id=1243585173 instance=ExtResource("2_suolo")]
+position = Vector2(640, 360)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+
+[node name="Props" type="Node2D" parent="." unique_id=1673838747]
+
+[node name="Sniffer" parent="Props" unique_id=29043903 instance=ExtResource("3_qb3t2")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="TrayQuartz" parent="Props" unique_id=742532453 instance=ExtResource("4_jeq03")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="TraySpar" parent="Props" unique_id=956548137 instance=ExtResource("5_8vrnk")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=597848781]
+
+[node name="HallDoor" parent="Hotspots" unique_id=964728248 instance=ExtResource("3_0pp3i")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Desk" parent="Hotspots" unique_id=1789803484 instance=ExtResource("4_i8q3u")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Microscope" parent="Hotspots" unique_id=1356227214 instance=ExtResource("5_cyn85")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="RockSaw" parent="Hotspots" unique_id=914815442 instance=ExtResource("6_prvk5")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Seismograph" parent="Hotspots" unique_id=1380905296 instance=ExtResource("7_gysfi")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Globe" parent="Hotspots" unique_id=2083000647 instance=ExtResource("8_yrv6t")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Regions" type="Node2D" parent="." unique_id=223667163]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1392845027]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1497504892]

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bhuw5npj8vp33"]
+
+[ext_resource type="Script" path="res://game/inventory_items/crystal_purple/inventory_item_crystal_purple_state.gd" id="1_s0me7"]
+
+[resource]
+resource_name = "CrystalPurple"
+script = ExtResource("1_s0me7")
+script_name = "CrystalPurple"
+scene = "res://game/inventory_items/crystal_purple/inventory_item_crystal_purple.tscn"

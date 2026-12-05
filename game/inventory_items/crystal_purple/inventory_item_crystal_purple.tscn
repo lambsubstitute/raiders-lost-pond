@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cj3i6utdyoi0a"]
+
+[ext_resource type="Script" path="res://game/inventory_items/crystal_purple/inventory_item_crystal_purple.gd" id="1_gjy8x"]
+
+[node name="ItemCrystalPurple" type="TextureRect" unique_id=1953563916]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_gjy8x")
+script_name = "CrystalPurple"
+description = "Crystal Purple"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2107237943]

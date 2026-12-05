@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://fcpeu2as51r8"]
+
+[ext_resource type="Script" path="res://game/rooms/back_lab/props/tray_spar/prop_tray_spar.gd" id="1_4w42q"]
+
+[node name="TraySpar" type="Area2D" unique_id=956548137]
+script = ExtResource("1_4w42q")
+script_name = "TraySpar"
+description = "Tray Spar"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=106211937]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1703180127]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=327998267]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=2078623299]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

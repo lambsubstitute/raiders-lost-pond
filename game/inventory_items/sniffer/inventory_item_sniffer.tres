@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://0hx7adoegom8"]
+
+[ext_resource type="Script" path="res://game/inventory_items/sniffer/inventory_item_sniffer_state.gd" id="1_0yx8u"]
+
+[resource]
+resource_name = "Sniffer"
+script = ExtResource("1_0yx8u")
+script_name = "Sniffer"
+scene = "res://game/inventory_items/sniffer/inventory_item_sniffer.tscn"

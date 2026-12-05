@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dvow2ivgfrqf0"]
+
+[ext_resource type="Script" path="res://game/rooms/grand_hall/props/crystal_milky/prop_crystal_milky.gd" id="1_k8t5i"]
+
+[node name="CrystalMilky" type="Area2D" unique_id=541349624]
+script = ExtResource("1_k8t5i")
+script_name = "CrystalMilky"
+description = "Crystal Milky"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2099311750]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1590583889]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=94738741]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=540209347]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

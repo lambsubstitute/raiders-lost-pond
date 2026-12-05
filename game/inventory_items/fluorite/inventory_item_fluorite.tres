@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://cey81ra726y1c"]
+
+[ext_resource type="Script" path="res://game/inventory_items/fluorite/inventory_item_fluorite_state.gd" id="1_yqj36"]
+
+[resource]
+resource_name = "Fluorite"
+script = ExtResource("1_yqj36")
+script_name = "Fluorite"
+scene = "res://game/inventory_items/fluorite/inventory_item_fluorite.tscn"

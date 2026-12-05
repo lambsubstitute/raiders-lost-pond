@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bd36538ghlpsw"]
+
+[ext_resource type="Script" path="res://game/rooms/back_lab/hotspots/microscope/hotspot_microscope.gd" id="1_on6qg"]
+
+[node name="Microscope" type="Area2D" unique_id=1356227214]
+script = ExtResource("1_on6qg")
+script_name = "Microscope"
+description = "Microscope"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=529252116]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

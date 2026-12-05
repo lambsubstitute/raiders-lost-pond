@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://0a7km0qsesvh"]
+
+[ext_resource type="Script" path="res://game/rooms/grand_hall/hotspots/geode/hotspot_geode.gd" id="1_t35s5"]
+
+[node name="Geode" type="Area2D" unique_id=1302164385]
+script = ExtResource("1_t35s5")
+script_name = "Geode"
+description = "Geode"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2071856375]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

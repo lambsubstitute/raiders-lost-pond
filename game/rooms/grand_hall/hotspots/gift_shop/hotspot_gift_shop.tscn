@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bog0ky6uolax8"]
+
+[ext_resource type="Script" path="res://game/rooms/grand_hall/hotspots/gift_shop/hotspot_gift_shop.gd" id="1_lrfbn"]
+
+[node name="GiftShop" type="Area2D" unique_id=974686462]
+script = ExtResource("1_lrfbn")
+script_name = "GiftShop"
+description = "Gift Shop"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=704536073]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

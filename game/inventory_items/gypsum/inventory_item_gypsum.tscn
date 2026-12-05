@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dum3we5a72bvv"]
+
+[ext_resource type="Script" path="res://game/inventory_items/gypsum/inventory_item_gypsum.gd" id="1_pa0fj"]
+
+[node name="ItemGypsum" type="TextureRect" unique_id=633494318]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_pa0fj")
+script_name = "Gypsum"
+description = "Gypsum"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=898780148]

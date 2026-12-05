@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://fag4bo6pgern"]
+
+[ext_resource type="Script" path="res://game/characters/curator/character_curator_state.gd" id="1_2owaj"]
+
+[resource]
+resource_name = "Curator"
+script = ExtResource("1_2owaj")
+script_name = "Curator"
+scene = "res://game/characters/curator/character_curator.tscn"

@@ -12,10 +12,22 @@ const ROOMS := {
 		"hotspots": ["Pond", "Erratic", "CoreRig", "Sign", "Reeds"],
 		"props": ["Pebble", "Bucket"],
 	},
+	"GrandHall": {
+		"main": false,
+		"hotspots": ["Reception", "GiftShop", "Geode", "Meteorite", "Cafe", "PlantPot", "LabDoor"],
+		"props": ["Ichthyosaur", "MohsCase", "Shutter", "CrystalMilky", "CrystalPurple", "CrystalClear"],
+	},
+	"BackLab": {
+		"main": false,
+		"hotspots": ["HallDoor", "Desk", "Microscope", "RockSaw", "Seismograph", "Globe"],
+		"props": ["Sniffer", "TrayQuartz", "TraySpar"],
+	},
 }
-const CHARACTERS := {"Beth": true, "Bertie": false, "President": false, "Aide": false}
+const CHARACTERS := {"Beth": true, "Bertie": false, "President": false, "Aide": false, "Curator": false}
 const ITEMS := [
 	"RockHammer", "HandLens", "StreakPlate", "Apple", "Bucket", "BucketOfWater", "Pebble",
+	"Coin", "Penknife", "CrystalMilky", "CrystalPurple", "CrystalClear", "Gypsum", "Fluorite", "Quartz",
+	"QuartzPoint", "Sniffer",
 ]
 const PopochiuGuiTemplatesHelper = preload(
 	"res://addons/popochiu/editor/helpers/popochiu_gui_templates_helper.gd"

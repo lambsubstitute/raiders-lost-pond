@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://sbtw7nle4mwh"]
+
+[ext_resource type="Script" path="res://game/rooms/back_lab/hotspots/desk/hotspot_desk.gd" id="1_0ht6y"]
+
+[node name="Desk" type="Area2D" unique_id=1789803484]
+script = ExtResource("1_0ht6y")
+script_name = "Desk"
+description = "Desk"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=357505143]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

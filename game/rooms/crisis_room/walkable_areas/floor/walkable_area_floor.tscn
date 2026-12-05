@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bpamnb614l8kc"]
 
-[ext_resource type="Script" path="res://game/rooms/crisis_room/walkable_areas/floor/walkable_area_floor.gd" id="1_kwb5f"]
+[ext_resource type="Script" uid="uid://cxijci04b7uyu" path="res://game/rooms/crisis_room/walkable_areas/floor/walkable_area_floor.gd" id="1_kwb5f"]
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_bc3qa"]
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_kwb5f"]
+vertices = PackedVector2Array(1270, 678, 10, 678, 10, 554, 1270, 554)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(10, 554, 1270, 554, 1270, 678, 10, 678)])
-vertices = PackedVector2Array(10, 554, 1270, 554, 1270, 678, 10, 678)
-polygons = [PackedInt32Array(0, 1, 2, 3)]
 agent_radius = 0.0
 
 [node name="Floor" type="Node2D" unique_id=865645809]
@@ -16,4 +16,4 @@ interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 554, 127
 
 [node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=606793462]
 modulate = Color(0, 1, 0, 1)
-navigation_polygon = SubResource("NavigationPolygon_bc3qa")
+navigation_polygon = SubResource("NavigationPolygon_kwb5f")

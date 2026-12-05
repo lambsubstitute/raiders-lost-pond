@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://wv3gw1jfmmo2"]
+
+[ext_resource type="Script" path="res://game/inventory_items/penknife/inventory_item_penknife.gd" id="1_ny87n"]
+
+[node name="ItemPenknife" type="TextureRect" unique_id=2097315423]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_ny87n")
+script_name = "Penknife"
+description = "Penknife"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=529456474]

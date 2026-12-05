@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://xh5867mioj7x"]
+
+[ext_resource type="Script" path="res://game/rooms/back_lab/props/sniffer/prop_sniffer.gd" id="1_3iekl"]
+
+[node name="Sniffer" type="Area2D" unique_id=29043903]
+script = ExtResource("1_3iekl")
+script_name = "Sniffer"
+description = "Sniffer"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=66074475]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=754097497]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=59660667]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=482916007]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

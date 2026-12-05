@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bihurvyb2e1xx"]
+
+[ext_resource type="Script" path="res://game/inventory_items/fluorite/inventory_item_fluorite.gd" id="1_0ip14"]
+
+[node name="ItemFluorite" type="TextureRect" unique_id=273880611]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_0ip14")
+script_name = "Fluorite"
+description = "Fluorite"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1676481730]

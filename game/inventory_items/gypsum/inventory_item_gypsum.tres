@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bdgc62f3u4awj"]
+
+[ext_resource type="Script" path="res://game/inventory_items/gypsum/inventory_item_gypsum_state.gd" id="1_8lu8i"]
+
+[resource]
+resource_name = "Gypsum"
+script = ExtResource("1_8lu8i")
+script_name = "Gypsum"
+scene = "res://game/inventory_items/gypsum/inventory_item_gypsum.tscn"

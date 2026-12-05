@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://cel8o3rkdaw0b"]
+
+[ext_resource type="Script" path="res://game/rooms/grand_hall/props/mohs_case/prop_mohs_case.gd" id="1_fldxk"]
+
+[node name="MohsCase" type="Area2D" unique_id=1988119925]
+script = ExtResource("1_fldxk")
+script_name = "MohsCase"
+description = "Mohs Case"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1304983760]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=136605534]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=500580454]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=977859051]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

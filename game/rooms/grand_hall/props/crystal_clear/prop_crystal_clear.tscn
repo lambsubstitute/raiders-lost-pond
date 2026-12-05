@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bgboea86vkmkb"]
+
+[ext_resource type="Script" path="res://game/rooms/grand_hall/props/crystal_clear/prop_crystal_clear.gd" id="1_61s4s"]
+
+[node name="CrystalClear" type="Area2D" unique_id=324510970]
+script = ExtResource("1_61s4s")
+script_name = "CrystalClear"
+description = "Crystal Clear"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1951111757]
+texture_filter = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=417290252]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=452549245]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1510071219]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

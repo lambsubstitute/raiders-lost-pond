@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bobwetis016be"]
+
+[ext_resource type="Script" path="res://game/rooms/grand_hall/hotspots/plant_pot/hotspot_plant_pot.gd" id="1_3k38m"]
+
+[node name="PlantPot" type="Area2D" unique_id=1895145421]
+script = ExtResource("1_3k38m")
+script_name = "PlantPot"
+description = "Plant Pot"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1697190193]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
