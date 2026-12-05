@@ -18,8 +18,10 @@ func _on_room_entered() -> void:
 	_sync_props()
 
 
+# A loaded save gets this instead of _on_room_transition_finished.
 func _on_restore_from_savegame() -> void:
 	_sync_props()
+	await _resume_story()
 
 
 func _sync_props() -> void:
@@ -33,6 +35,11 @@ func _sync_props() -> void:
 func _on_room_transition_finished() -> void:
 	if Engine.is_editor_hint():
 		return
+	await _resume_story()
+
+
+## Picks the story up from wherever Globals say it is.
+func _resume_story() -> void:
 	if Globals.slice_done:
 		await show_end_card()
 	elif Globals.streak_done:

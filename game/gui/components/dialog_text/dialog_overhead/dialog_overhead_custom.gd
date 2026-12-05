@@ -11,6 +11,8 @@ const BORDER := 4.0
 
 var _style := StyleBoxFlat.new()
 var _speaker_pos := Vector2.ZERO
+var _text_size := Vector2.ZERO  # measured by text_size(); the label can get reset, this can't
+var _bbcode := RegEx.create_from_string("\\[[^\\]]*\\]")
 
 
 func _ready() -> void:
@@ -43,16 +45,38 @@ func _show_dialogue(chr: PopochiuCharacter, msg := "") -> void:
 	text_show_started.emit()
 
 
+# Popochiu measures the text with a Label, whose theme font is smaller than the speech font, so
+# lines wrapped that the bubble didn't allow for. Measure with the speech font itself.
 func _modify_size(msg: String, target_position: Vector2) -> void:
-	await super(msg, target_position)
+	await get_tree().process_frame
 	_speaker_pos = target_position
-	# lift the text so the bubble and its tail sit above the speaker's head, not on it
 	var lbl := rich_text_label
+	_text_size = text_size(msg)
+	lbl.size = _text_size
+	# centred on the speaker, with the bubble and its tail above their head, not on it
+	lbl.position = Vector2(target_position.x - lbl.size.x / 2.0, target_position.y - lbl.size.y)
 	lbl.position.y -= PAD.y + TAIL
 	lbl.position.y = maxf(lbl.position.y, PAD.y + 4.0)
 	lbl.position.x = clampf(lbl.position.x, PAD.x + 4.0,
 		_x_limit - PAD.x - 4.0 - lbl.size.x - continue_icon_size.x)
 	queue_redraw()
+
+
+## The size the speech text needs: one line if it fits in wrap_width, otherwise wrapped to it.
+func text_size(msg: String) -> Vector2:
+	var font := rich_text_label.get_theme_font(&"normal_font")
+	var fs := rich_text_label.get_theme_font_size(&"normal_font_size")
+	var plain := _bbcode.sub(msg, "", true)
+	var one := font.get_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, -1, fs)
+	if one.x <= wrap_width:
+		return Vector2(ceilf(one.x) + 6.0, font.get_height(fs))
+	var multi := font.get_multiline_string_size(plain, HORIZONTAL_ALIGNMENT_LEFT, wrap_width, fs)
+	return Vector2(ceilf(multi.x) + 6.0, multi.y)
+
+
+func _append_text(msg: String, props: Dictionary) -> void:
+	super(msg, props)
+	rich_text_label.size = _text_size
 
 
 func _set_default_size() -> void:
@@ -62,7 +86,8 @@ func _set_default_size() -> void:
 
 func _bubble_rect() -> Rect2:
 	var lbl := rich_text_label
-	return Rect2(lbl.position - PAD, lbl.size + PAD * 2.0 + Vector2(continue_icon_size.x, 0))
+	var text := Vector2(_text_size.x, maxf(_text_size.y, lbl.get_content_height()))
+	return Rect2(lbl.position - PAD, text + PAD * 2.0 + Vector2(continue_icon_size.x, 0))
 
 
 # This Control draws before its children, so the bubble ends up behind the text.
