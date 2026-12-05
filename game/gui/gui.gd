@@ -88,3 +88,20 @@ func _get_cursor_name() -> String:
 
 
 #endregion
+
+
+#region Raiders of the Lost Pond ##################################################################
+# Autosave is silent: no "Game saved" box after every puzzle step.
+func _on_game_saved() -> void:
+	pass
+
+
+# Carrying on from the title drops straight back in: no "Game loaded" box to click away.
+func _on_game_loaded(_loaded_game: Dictionary) -> void:
+	# Wait a frame: Popochiu starts awaiting this signal right after emitting game_loaded, so an
+	# immediate emit is missed and the room never becomes active.
+	await get_tree().process_frame
+	PopochiuUtils.g.load_feedback_finished.emit()
+
+
+#endregion

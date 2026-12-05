@@ -1,5 +1,5 @@
 @tool
-extends PopochiuRoom
+extends GameRoom
 ## Title screen. One big button: Start, or Carry on when there's an autosave (plus a small
 ## Start again).
 
@@ -59,6 +59,10 @@ func _button(label: String, cb: Callable, font_size: int) -> Button:
 
 ## carry_on: load the autosave. Otherwise a fresh game from the cold open.
 func start_game(carry_on := false) -> void:
+	# The buttons show before the title has finished fading in, and Popochiu ignores room changes
+	# until it has: wait, or an early click does nothing.
+	while not E.in_room:
+		await get_tree().process_frame
 	if carry_on and E.has_save():
 		E.load_game(Globals.SAVE_SLOT)
 	else:

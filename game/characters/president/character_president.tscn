@@ -7,6 +7,7 @@
 script = ExtResource("1_3btkk")
 script_name = "President"
 cursor = 8
+text_color = Color(0.65, 0.82, 1, 1)
 interaction_polygon = PackedVector2Array()
 description = "Prime President"
 flips_when = 2

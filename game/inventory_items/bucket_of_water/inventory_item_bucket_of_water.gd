@@ -6,7 +6,7 @@ var state: Data = load("res://game/inventory_items/bucket_of_water/inventory_ite
 
 
 func _on_click() -> void:
-	E.command_fallback()
+	set_active()  # pick it up as the cursor; then click what to use it on
 
 
 func _on_right_click() -> void:

@@ -7,6 +7,7 @@
 script = ExtResource("1_v6elg")
 script_name = "Bertie"
 cursor = 8
+text_color = Color(0.6, 1, 0.65, 1)
 interaction_polygon = PackedVector2Array()
 description = "Bertie"
 flips_when = 2

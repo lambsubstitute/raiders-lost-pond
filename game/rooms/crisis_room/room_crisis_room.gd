@@ -1,5 +1,5 @@
 @tool
-extends PopochiuRoom
+extends GameRoom
 ## Cold open: the Prime President of Earth needs a geologist, stat. A cutscene with no player;
 ## it ends by cutting to Beth's kettle pond.
 
@@ -16,14 +16,16 @@ func _on_room_entered() -> void:
 	C.President.face_left()
 	C.Aide.face_right()
 	_alarm = ColorRect.new()
-	_alarm.color = Color(1, 0.15, 0.1, 0.0)
+	_alarm.color = Color(1, 0.15, 0.1, 0.3)
+	_alarm.modulate.a = 0.0
+	_alarm.z_index = 5
 	_alarm.position = MAP_RECT.position
 	_alarm.size = MAP_RECT.size
 	_alarm.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_alarm)
 	var tw := create_tween().set_loops()
-	tw.tween_property(_alarm, "color:a", 0.28, 0.5)
-	tw.tween_property(_alarm, "color:a", 0.0, 0.5)
+	tw.tween_property(_alarm, "modulate:a", 1.0, 0.5)
+	tw.tween_property(_alarm, "modulate:a", 0.0, 0.5)
 
 
 func _on_room_transition_finished() -> void:

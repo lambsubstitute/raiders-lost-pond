@@ -43,11 +43,11 @@ enabled=PackedStringArray("res://addons/popochiu/editor/gizmos/plugin.cfg", "res
 
 locale/translations_pot_files=PackedStringArray("res://game/characters/beth/character_beth.gd", "res://game/characters/bertie/character_bertie.gd", "res://game/characters/president/character_president.gd", "res://game/characters/aide/character_aide.gd", "res://game/inventory_items/rock_hammer/inventory_item_rock_hammer.gd", "res://game/inventory_items/hand_lens/inventory_item_hand_lens.gd", "res://game/inventory_items/streak_plate/inventory_item_streak_plate.gd", "res://game/inventory_items/apple/inventory_item_apple.gd", "res://game/inventory_items/bucket/inventory_item_bucket.gd", "res://game/inventory_items/bucket_of_water/inventory_item_bucket_of_water.gd", "res://game/inventory_items/pebble/inventory_item_pebble.gd", "res://game/rooms/title/room_title.gd", "res://game/rooms/title/hotspots/start/hotspot_start.gd", "res://game/rooms/crisis_room/room_crisis_room.gd", "res://game/rooms/crisis_room/hotspots/world_map/hotspot_world_map.gd", "res://game/rooms/kettle_pond/room_kettle_pond.gd", "res://game/rooms/kettle_pond/hotspots/pond/hotspot_pond.gd", "res://game/rooms/kettle_pond/hotspots/erratic/hotspot_erratic.gd", "res://game/rooms/kettle_pond/hotspots/core_rig/hotspot_core_rig.gd", "res://game/rooms/kettle_pond/hotspots/sign/hotspot_sign.gd", "res://game/rooms/kettle_pond/hotspots/reeds/hotspot_reeds.gd", "res://game/rooms/kettle_pond/props/pebble/prop_pebble.gd", "res://game/rooms/kettle_pond/props/bucket/prop_bucket.gd")
 
+[popochiu]
+
+dialogs/text_speed=0.03
+
 [rendering]
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
-
-[popochiu]
-
-dialogs/text_speed=0.03

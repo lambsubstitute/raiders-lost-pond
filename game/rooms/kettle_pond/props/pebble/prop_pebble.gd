@@ -105,6 +105,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 				return
 			await C.player.walk_to_clicked()
 			await C.player.face_clicked()
+			G.block()
 			await C.player.say("Sorry about this, little rock...")
 			_busy = true
 			var tw := create_tween()
@@ -118,6 +119,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			_busy = false
 			await C.player.say("It's stopped! The cold slows it right down. Interesting...")
 			await C.Bertie.say("It looks grumpy.")
+			G.unblock()
 			Globals.autosave()
 		"Bucket":
 			await C.player.say("An empty bucket won't calm it down. Something cold might, though.")

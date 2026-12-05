@@ -41,3 +41,4 @@ func run() -> void:
 	await use(I.Pebble, I.StreakPlate)
 	check(Globals.streak_done, "streak test done")
 	check(Globals.slice_done, "the President phones; slice complete")
+	check(not G.is_blocked, "the GUI is not left blocked after the cutscenes")

@@ -1,5 +1,5 @@
 @tool
-extends PopochiuRoom
+extends GameRoom
 ## Beth's kettle pond: the tutorial. Catch the hopping pebble, streak-test it, take the call.
 
 const Data := preload('room_kettle_pond_state.gd')
@@ -35,11 +35,16 @@ func _on_room_transition_finished() -> void:
 		return
 	if Globals.slice_done:
 		await show_end_card()
+	elif Globals.streak_done:
+		# saved after the streak test but before the call finished: ring again
+		G.block()
+		await phone_call()
 	elif not Globals.intro_seen:
 		await play_intro()
 
 
 func play_intro() -> void:
+	G.block()
 	for it in ["RockHammer", "HandLens", "StreakPlate", "Apple"]:
 		if not I.is_item_in_inventory(it):
 			I.get_item_instance(it).add(1)
@@ -54,6 +59,7 @@ func play_intro() -> void:
 	await C.player.face_right()
 	await C.player.say("...That pebble just hopped.")
 	await G.show_system_text("Click on things to look at them and use them. Stuck? Click Bertie for a hint.")
+	G.unblock()
 	Globals.intro_seen = true
 	Globals.autosave()
 
@@ -66,6 +72,7 @@ func streak_test() -> void:
 	if Globals.streak_done:
 		await C.player.say("Rainbow glitter again. Still impossible.")
 		return
+	G.block()
 	await C.player.say("Streak test. Scrape the rock across unglazed porcelain and look at the colour of its powder.")
 	await C.player.say("Granite shouldn't leave much of a streak at all. It's too hard. So...")
 	await E.wait(0.5)
@@ -92,6 +99,7 @@ func phone_call() -> void:
 	Globals.slice_done = true
 	Globals.autosave()
 	await show_end_card()
+	G.unblock()
 
 
 func show_end_card() -> void:

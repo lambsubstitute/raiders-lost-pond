@@ -202,6 +202,7 @@ centered = false
 
 [node name="SimpleClickBarHighRes" type="Control" parent="." unique_id=2018019772 groups=["popochiu_gui_component"] instance=ExtResource("4_qnvga")]
 unique_name_in_owner = true
+always_visible = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
