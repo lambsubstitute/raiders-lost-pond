@@ -1,13 +1,15 @@
 [gd_scene format=3 uid="uid://co506idkbfvyf"]
 
 [ext_resource type="Script" path="res://game/characters/bertie/character_bertie.gd" id="1_v6elg"]
+[ext_resource type="Texture2D" path="res://game/characters/bertie/bertie.png" id="2_sheet"]
 
 [node name="CharacterBertie" type="Area2D" unique_id=766413802]
 script = ExtResource("1_v6elg")
 script_name = "Bertie"
-description = "Bertie"
 cursor = 8
 interaction_polygon = PackedVector2Array()
+description = "Bertie"
+flips_when = 2
 
 [node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=1305881233]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -15,6 +17,9 @@ polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1169202275]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1633460972]
+texture = ExtResource("2_sheet")
+hframes = 10
+offset = Vector2(0, -80.0)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=453099561]
 visible = false

@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dmsrgmk0gcv0o"]
 
 [ext_resource type="Script" path="res://game/inventory_items/apple/inventory_item_apple.gd" id="1_nihpl"]
+[ext_resource type="Texture2D" path="res://game/inventory_items/apple/apple.png" id="2_icon"]
 
 [node name="ItemApple" type="TextureRect" unique_id=1984271450]
-texture_filter = 1
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 0
@@ -11,5 +11,6 @@ stretch_mode = 5
 script = ExtResource("1_nihpl")
 script_name = "Apple"
 description = "Apple"
+texture = ExtResource("2_icon")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=322174557]

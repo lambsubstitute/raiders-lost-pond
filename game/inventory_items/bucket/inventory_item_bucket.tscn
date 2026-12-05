@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bfhmuy8g5urvn"]
 
 [ext_resource type="Script" path="res://game/inventory_items/bucket/inventory_item_bucket.gd" id="1_k5u8u"]
+[ext_resource type="Texture2D" path="res://game/inventory_items/bucket/bucket.png" id="2_icon"]
 
 [node name="ItemBucket" type="TextureRect" unique_id=1480212887]
-texture_filter = 1
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 0
@@ -11,5 +11,6 @@ stretch_mode = 5
 script = ExtResource("1_k5u8u")
 script_name = "Bucket"
 description = "Bucket"
+texture = ExtResource("2_icon")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2145896126]

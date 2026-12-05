@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dn4cusrkypc4u"]
 
 [ext_resource type="Script" path="res://game/rooms/kettle_pond/props/pebble/prop_pebble.gd" id="1_06ich"]
+[ext_resource type="Texture2D" path="res://game/rooms/kettle_pond/props/pebble/pebble.png" id="2_tex"]
 
 [node name="Pebble" type="Area2D" unique_id=2021921678]
 script = ExtResource("1_06ich")
@@ -10,14 +11,16 @@ cursor = 1
 interaction_polygon = PackedVector2Array()
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=266888849]
-texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 2
+offset = Vector2(0, -45.0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1417489562]
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2111338756]
 visible = false
 modulate = Color(1, 1, 0, 1)
-polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+polygon = PackedVector2Array(-45, -90, 45, -90, 45, 0, -45, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1340105745]
 visible = false

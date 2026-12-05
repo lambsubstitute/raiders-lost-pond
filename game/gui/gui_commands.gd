@@ -1,30 +1,25 @@
-# @popochiu-docs-ignore-class
 extends SimpleClickCommands
+## Friendlier fallbacks: Beth says something instead of a system message.
 
 
-# Called when `E.command_fallback()` is triggered.
-# By default this checks whether the clicked object is a `PopochiuClickable` or
-# a `PopochiuInventoryItem` and invokes the corresponding method based on the
-# object type and mouse button.
 func fallback() -> void:
 	super()
 
 
-# Called when the player left-clicks a `PopochiuClickable`.
 func click_clickable() -> void:
-	super()
+	if I.active:
+		await C.player.say("That won't help there.")
+	else:
+		await C.player.say("Nothing to do there.")
 
 
-# Called when the player right-clicks a `PopochiuClickable`.
 func right_click_clickable() -> void:
-	super()
+	await C.player.say("Nothing special.")
 
 
-# Called when the player left-clicks a `PopochiuInventoryItem`.
 func click_inventory_item() -> void:
 	super()
 
 
-# Called when the player right-clicks a `PopochiuInventoryItem`.
 func right_click_inventory_item() -> void:
-	super()
+	await C.player.say("Just what it looks like.")

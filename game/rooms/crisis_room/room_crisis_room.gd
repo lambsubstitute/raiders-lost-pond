@@ -1,44 +1,53 @@
-# @popochiu-docs-ignore-class
 @tool
 extends PopochiuRoom
+## Cold open: the Prime President of Earth needs a geologist, stat. A cutscene with no player;
+## it ends by cutting to Beth's kettle pond.
 
 const Data := preload('room_crisis_room_state.gd')
+const MAP_RECT := Rect2(367, 77, 546, 304)  # art/renders/crisis_room.json, WorldMap
 
 var state: Data = load("res://game/rooms/crisis_room/room_crisis_room.tres")
+var _alarm: ColorRect
 
 
-#region Virtual ####################################################################################
-# Called when Popochiu loads the room. At this point the room is in the scene tree but not yet
-# visible.
-# Add any code you want to setup the stage before the room is shown to the player (e.g. setting
-# character position and facing direction, active walkable area, props visibility, etc.).
 func _on_room_entered() -> void:
-	pass
+	if Engine.is_editor_hint():
+		return
+	C.President.face_left()
+	C.Aide.face_right()
+	_alarm = ColorRect.new()
+	_alarm.color = Color(1, 0.15, 0.1, 0.0)
+	_alarm.position = MAP_RECT.position
+	_alarm.size = MAP_RECT.size
+	_alarm.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_alarm)
+	var tw := create_tween().set_loops()
+	tw.tween_property(_alarm, "color:a", 0.28, 0.5)
+	tw.tween_property(_alarm, "color:a", 0.0, 0.5)
 
 
-# Called after the room transition completes; the room is now visible.
-# Implement this to start cutscenes, play sounds, etc.
-# NOTE: this is NOT called when loading a saved game. Use [_on_restore_from_savegame] for that.
 func _on_room_transition_finished() -> void:
-	# You can use await E.queue([]) to run a sequence of actions here.
-	pass
+	if Engine.is_editor_hint():
+		return
+	await play_cold_open()
 
 
-# Called before Popochiu unloads the room.
-# At this point the screen is black, processing is disabled, and characters
-# have been removed from the $Characters node.
-# Implement cleanup code, handle custom data or states before leaving the room, etc. if needed.
-func _on_room_exited() -> void:
-	pass
-
-
-# Called after loading a saved game. The state of the room and all its objects is
-# completely restored at this point. Use this to resume ongoing events,
-# re-establish connections, or restart ambient audio.
-# NOTE: `_on_room_transition_finished()` is NOT called when loading a savegame.
-# If you need to run its code when loading a savegame, you can call it explicitly from this method.
-func _on_restore_from_savegame() -> void:
-	pass
-
-
-#endregion
+func play_cold_open() -> void:
+	await E.wait(0.6)
+	await C.Aide.say("Mr Prime President! Rocks are hopping in forty-seven countries!")
+	await C.President.say("Hopping?")
+	await C.Aide.say("Boulders rolling uphill. Pebbles doing the conga. A mountain in Peru has gone for a walk.")
+	await C.President.say("Who could do such a thing?")
+	await C.Aide.say("The scientists say something about... neutrinos?")
+	await C.President.face_right()
+	await C.President.say("Neutrinos. Of course. ...What's a neutrino?")
+	await C.Aide.say("Nobody's sure, sir. But it's definitely a rock problem.")
+	await C.President.face_left()
+	await C.President.say("Then get me a geologist, STAT!")
+	await C.Aide.say("Which geologist, sir?")
+	await C.President.say("The best one there is! Someone who knows rocks, ice AND mud!")
+	await C.Aide.say("There's only one, sir. Dr Beth. She studies glacial ponds.")
+	await C.President.say("Ponds?! ...Perfect. Find her.")
+	await E.wait(0.4)
+	await G.show_system_text("Meanwhile, at a kettle hole in the English countryside...")
+	R.goto_room("KettlePond")

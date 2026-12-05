@@ -3,29 +3,48 @@
 [ext_resource type="Script" path="res://game/rooms/crisis_room/room_crisis_room.gd" id="1_0hxy3"]
 [ext_resource type="PackedScene" uid="uid://bpamnb614l8kc" path="res://game/rooms/crisis_room/walkable_areas/floor/walkable_area_floor.tscn" id="2_qrn6l"]
 [ext_resource type="PackedScene" uid="uid://dhcwvwxkmelou" path="res://game/rooms/crisis_room/hotspots/world_map/hotspot_world_map.tscn" id="3_1uqr3"]
+[ext_resource type="Texture2D" path="res://game/rooms/crisis_room/props/bg_crisis_room.png" id="4_bg"]
+[ext_resource type="PackedScene" path="res://game/characters/president/character_president.tscn" id="5_president"]
+[ext_resource type="PackedScene" path="res://game/characters/aide/character_aide.tscn" id="6_aide"]
 
 [node name="RoomCrisisRoom" type="Node2D" unique_id=554091177]
 script = ExtResource("1_0hxy3")
 script_name = "CrisisRoom"
 width = 1280
 height = 720
+has_player = false
+hide_gui = true
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("4_bg")
+centered = false
 
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=246065342]
 
 [node name="Floor" parent="WalkableAreas" unique_id=865645809 instance=ExtResource("2_qrn6l")]
-position = Vector2(640, 360)
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+position = Vector2(0, 0)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 554, 1270, 554, 1270, 678, 10, 678)])
 
 [node name="Props" type="Node2D" parent="." unique_id=1627649934]
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1195880578]
 
 [node name="WorldMap" parent="Hotspots" unique_id=1132460095 instance=ExtResource("3_1uqr3")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "World map"
+baseline = 381
+walk_to_point = Vector2(640, 566)
+interaction_polygon = PackedVector2Array(367, 77, 913, 77, 913, 381, 367, 381)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1239905422]
 
 [node name="Markers" type="Node2D" parent="." unique_id=1806311265]
 
 [node name="Characters" type="Node2D" parent="." unique_id=1956730922]
+
+[node name="CharacterPresident" parent="Characters" instance=ExtResource("5_president")]
+position = Vector2(864, 561)
+
+[node name="CharacterAide" parent="Characters" instance=ExtResource("6_aide")]
+position = Vector2(386, 577)

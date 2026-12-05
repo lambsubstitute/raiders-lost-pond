@@ -1,91 +1,133 @@
-# @popochiu-docs-ignore-class
 @tool
 extends PopochiuProp
-# You can use `E.queue([])` in any of the methods in this script to trigger a sequence of events.
-# Use `await E.queue([])` to pause execution until the sequence completes.
+## The neutrino-mutated pebble. Fizzes and hops about near the path until icy pond water calms
+## it; then Beth can bag it. Frame 0 fizzing, frame 1 calm (tools/sprites.py).
+
+const HOP_RANGE := Rect2(760, 500, 300, 40)  # where it bounces about, on the floor
+
+var _calm := false
+var _home := Vector2.ZERO
+var _hop_timer := 0.0
+var _busy := false
 
 
-#region Virtual ####################################################################################
-# Called when the prop is clicked
+func _ready() -> void:
+	super()
+	_home = position
+
+
+func set_calm(value: bool) -> void:
+	_calm = value
+	$Sprite2D.frame = 1 if value else 0
+
+
+func _process(delta: float) -> void:
+	if Engine.is_editor_hint() or _calm or _busy or not visible:
+		return
+	_hop_timer -= delta
+	if _hop_timer <= 0.0:
+		_hop_timer = randf_range(1.2, 2.4)
+		var target := Vector2(
+			clampf(position.x + randf_range(-70, 70), HOP_RANGE.position.x, HOP_RANGE.end.x),
+			clampf(position.y + randf_range(-12, 12), HOP_RANGE.position.y, HOP_RANGE.end.y))
+		hop_to(target, 50.0)
+
+
+## Arcing jump with a squash on landing.
+func hop_to(target: Vector2, height := 50.0, time := 0.45) -> void:
+	var spr: Sprite2D = $Sprite2D
+	var start := position
+	var tw := create_tween()
+	tw.tween_method(func(t: float):
+		position = start.lerp(target, t)
+		spr.position.y = -sin(t * PI) * height
+	, 0.0, 1.0, time)
+	tw.tween_property(spr, "scale", Vector2(1.25, 0.75), 0.07)
+	tw.tween_property(spr, "scale", Vector2.ONE, 0.12)
+	await tw.finished
+
+
+## A big showy hop on the spot (the intro).
+func big_hop() -> void:
+	_busy = true
+	await hop_to(position + Vector2(randf_range(-30, 30), 0), 120.0, 0.7)
+	_busy = false
+
+
 func _on_click() -> void:
-	# Replace the call to E.command_fallback() with your own logic.
-	PopochiuUtils.e.command_fallback()
-	# Example: make the player walk to this prop, face it, then say a line:
-#	await C.player.walk_to_clicked()
-#	await C.player.face_clicked()
-#	await C.player.say("Not picking that up!")
+	if _calm:
+		await _pick_up()
+		return
+	Globals.pebble_seen = true
+	await C.player.walk_to_clicked()
+	await C.player.face_clicked()
+	_busy = true
+	# hop to whichever end of its patch is further from Beth
+	var left_end := HOP_RANGE.position.x
+	var right_end := HOP_RANGE.end.x
+	var far_x := right_end if absf(right_end - C.player.position.x) > absf(left_end - C.player.position.x) else left_end
+	var away := Vector2(far_x, position.y)
+	await hop_to(away, 90.0, 0.6)
+	_busy = false
+	var lines := [
+		"Hold still, you little... hey!",
+		"It's too quick! Like trying to catch a frog made of granite.",
+		"It won't hold still. I need to calm it down somehow.",
+	]
+	await C.player.say(lines[randi() % lines.size()])
 
 
-# Called when the prop is double-clicked
-func _on_double_click() -> void:
-	# Replace the call to E.command_fallback() with your code.
-	PopochiuUtils.e.command_fallback()
-	# For example, you could make the player instantly do something instead of walking there first
+func _pick_up() -> void:
+	await C.player.walk_to_clicked()
+	await C.player.face_clicked()
+	await C.player.say("Gotcha. Into the sample bag you go.")
+	visible = false
+	clickable = false
+	Globals.pebble_bagged = true
+	I.Pebble.add()
+	Globals.autosave()
 
 
-# Called when the prop is right-clicked
 func _on_right_click() -> void:
-	# Replace the call to E.command_fallback() with your own logic.
-	PopochiuUtils.e.command_fallback()
-	# Example: make the player face this prop and say a line:
-#	await C.player.face_clicked()
-#	await C.player.say("A deck of cards")
+	await C.player.face_clicked()
+	if _calm:
+		await C.player.say("It's shivering, but it's stopped hopping. Pink granite with googly... are those EYES?")
+	else:
+		await C.player.say("A granite pebble, fizzing with pink sparkles and hopping like popcorn. That's not in any textbook.")
 
 
-# When the prop is middle clicked
-func _on_middle_click() -> void:
-	# Replace the call to E.command_fallback() to implement your code.
-	PopochiuUtils.e.command_fallback()
-
-
-# Called when the prop is clicked while an inventory item is selected
-func _on_item_used(_item: PopochiuInventoryItem) -> void:
-	# Replace the call to E.command_fallback() with your own logic.
-	PopochiuUtils.e.command_fallback()
-	# Example: if the Key is used on this prop, make the player speak.
-#	if _item == I.Key:
-#		await C.player.say("This stuff has no lock!")
-
-
-# Called when an inventory item linked to this Prop (`link_to_item`) is removed
-# from the inventory.
-func _on_linked_item_removed() -> void:
-	pass
-
-
-# Called when an inventory item linked to this Prop (`link_to_item`) is discarded
-# from the inventory.
-func _on_linked_item_discarded() -> void:
-	pass
-
-
-# Called when the prop starts moving
-func _on_movement_started() -> void:
-	pass
-
-
-# Called when the prop stops moving
-func _on_movement_ended() -> void:
-	pass
-
-
-#endregion
-
-#region Public #####################################################################################
-# Add functions here that are triggered by GUI commands.
-#
-# If you name the functions following the `on_<command_id>` pattern, they will be automatically
-# called when the corresponding command is triggered in the GUI.
-#
-# For example, if your GUI provides a `look_at` command you could add:
-#
-#func on_look_at() -> void:
-#	pass
-#
-# This function will be called whenever the `look_at` command is triggered in the GUI while this
-# prop is the target.
-# This keeps the code way more tidy and organized with GUIs with many different commands,
-# as opposed to having a single `match` statement in the general-use methods.
-
-
-#endregion
+func _on_item_used(item: PopochiuInventoryItem) -> void:
+	await C.player.face_clicked()
+	match item.script_name:
+		"BucketOfWater":
+			if _calm:
+				await C.player.say("It's calm already. No need to soak it twice.")
+				return
+			await C.player.walk_to_clicked()
+			await C.player.face_clicked()
+			await C.player.say("Sorry about this, little rock...")
+			_busy = true
+			var tw := create_tween()
+			tw.tween_property(self, "modulate", Color(0.6, 0.8, 1.4), 0.2)
+			tw.tween_property(self, "modulate", Color.WHITE, 0.6)
+			await tw.finished
+			set_calm(true)
+			Globals.pebble_calm = true
+			I.BucketOfWater.remove()
+			I.Bucket.add()
+			_busy = false
+			await C.player.say("It's stopped! The cold slows it right down. Interesting...")
+			await C.Bertie.say("It looks grumpy.")
+			Globals.autosave()
+		"Bucket":
+			await C.player.say("An empty bucket won't calm it down. Something cold might, though.")
+		"HandLens":
+			await _on_right_click()
+		"RockHammer":
+			await C.player.say("I'm not whacking a rock that's looking at me. Health and safety.")
+		"Apple":
+			await C.Bertie.say("Rocks don't eat apples, Mum. Even I know that.")
+		"StreakPlate":
+			await C.player.say("I'll need it in my hand for a streak test. Bag it first.")
+		_:
+			await C.player.say("That won't help.")
