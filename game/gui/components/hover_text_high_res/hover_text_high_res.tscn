@@ -1,7 +1,0 @@
-[gd_scene format=3 uid="uid://w8ww75deo8rq"]
-
-[ext_resource type="PackedScene" uid="uid://bp6lu7slh6j4f" path="res://game/gui/components/hover_text/hover_text.tscn" id="1_1fksi"]
-[ext_resource type="Theme" uid="uid://dbvpna37ulc2x" path="res://game/gui/resources/gui_theme.tres" id="2_x2whg"]
-
-[node name="HoverTextHighRes" instance=ExtResource("1_1fksi")]
-theme = ExtResource("2_x2whg")

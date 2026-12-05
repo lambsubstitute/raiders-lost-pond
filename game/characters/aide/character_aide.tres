@@ -1,9 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://doxxd25hp7brg"]
-
-[ext_resource type="Script" path="res://game/characters/aide/character_aide_state.gd" id="1_sgdly"]
-
-[resource]
-resource_name = "Aide"
-script = ExtResource("1_sgdly")
-script_name = "Aide"
-scene = "res://game/characters/aide/character_aide.tscn"

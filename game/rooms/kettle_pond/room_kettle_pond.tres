@@ -1,9 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://yfvusc5hjjlu"]
-
-[ext_resource type="Script" path="res://game/rooms/kettle_pond/room_kettle_pond_state.gd" id="1_ehuqj"]
-
-[resource]
-resource_name = "KettlePond"
-script = ExtResource("1_ehuqj")
-script_name = "KettlePond"
-scene = "res://game/rooms/kettle_pond/room_kettle_pond.tscn"

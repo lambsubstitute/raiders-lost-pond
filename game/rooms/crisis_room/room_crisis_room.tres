@@ -1,9 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://sjyuoga2nqf"]
-
-[ext_resource type="Script" path="res://game/rooms/crisis_room/room_crisis_room_state.gd" id="1_sqbvm"]
-
-[resource]
-resource_name = "CrisisRoom"
-script = ExtResource("1_sqbvm")
-script_name = "CrisisRoom"
-scene = "res://game/rooms/crisis_room/room_crisis_room.tscn"

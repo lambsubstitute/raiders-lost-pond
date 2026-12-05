@@ -1,9 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://cs0c0of07lplj"]
-
-[ext_resource type="Script" path="res://game/inventory_items/hand_lens/inventory_item_hand_lens_state.gd" id="1_oma6t"]
-
-[resource]
-resource_name = "HandLens"
-script = ExtResource("1_oma6t")
-script_name = "HandLens"
-scene = "res://game/inventory_items/hand_lens/inventory_item_hand_lens.tscn"

@@ -1,9 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://dwubv8fruodi"]
-
-[ext_resource type="Script" path="res://game/characters/president/character_president_state.gd" id="1_2gpdf"]
-
-[resource]
-resource_name = "President"
-script = ExtResource("1_2gpdf")
-script_name = "President"
-scene = "res://game/characters/president/character_president.tscn"

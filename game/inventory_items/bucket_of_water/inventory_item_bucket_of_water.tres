@@ -1,9 +1,0 @@
-[gd_resource type="Resource" format=3 uid="uid://ckwodv1vmp7y1"]
-
-[ext_resource type="Script" path="res://game/inventory_items/bucket_of_water/inventory_item_bucket_of_water_state.gd" id="1_smgqy"]
-
-[resource]
-resource_name = "BucketOfWater"
-script = ExtResource("1_smgqy")
-script_name = "BucketOfWater"
-scene = "res://game/inventory_items/bucket_of_water/inventory_item_bucket_of_water.tscn"
