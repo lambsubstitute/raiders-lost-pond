@@ -24,8 +24,8 @@ A point-and-click comedy adventure made for Beth (a geologist who studies glacia
 
 1. **Crisis room (cold open, cutscene).** Rocks are hopping all over the world. The President: "Get me a geologist, stat!" The Aide names Dr Beth, who studies glacial ponds.
 2. **Beth's kettle pond (tutorial).** Beth and Bertie are coring pond mud when a pebble starts hopping. She catches it, streak-tests it and finds rainbow glitter: neutrinos! The President phones and sends a helicopter.
-3. **The Grand Museum of Geology (draft, see below).** Exhibits are coming alive. Beth restores the Mohs hardness display with real scratch tests, gets into the back lab, learns that Dr Gneiss once worked there, and powers his old Neutrino Sniffer with a quartz crystal. It points to Iceland.
-4. **Iceland glacier and ice cave.** Follow the Neutrino Sniffer to the beam's source under the ice. The gnome Grumbold Flintwhistle blocks the cave and only lets in someone who beats him in a rock-knowledge battle.
+3. **The Grand Museum of Geology (built, see below).** Exhibits are coming alive. Beth restores the Mohs hardness display with real scratch tests, gets into the back lab, learns that Dr Gneiss once worked there, and powers his old Neutrino Sniffer with a quartz crystal. It points to Iceland.
+4. **Iceland glacier and ice cave (built, see below).** Follow the Neutrino Sniffer to the beam's source under the ice. The gnome Grumbold Flintwhistle blocks the cave and only lets in someone who beats him in a rock-knowledge battle.
 5. **Gneiss's walking-mountain lair.**
 6. **Finale back at the pond.** Count back through the varves (real yearly glacial-lake mud layers) to the Ice Age layer, the one stuff neutrinos can't touch. Core it out and fire the antidote.
 
@@ -86,9 +86,9 @@ The helicopter drops Beth and Bertie on the roof of the Grand Museum of Geology 
 
 Grumbold Flintwhistle stands in the mouth of the ice cave. "No Big Folk pass who do not know their rocks." The battle is a duel of geology facts, played through Popochiu's dialogue menu, so it is still one click per answer.
 
-- **How it plays:** Grumbold asks a question. Beth picks one of three answers: the right one, a nearly-right one, and a silly one. Five questions; Beth needs three right to win.
-- **Can't lose:** a wrong answer gets a smug line from Grumbold and a pun from Bertie, then the question comes back later in the battle. If Beth loses, Grumbold demands a rematch "for the honour of the gnomes".
-- **Bertie helps:** clicking Bertie during the battle gives a hint as usual.
+- **How it plays:** Grumbold asks a question. Beth picks one of three answers from a menu of big buttons (`GameRoom.choose()`): the right one, a nearly-right one, and a silly one. Five questions.
+- **Can't lose:** a wrong answer gets a smug line from Grumbold, his explanation and a cheer from Bertie, then the question comes back at the end. The battle ends when all five have been answered right.
+- **Bertie helps:** every question has a fourth button, "Bertie, help!", for a hint.
 - **The questions** use real geology. Beth is the expert, so she gets to show off:
   1. Hardest mineral on the Mohs scale? *Diamond.* (Wrong: "Granite." Silly: "Gran's Christmas cake.")
   2. A boulder carried by ice and dropped far from home? *A glacial erratic.* (Callback to the boulder by her pond.)
@@ -99,9 +99,23 @@ Grumbold Flintwhistle stands in the mouth of the ice cave. "No Big Folk pass who
 - **Winning:** Grumbold, very grudgingly, lets them in and gives Beth an ice axe "on loan, to be returned clean". He has been watching Dr Gneiss's neutrino beam from his cave and tells her where it comes from.
 - **Note:** this is a quiz battle, not a copy of any game's insult-duel system. Beth doesn't collect comebacks, and there's no swordplay.
 
+## Iceland: puzzle chain
+
+Two rooms: the **Glacier** (where the helicopter lands) and the **Ice Cave**. Built Dec 2026, with `tests/iceland_test.gd`.
+
+| Step | Room | Player does | Result | The real geology |
+|---|---|---|---|---|
+| 1 | Glacier | Lands | The Sniffer points at the ice cave. Flavour: the esker, an erratic, milky meltwater ("rock flour"), the volcano, the helicopter. | Eskers, erratics and rock flour are real glacial features; Iceland sits on the Mid-Atlantic Ridge. |
+| 2 | Glacier | Clicks Grumbold or the cave | The rock-knowledge battle (above). Winning gets the ice axe "on loan", news of "the humming man", and Grumbold steps aside. | |
+| 3 | Cave | Goes in | Blue ice. The Sniffer says the beam is behind Gneiss's steel door. | Old glacier ice is blue because the air has been squeezed out and it absorbs red light. |
+| 4 | Cave | Looks at the ash layers | Black bands of volcanic ash, one per eruption; something is frozen among them. | Tephra layers date ice cores (tephrochronology). |
+| 5 | Cave | Uses the ice axe on it | Gneiss's diary page: the password is his favourite eruption, "the one that stopped every plane in Europe". (The rock hammer is too blunt, the penknife too small.) | |
+| 6 | Cave | Clicks the door | Gneiss jeers over the intercom. The keypad offers Laki, Katla, Hekla and Eyjafjallajökull; each wrong one gets a real fact. | Eyjafjallajökull's 2010 ash cloud grounded European flights. Laki 1783, Katla under Mýrdalsjökull, Hekla "the gateway to hell". |
+| 7 | Cave | Picks Eyjafjallajökull | Beth pronounces it; Bertie tries ("Eye-a-fiddle-a-yoghurt?"). The door opens, the mountain stands up, and the "To be continued: the walking-mountain lair" card shows. | |
+
 ## Speech
 
-Lines appear in a white comic bubble with dark text and a tail pointing at the speaker (`game/gui/components/dialog_text/dialog_overhead/dialog_overhead_custom.gd`). The bubble's border is the speaker's `text_color`, darkened. Cutscenes call `G.block()` so clicks only move the dialogue on; `GameRoom` respects the block.
+Cutscenes call `system_text()` (in `GameRoom`), not `G.show_system_text()` directly: Popochiu unblocks the GUI when a system text closes. Lines appear in a white comic bubble with dark text and a tail pointing at the speaker (`game/gui/components/dialog_text/dialog_overhead/dialog_overhead_custom.gd`). The bubble's border is the speaker's `text_color`, darkened. Cutscenes call `G.block()` so clicks only move the dialogue on; `GameRoom` respects the block.
 
 ## Art
 

@@ -70,3 +70,54 @@ func show_end_card(text: String) -> void:
 	tw.tween_property(bg, "color:a", 0.92, 1.2)
 	tw.tween_property(lbl, "modulate:a", 1.0, 0.8)
 	await tw.finished
+
+
+signal _chosen(index: int)
+
+
+## A menu of big buttons near the bottom of the screen; one click picks. Returns the index.
+## Used for Grumbold's rock-knowledge battle and Gneiss's keypad. It sits above the GUI's block
+## layer, so it works while G.block() is on.
+func choose(options: Array) -> int:
+	var layer := CanvasLayer.new()
+	layer.name = "ChoiceMenu"
+	layer.layer = 20
+	add_child(layer)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 8)
+	box.size = Vector2(1040, 0)
+	box.position = Vector2(120, 704 - options.size() * 60)
+	layer.add_child(box)
+	for i in options.size():
+		var b := Button.new()
+		b.text = "  " + str(options[i])
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.custom_minimum_size = Vector2(1040, 52)
+		b.add_theme_font_size_override("font_size", 26)
+		b.add_theme_color_override("font_color", Color("1d1a1c"))
+		b.add_theme_color_override("font_hover_color", Color("1d1a1c"))
+		b.add_theme_color_override("font_pressed_color", Color("1d1a1c"))
+		for s in ["normal", "hover", "pressed", "focus"]:
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color("ffe9a8") if s == "hover" else Color.WHITE
+			sb.border_color = Color("c98a1e")
+			sb.set_border_width_all(4)
+			sb.set_corner_radius_all(14)
+			b.add_theme_stylebox_override(s, sb)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.pressed.connect(func(): _chosen.emit(i))
+		box.add_child(b)
+	# G.block() shows the hourglass cursor; these buttons are clickable, so show the pointer
+	Cursor.show_cursor("normal", true)
+	var picked: int = await _chosen
+	layer.queue_free()
+	return picked
+
+
+## G.show_system_text, but a cutscene stays blocked: Popochiu unblocks the GUI when a system
+## text closes, so a click in the middle of a cutscene could walk Beth off.
+func system_text(msg: String) -> void:
+	var was_blocked := G.is_blocked
+	await G.show_system_text(msg)
+	if was_blocked:
+		G.block()

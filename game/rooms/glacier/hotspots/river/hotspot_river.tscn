@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://y5ceyl32urjm"]
+
+[ext_resource type="Script" path="res://game/rooms/glacier/hotspots/river/hotspot_river.gd" id="1_aplgw"]
+
+[node name="River" type="Area2D" unique_id=1104659307]
+script = ExtResource("1_aplgw")
+script_name = "River"
+description = "River"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1936799533]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

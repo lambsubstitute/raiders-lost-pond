@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c10wdlwnbx4eh"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/hotspots/ash_layers/hotspot_ash_layers.gd" id="1_8um30"]
+
+[node name="AshLayers" type="Area2D" unique_id=2077130837]
+script = ExtResource("1_8um30")
+script_name = "AshLayers"
+description = "Ash Layers"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2097993546]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

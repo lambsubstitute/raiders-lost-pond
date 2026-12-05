@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dy1df5ud5s1a5"]
+
+[ext_resource type="Script" path="res://game/characters/grumbold/character_grumbold_state.gd" id="1_men5p"]
+
+[resource]
+resource_name = "Grumbold"
+script = ExtResource("1_men5p")
+script_name = "Grumbold"
+scene = "res://game/characters/grumbold/character_grumbold.tscn"

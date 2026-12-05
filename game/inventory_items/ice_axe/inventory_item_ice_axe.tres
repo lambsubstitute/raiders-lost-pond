@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dffqm01jddo3c"]
+
+[ext_resource type="Script" path="res://game/inventory_items/ice_axe/inventory_item_ice_axe_state.gd" id="1_jkw7b"]
+
+[resource]
+resource_name = "IceAxe"
+script = ExtResource("1_jkw7b")
+script_name = "IceAxe"
+scene = "res://game/inventory_items/ice_axe/inventory_item_ice_axe.tscn"

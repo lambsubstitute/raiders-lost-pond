@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://qi0xha2hxnk2"]
+
+[ext_resource type="Script" path="res://game/rooms/glacier/hotspots/cave_mouth/hotspot_cave_mouth.gd" id="1_vmh6k"]
+
+[node name="CaveMouth" type="Area2D" unique_id=2114232561]
+script = ExtResource("1_vmh6k")
+script_name = "CaveMouth"
+description = "Cave Mouth"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2135829613]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

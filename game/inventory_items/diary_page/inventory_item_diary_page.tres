@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://cigaqc0eimbf6"]
+
+[ext_resource type="Script" path="res://game/inventory_items/diary_page/inventory_item_diary_page_state.gd" id="1_6f8ve"]
+
+[resource]
+resource_name = "DiaryPage"
+script = ExtResource("1_6f8ve")
+script_name = "DiaryPage"
+scene = "res://game/inventory_items/diary_page/inventory_item_diary_page.tscn"

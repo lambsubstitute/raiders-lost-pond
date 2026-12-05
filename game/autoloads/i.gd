@@ -19,6 +19,8 @@ const PIIFluorite := preload("res://game/inventory_items/fluorite/inventory_item
 const PIIQuartz := preload("res://game/inventory_items/quartz/inventory_item_quartz.gd")
 const PIIQuartzPoint := preload("res://game/inventory_items/quartz_point/inventory_item_quartz_point.gd")
 const PIISniffer := preload("res://game/inventory_items/sniffer/inventory_item_sniffer.gd")
+const PIIIceAxe := preload("res://game/inventory_items/ice_axe/inventory_item_ice_axe.gd")
+const PIIDiaryPage := preload("res://game/inventory_items/diary_page/inventory_item_diary_page.gd")
 # ---- classes
 
 # nodes ----
@@ -39,6 +41,8 @@ var Fluorite: PIIFluorite : get = get_Fluorite
 var Quartz: PIIQuartz : get = get_Quartz
 var QuartzPoint: PIIQuartzPoint : get = get_QuartzPoint
 var Sniffer: PIISniffer : get = get_Sniffer
+var IceAxe: PIIIceAxe : get = get_IceAxe
+var DiaryPage: PIIDiaryPage : get = get_DiaryPage
 # ---- nodes
 
 # functions ----
@@ -59,5 +63,7 @@ func get_Fluorite() -> PIIFluorite: return get_item_instance("Fluorite")
 func get_Quartz() -> PIIQuartz: return get_item_instance("Quartz")
 func get_QuartzPoint() -> PIIQuartzPoint: return get_item_instance("QuartzPoint")
 func get_Sniffer() -> PIISniffer: return get_item_instance("Sniffer")
+func get_IceAxe() -> PIIIceAxe: return get_item_instance("IceAxe")
+func get_DiaryPage() -> PIIDiaryPage: return get_item_instance("DiaryPage")
 # ---- functions
 

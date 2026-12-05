@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://befagpclq845s"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/hotspots/cave_exit/hotspot_cave_exit.gd" id="1_koyp0"]
+
+[node name="CaveExit" type="Area2D" unique_id=646498396]
+script = ExtResource("1_koyp0")
+script_name = "CaveExit"
+description = "Cave Exit"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=355318775]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

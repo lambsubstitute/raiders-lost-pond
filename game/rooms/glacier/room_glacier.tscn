@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://r3hqbjgvlxxf"]
+
+[ext_resource type="Script" path="res://game/rooms/glacier/room_glacier.gd" id="1_2uouy"]
+[ext_resource type="PackedScene" uid="uid://dtwsbsli5ol26" path="res://game/rooms/glacier/walkable_areas/floor/walkable_area_floor.tscn" id="2_x53sn"]
+[ext_resource type="PackedScene" uid="uid://qi0xha2hxnk2" path="res://game/rooms/glacier/hotspots/cave_mouth/hotspot_cave_mouth.tscn" id="3_68jur"]
+[ext_resource type="PackedScene" uid="uid://bak77e54pv4v3" path="res://game/rooms/glacier/hotspots/esker/hotspot_esker.tscn" id="4_ewti8"]
+[ext_resource type="PackedScene" uid="uid://7mks5et6v0pt" path="res://game/rooms/glacier/hotspots/erratic/hotspot_erratic.tscn" id="5_dcalw"]
+[ext_resource type="PackedScene" uid="uid://y5ceyl32urjm" path="res://game/rooms/glacier/hotspots/river/hotspot_river.tscn" id="6_cq313"]
+[ext_resource type="PackedScene" uid="uid://dtg4l7h7a1i60" path="res://game/rooms/glacier/hotspots/helicopter/hotspot_helicopter.tscn" id="7_su4gl"]
+[ext_resource type="PackedScene" uid="uid://cqwqhp7v6v8gt" path="res://game/rooms/glacier/hotspots/volcano/hotspot_volcano.tscn" id="8_0k0eu"]
+[ext_resource type="Texture2D" path="res://game/rooms/glacier/props/bg_glacier.png" id="9_bg"]
+[ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="10_bertie"]
+[ext_resource type="PackedScene" path="res://game/characters/grumbold/character_grumbold.tscn" id="11_grumbold"]
+
+[node name="RoomGlacier" type="Node2D" unique_id=771092194]
+script = ExtResource("1_2uouy")
+script_name = "Glacier"
+width = 1280
+height = 720
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("9_bg")
+centered = false
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=1973745303]
+
+[node name="Floor" parent="WalkableAreas" unique_id=1941660333 instance=ExtResource("2_x53sn")]
+position = Vector2(0, 0)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 493, 1270, 493, 1270, 688, 10, 688)])
+
+[node name="Props" type="Node2D" parent="." unique_id=125090799]
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=272097825]
+
+[node name="CaveMouth" parent="Hotspots" unique_id=2114232561 instance=ExtResource("3_68jur")]
+position = Vector2(0, 0)
+description = "Ice cave"
+baseline = 482
+walk_to_point = Vector2(817, 505)
+interaction_polygon = PackedVector2Array(712, 295, 900, 295, 900, 482, 712, 482)
+
+[node name="Esker" parent="Hotspots" unique_id=2055260099 instance=ExtResource("4_ewti8")]
+position = Vector2(0, 0)
+description = "Esker"
+baseline = 548
+walk_to_point = Vector2(321, 509)
+interaction_polygon = PackedVector2Array(33, 405, 529, 405, 529, 548, 33, 548)
+
+[node name="Erratic" parent="Hotspots" unique_id=1276181406 instance=ExtResource("5_dcalw")]
+position = Vector2(0, 0)
+description = "Big boulder"
+baseline = 499
+walk_to_point = Vector2(555, 509)
+interaction_polygon = PackedVector2Array(468, 397, 603, 397, 603, 499, 468, 499)
+
+[node name="River" parent="Hotspots" unique_id=1104659307 instance=ExtResource("6_cq313")]
+position = Vector2(0, 0)
+description = "Meltwater river"
+baseline = 720
+walk_to_point = Vector2(953, 564)
+interaction_polygon = PackedVector2Array(777, 453, 1280, 453, 1280, 720, 777, 720)
+
+[node name="Helicopter" parent="Hotspots" unique_id=1502909504 instance=ExtResource("7_su4gl")]
+position = Vector2(0, 0)
+description = "Helicopter"
+baseline = 543
+walk_to_point = Vector2(251, 569)
+interaction_polygon = PackedVector2Array(0, 333, 334, 333, 334, 543, 0, 543)
+
+[node name="Volcano" parent="Hotspots" unique_id=1307566225 instance=ExtResource("8_0k0eu")]
+position = Vector2(0, 0)
+description = "Volcano"
+baseline = 348
+walk_to_point = Vector2(458, 516)
+interaction_polygon = PackedVector2Array(173, 0, 544, 0, 544, 348, 173, 348)
+
+[node name="Regions" type="Node2D" parent="." unique_id=550093096]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1743269583]
+
+[node name="Characters" type="Node2D" parent="." unique_id=421065348]
+
+[node name="CharacterBertie" parent="Characters" instance=ExtResource("10_bertie")]
+position = Vector2(241, 551)
+
+[node name="CharacterGrumbold" parent="Characters" instance=ExtResource("11_grumbold")]
+position = Vector2(748, 484)

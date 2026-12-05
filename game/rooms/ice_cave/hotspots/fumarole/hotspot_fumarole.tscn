@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dnjearqgixsmd"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/hotspots/fumarole/hotspot_fumarole.gd" id="1_w0si6"]
+
+[node name="Fumarole" type="Area2D" unique_id=159092181]
+script = ExtResource("1_w0si6")
+script_name = "Fumarole"
+description = "Fumarole"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=661089196]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

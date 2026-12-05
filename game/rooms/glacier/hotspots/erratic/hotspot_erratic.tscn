@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://7mks5et6v0pt"]
+
+[ext_resource type="Script" path="res://game/rooms/glacier/hotspots/erratic/hotspot_erratic.gd" id="1_2n6d7"]
+
+[node name="Erratic" type="Area2D" unique_id=1276181406]
+script = ExtResource("1_2n6d7")
+script_name = "Erratic"
+description = "Erratic"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=913422133]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

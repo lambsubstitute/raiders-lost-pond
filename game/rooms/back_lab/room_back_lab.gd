@@ -53,7 +53,7 @@ func _on_room_transition_finished() -> void:
 
 func _resume_story() -> void:
 	if Globals.museum_done:
-		await show_end_card(END_TEXT)
+		R.goto_room("Glacier")  # saved just after the call: on to Iceland
 	elif not Globals.lab_visited:
 		G.block()
 		await C.Bertie.say("It smells like old rocks in here.")
@@ -63,9 +63,6 @@ func _resume_story() -> void:
 		G.unblock()
 	else:
 		Globals.autosave()
-
-
-const END_TEXT := "TO BE CONTINUED...\n\nNext: an Icelandic ice cave, a very knowledgeable gnome\nand the dastardly Dr Igneous Gneiss."
 
 
 func _sync_props() -> void:
@@ -190,7 +187,7 @@ func power_sniffer() -> void:
 	await C.player.say("Quartz in the socket...")
 	$Props/Sniffer/Sprite2D.frame = 1
 	Globals.sniffer_powered = true
-	await G.show_system_text("Whirr... BEEP. BEEP. BEEP.")
+	await system_text("Whirr... BEEP. BEEP. BEEP.")
 	await C.player.say("It's working! And the dish keeps turning to point north-west.")
 	await C.Bertie.say("It's like a sniffer dog. A sniffer DIG. Because rocks. ...I'm still working on that one.")
 	Globals.autosave()
@@ -201,18 +198,19 @@ func to_iceland() -> void:
 	G.block()
 	await C.player.say("Right, Sniffer. Show me where the beam comes from.")
 	await C.player.say("North-west... past Scotland... out over the Atlantic...")
-	await G.show_system_text("BEEEEEEP!")
+	await system_text("BEEEEEEP!")
 	await C.player.say("ICELAND! Where the Iceland spar came from. Dr Gneiss has gone home.")
 	await C.player.say("A whole island of volcanoes and glaciers. The perfect lair for a geologist gone bad.")
-	await G.show_system_text("Bring-bring! Bring-bring!")
+	await system_text("Bring-bring! Bring-bring!")
 	await C.player.say("Dr Beth speaking.")
-	await G.show_system_text("PRIME PRESIDENT: Dr Beth! Any news?")
+	await system_text("PRIME PRESIDENT: Dr Beth! Any news?")
 	await C.player.say("It's Dr Igneous Gneiss, sir. He's firing neutrinos at us from Iceland. And I can track the beam.")
-	await G.show_system_text("PRIME PRESIDENT: Then you need ANOTHER helicopter! It's on its way.")
+	await system_text("PRIME PRESIDENT: Then you need ANOTHER helicopter! It's on its way.")
 	await C.Bertie.say("I love helicopters. They're un-BE-LEAF-ably fast.")
 	await C.player.say("That's a tree pun, Bertie.")
 	await C.Bertie.say("I'm branching out.")
 	Globals.museum_done = true
 	Globals.autosave()
-	await show_end_card(END_TEXT)
+	await system_text("One long, chilly helicopter ride later: Iceland.")
 	G.unblock()
+	R.goto_room("Glacier")

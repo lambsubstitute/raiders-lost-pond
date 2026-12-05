@@ -1,5 +1,5 @@
 class_name Museum
-## Item logic for the museum level: describing the new items, and the scratch tests.
+## Item logic from the museum level on: describing the items, and the museum's scratch tests.
 ##
 ## The three loose crystals from the Grand Hall are identified the way a geologist does it in the
 ## field: by hardness, not colour. Fingernail 2.5, copper coin 3.5, steel penknife 5.5.
@@ -22,7 +22,11 @@ const DESCRIBE := {
 	"Fluorite": ["Fluorite. Hardness four: steel scratches it, copper doesn't. Slot four."],
 	"Quartz": ["Quartz. Hardness seven: harder than my penknife. Slot seven."],
 	"QuartzPoint": ["A clear quartz point from the lab. Squeeze quartz and it makes a tiny voltage."],
-	"Sniffer": ["Dr Gneiss's Neutrino Sniffer. It beeps and points north-west. Always north-west."],
+	"Sniffer": ["Dr Gneiss's Neutrino Sniffer. Beeping away, pointing at wherever the beam comes from."],
+	"IceAxe": ["Grumbold's ice axe. On loan. To be returned clean."],
+	"DiaryPage": ["A page from Dr Gneiss's diary.",
+		"'Day 300. Password reminder: my favourite eruption. The one that stopped every plane in Europe.'",
+		"'Nobody can spell it. Not even me.'"],
 }
 
 

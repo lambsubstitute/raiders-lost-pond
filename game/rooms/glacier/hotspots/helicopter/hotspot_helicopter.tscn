@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dtg4l7h7a1i60"]
+
+[ext_resource type="Script" path="res://game/rooms/glacier/hotspots/helicopter/hotspot_helicopter.gd" id="1_a4h0n"]
+
+[node name="Helicopter" type="Area2D" unique_id=1502909504]
+script = ExtResource("1_a4h0n")
+script_name = "Helicopter"
+description = "Helicopter"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1341246048]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

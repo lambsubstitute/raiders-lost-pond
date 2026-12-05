@@ -1,5 +1,5 @@
 extends "res://tests/test_base.gd"
-## Plays the museum level from the end of the pond's phone call to the Iceland end card.
+## Plays the museum level from the end of the pond's phone call to the flight to Iceland.
 
 
 func room_is(name: String) -> bool:
@@ -88,5 +88,6 @@ func run() -> void:
 	await wait(0.5)
 	await use(I.Sniffer, R.current.get_node("Hotspots/Globe"))
 	check(Globals.museum_done, "the Sniffer points to Iceland: museum done")
-	await shot("end_card")
+	check(await until(func(): return room_is("Glacier"), 30.0), "and a helicopter flies them to Iceland")
+	check(await until(func(): return Globals.glacier_intro, 60.0), "where they land")
 	check(not G.is_blocked, "the GUI is not left blocked")

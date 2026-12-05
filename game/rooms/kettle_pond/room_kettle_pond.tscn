@@ -95,5 +95,10 @@ position = Vector2(357, 506)
 interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
 metadata/EDITOR_TMP_COPY_OF = "Bertie"
 
+[node name="CharacterBertie *2" parent="Characters" unique_id=1795857811 instance=ExtResource("9_bertie")]
+position = Vector2(357, 506)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Bertie"
+
 [node name="CharacterBertie" parent="Characters" instance=ExtResource("9_bertie")]
 position = Vector2(357, 506)

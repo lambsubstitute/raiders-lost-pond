@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://de02x05m052v3"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/room_ice_cave.gd" id="1_1yoqd"]
+[ext_resource type="PackedScene" uid="uid://2ollohabx2k6" path="res://game/rooms/ice_cave/walkable_areas/floor/walkable_area_floor.tscn" id="2_bsrn7"]
+[ext_resource type="PackedScene" uid="uid://omvte064xufi" path="res://game/rooms/ice_cave/props/frozen_page/prop_frozen_page.tscn" id="3_6x7da"]
+[ext_resource type="PackedScene" uid="uid://befagpclq845s" path="res://game/rooms/ice_cave/hotspots/cave_exit/hotspot_cave_exit.tscn" id="3_fnjur"]
+[ext_resource type="PackedScene" uid="uid://cflytmi24v1ie" path="res://game/rooms/ice_cave/props/steel_door/prop_steel_door.tscn" id="4_ky6tv"]
+[ext_resource type="PackedScene" uid="uid://c10wdlwnbx4eh" path="res://game/rooms/ice_cave/hotspots/ash_layers/hotspot_ash_layers.tscn" id="4_l30xq"]
+[ext_resource type="PackedScene" uid="uid://dnjearqgixsmd" path="res://game/rooms/ice_cave/hotspots/fumarole/hotspot_fumarole.tscn" id="5_sklly"]
+[ext_resource type="PackedScene" uid="uid://dd72jqri83f7" path="res://game/rooms/ice_cave/hotspots/icicles/hotspot_icicles.tscn" id="6_mrbos"]
+[ext_resource type="Texture2D" path="res://game/rooms/ice_cave/props/bg_ice_cave.png" id="7_bg"]
+[ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="8_bertie"]
+
+[node name="RoomIceCave" type="Node2D" unique_id=25794291]
+script = ExtResource("1_1yoqd")
+script_name = "IceCave"
+width = 1280
+height = 720
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("7_bg")
+centered = false
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=295228195]
+
+[node name="Floor" parent="WalkableAreas" unique_id=1512387244 instance=ExtResource("2_bsrn7")]
+position = Vector2(0, 0)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 499, 1270, 499, 1270, 688, 10, 688)])
+
+[node name="Props" type="Node2D" parent="." unique_id=64009822]
+
+[node name="FrozenPage" parent="Props" unique_id=1075754625 instance=ExtResource("3_6x7da")]
+position = Vector2(481, 364)
+description = "Something frozen in the ice"
+baseline = 0
+walk_to_point = Vector2(-78, 155)
+interaction_polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
+
+[node name="SteelDoor" parent="Props" unique_id=1523206541 instance=ExtResource("4_ky6tv")]
+position = Vector2(754, 462)
+description = "Steel door"
+baseline = 0
+walk_to_point = Vector2(-104, 57)
+interaction_polygon = PackedVector2Array(-54, -176, 54, -176, 54, 0, -54, 0)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1277954694]
+
+[node name="CaveExit" parent="Hotspots" unique_id=646498396 instance=ExtResource("3_fnjur")]
+position = Vector2(0, 0)
+description = "Way out"
+baseline = 465
+walk_to_point = Vector2(113, 540)
+interaction_polygon = PackedVector2Array(135, 319, 283, 319, 283, 465, 135, 465)
+
+[node name="AshLayers" parent="Hotspots" unique_id=2077130837 instance=ExtResource("4_l30xq")]
+position = Vector2(0, 0)
+description = "Ash layers in the ice"
+baseline = 419
+walk_to_point = Vector2(381, 512)
+interaction_polygon = PackedVector2Array(280, 166, 584, 166, 584, 419, 280, 419)
+
+[node name="Fumarole" parent="Hotspots" unique_id=159092181 instance=ExtResource("5_sklly")]
+position = Vector2(0, 0)
+description = "Steam vent"
+baseline = 558
+walk_to_point = Vector2(987, 549)
+interaction_polygon = PackedVector2Array(983, 151, 1204, 151, 1204, 558, 983, 558)
+
+[node name="Icicles" parent="Hotspots" unique_id=1881136632 instance=ExtResource("6_mrbos")]
+position = Vector2(0, 0)
+description = "Icicles"
+baseline = 121
+walk_to_point = Vector2(640, 523)
+interaction_polygon = PackedVector2Array(137, 29, 1127, 29, 1127, 121, 137, 121)
+
+[node name="Regions" type="Node2D" parent="." unique_id=489032673]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1453170563]
+
+[node name="Characters" type="Node2D" parent="." unique_id=118539734]
+
+[node name="CharacterBertie" parent="Characters" instance=ExtResource("8_bertie")]
+position = Vector2(121, 536)

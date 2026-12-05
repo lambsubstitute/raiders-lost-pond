@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bye53vsj660ke"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/room_ice_cave_state.gd" id="1_ecl7e"]
+
+[resource]
+resource_name = "IceCave"
+script = ExtResource("1_ecl7e")
+script_name = "IceCave"
+scene = "res://game/rooms/ice_cave/room_ice_cave.tscn"

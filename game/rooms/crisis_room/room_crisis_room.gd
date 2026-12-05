@@ -51,5 +51,5 @@ func play_cold_open() -> void:
 	await C.Aide.say("There's only one, sir. Dr Beth. She studies glacial ponds.")
 	await C.President.say("Ponds?! ...Perfect. Find her.")
 	await E.wait(0.4)
-	await G.show_system_text("Meanwhile, at a kettle hole in the English countryside...")
+	await system_text("Meanwhile, at a kettle hole in the English countryside...")
 	R.goto_room("KettlePond")

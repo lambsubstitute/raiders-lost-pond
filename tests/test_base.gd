@@ -68,3 +68,40 @@ func shot(name: String) -> void:
 		return
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(dir.path_join(name + ".png"))
+
+
+## Waits for a choice menu (GameRoom.choose) and picks the option containing `text`.
+## With real_click, it presses the button with a real mouse click, as a player would.
+func pick(text: String, real_click := false) -> bool:
+	var find := func():
+		var m: Node = get_tree().root.find_child("ChoiceMenu", true, false)
+		return m if m and not m.is_queued_for_deletion() else null
+	await until(func(): return find.call() != null, 60.0)
+	var menu: Node = find.call()
+	if not menu:
+		print("[info] no choice menu for ", text)
+		return false
+	await get_tree().process_frame
+	for b in menu.find_children("*", "Button", true, false):
+		if text in b.text:
+			if real_click:
+				var at: Vector2 = b.get_global_rect().get_center()
+				var mv := InputEventMouseMotion.new()
+				mv.position = at
+				mv.global_position = at
+				get_viewport().push_input(mv, true)
+				await get_tree().process_frame
+				for pressed in [true, false]:
+					var ev := InputEventMouseButton.new()
+					ev.button_index = MOUSE_BUTTON_LEFT
+					ev.pressed = pressed
+					ev.position = at
+					ev.global_position = at
+					get_viewport().push_input(ev, true)  # viewport coordinates, whatever the window size
+					await get_tree().process_frame
+			else:
+				b.pressed.emit()
+			await get_tree().process_frame
+			return true
+	print("[info] no option ", text)
+	return false

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cflytmi24v1ie"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/props/steel_door/prop_steel_door.gd" id="1_vd7en"]
+[ext_resource type="Texture2D" path="res://game/rooms/ice_cave/props/steel_door/steel_door.png" id="2_tex"]
+
+[node name="SteelDoor" type="Area2D" unique_id=1523206541]
+script = ExtResource("1_vd7en")
+script_name = "SteelDoor"
+description = "Steel Door"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=850764731]
+texture = ExtResource("2_tex")
+hframes = 2
+offset = Vector2(0, -88.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1114196376]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1097614565]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-54, -176, 54, -176, 54, 0, -54, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=953645930]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

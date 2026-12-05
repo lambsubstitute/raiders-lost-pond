@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://omvte064xufi"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/props/frozen_page/prop_frozen_page.gd" id="1_4v3wr"]
+[ext_resource type="Texture2D" path="res://game/rooms/ice_cave/props/frozen_page/frozen_page.png" id="2_tex"]
+
+[node name="FrozenPage" type="Area2D" unique_id=1075754625]
+script = ExtResource("1_4v3wr")
+script_name = "FrozenPage"
+description = "Frozen Page"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1444189172]
+texture = ExtResource("2_tex")
+hframes = 1
+offset = Vector2(0, -28.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=197251384]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=809390663]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1532716812]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

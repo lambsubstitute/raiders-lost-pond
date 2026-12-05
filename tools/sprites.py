@@ -225,6 +225,16 @@ def curator_bun(pen, hx, hy, r):
     pen.arc((hx - r * 0.85, hy + r * 1.05), r * 0.22, r * 0.2, 200, 340, 0.004, rgb("#8f8a85"))
 
 
+def gnome_hat_and_beard(pen, hx, hy, r):
+    """Grumbold: a tall floppy red hat and a long white beard (tucked into his belt)."""
+    pen.poly([(hx - r * 1.1, hy - r * 0.15), (hx + r * 1.15, hy - r * 0.05), (hx + r * 0.8, hy - r * 1.6),
+              (hx + r * 0.25, hy - r * 2.3), (hx - r * 0.35, hy - r * 1.7)], rgb("#f2f0ea"))
+    pen.poly([(hx - r * 1.15, hy + r * 0.45), (hx + r * 1.1, hy + r * 0.5), (hx + r * 0.6, hy + r * 1.4),
+              (hx - r * 0.3, hy + r * 2.6), (hx - r * 1.4, hy + r * 3.0), (hx - r * 0.75, hy + r * 1.5)],
+             rgb("#c8302a"))
+    pen.ellipse((hx + r * 0.95, hy - r * 0.08), r * 0.3, r * 0.26, rgb("#f0a890"))
+
+
 def clipboard(pen, hand):
     x, y = hand
     pen.poly([(x - 0.02, y + 0.09), (x + 0.07, y + 0.09), (x + 0.07, y - 0.04), (x - 0.02, y - 0.04)],
@@ -261,6 +271,12 @@ LOOKS = {
         trousers=rgb("#5b606a"), trousers_dark=rgb("#4b5058"), shoe=rgb("#2a1c14"),
         hair_top=aide_hair, glasses=True, head=0.1, torso_w=0.14, prop_in_hand=clipboard,
     ),
+    "grumbold": dict(  # knee-high gnome
+        skin=rgb("#f0c4a4"), skin_dark=rgb("#d6a585"), hair=rgb("#f2f0ea"), brow=rgb("#e0ded8"),
+        top=rgb("#3d6b45"), sleeve=rgb("#3d6b45"), sleeve_dark=rgb("#30573a"), belt=rgb("#5a3a20"),
+        trousers=rgb("#6b4a2a"), trousers_dark=rgb("#573c22"), shoe=rgb("#3a2414"),
+        hat=gnome_hat_and_beard, head=0.17, leg=0.24, torso=0.24, torso_w=0.26, limb=0.09, stride=0.08,
+    ),
     "curator": dict(  # cameo slot: placeholder look until the family picks someone
         skin=rgb("#f1c9ad"), skin_dark=rgb("#d8ab8d"), hair=rgb("#b9b5b0"), brow=rgb("#8f8a85"),
         top=rgb("#8a6a3f"), sleeve=rgb("#8a6a3f"), sleeve_dark=rgb("#735733"), tie=rgb("#2f6b4f"),
@@ -268,12 +284,15 @@ LOOKS = {
         hair_top=curator_hair, hat=curator_bun, glasses=True, head=0.1, torso_w=0.17,
     ),
 }
-HEIGHTS = {"beth": 200, "bertie": 150, "president": 205, "aide": 196, "curator": 192}
+HEIGHTS = {"beth": 200, "bertie": 150, "president": 205, "aide": 196, "curator": 192, "grumbold": 100}
+
+
+HEADROOM = {"grumbold": 1.5}  # frame height / figure height; the gnome's hat is tall
 
 
 def sheet(name):
     hpx = HEIGHTS[name]
-    fw, fh = int(hpx * 0.9), int(hpx * 1.12)
+    fw, fh = int(hpx * 0.9), int(hpx * HEADROOM.get(name, 1.12))
     big = Image.new("RGBA", (fw * FRAMES * SS, fh * SS), (0, 0, 0, 0))
     for i in range(FRAMES):
         frame = Image.new("RGBA", (fw * SS, fh * SS), (0, 0, 0, 0))
@@ -409,6 +428,21 @@ def draw_sniffer(pen, cx, cy, on=False):
             pen.arc((cx + 0.24, cy + 0.36), 0.22 + k * 0.08, 0.12 + k * 0.05, 200, 340, 0.015, rgb("#7aff6a"))
 
 
+def draw_ice_axe(pen):
+    pen.capsule((0.3, 0.12), (0.58, 0.8), 0.07, rgb("#2f5fa8"))
+    pen.poly([(0.32, 0.78), (0.6, 0.86), (0.88, 0.7), (0.62, 0.8), (0.56, 0.72)], rgb("#c9d1d8"))
+    pen.poly([(0.32, 0.78), (0.18, 0.86), (0.2, 0.72)], rgb("#c9d1d8"))
+
+
+def draw_page(pen, cx, cy, s=1.0):
+    pen.poly([(cx - 0.28 * s, cy - 0.34 * s), (cx + 0.26 * s, cy - 0.3 * s), (cx + 0.3 * s, cy + 0.34 * s),
+              (cx - 0.24 * s, cy + 0.32 * s)], rgb("#f4ecd2"))
+    for k in range(5):
+        y = cy + (0.2 - k * 0.1) * s
+        pen.line((cx - 0.17 * s, y), (cx + 0.17 * s, y + 0.01 * s), 0.015 * s, rgb("#7a6a5a"))
+    pen.ellipse((cx + 0.12 * s, cy - 0.22 * s), 0.06 * s, 0.06 * s, rgb("#3fae5a"), ink=False)
+
+
 def icons():
     S = 80
 
@@ -440,6 +474,8 @@ def icons():
         icon(name, lambda p, k=kind, n=num: draw_crystal(p, 0.45, 0.45, k, 1.0, label=n))
     icon("quartz_point", lambda p: draw_crystal(p, 0.5, 0.48, "clear", 1.2))
     icon("sniffer", lambda p: draw_sniffer(p, 0.52, 0.42, on=True))
+    icon("ice_axe", draw_ice_axe)
+    icon("diary_page", lambda p: draw_page(p, 0.5, 0.5))
 
 
 def props():
@@ -543,6 +579,42 @@ def museum_props():
             pen.poly([(0.2, 0.3), (0.62, 0.3), (0.8, 0.75), (0.38, 0.75)], rgb("#e8f6fb"))
             pen.line((0.3, 0.4), (0.5, 0.62), 0.02, rgb("#ffffff"))
         save(img, w, h, f"{lab}/{name}/{name}.png")
+    iceland_props()
+
+
+def iceland_props():
+    cave = "game/rooms/ice_cave/props"
+    # The diary page, frozen into a lump of ice in the ash wall.
+    w, h = 56, 56
+    img = canvas(w, h)
+    pen = Pen(img, 0, h * SS, h * SS, outline=0.025)
+    pen.poly([(0.08, 0.06), (0.9, 0.1), (0.95, 0.85), (0.12, 0.92)], rgb("#bfe6f7", 230))
+    draw_page(pen, 0.5, 0.48, 0.9)
+    pen.line((0.2, 0.75), (0.45, 0.85), 0.03, rgb("#ffffff", 200))
+    save(img, w, h, f"{cave}/frozen_page/frozen_page.png")
+    # Gneiss's steel door, 2 frames: shut (with keypad) and open (beam light pouring out).
+    w, h = 108, 176
+    img = canvas(w * 2, h)
+    W_ = w / h
+    fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Black.ttf", round(0.09 * h * SS))
+    for k in range(2):
+        pen = Pen(img, k * w * SS, h * SS, h * SS, outline=0.008)
+        if k == 0:
+            pen.poly([(0.0, 0.0), (W_, 0.0), (W_, 1.0), (0.0, 1.0)], rgb("#8a9098"))
+            for x in (0.06, W_ - 0.06):
+                for y in (0.06, 0.5, 0.94):
+                    pen.dot((x, y), 0.012, rgb("#5a6068"))
+            pen.ellipse((W_ / 2, 0.7), 0.15, 0.15, rgb("#c8302a"))
+            pen.d.text(pen.p(W_ / 2, 0.7), "G", font=fnt, fill=(255, 245, 220, 255), anchor="mm")
+            pen.poly([(W_ - 0.2, 0.36), (W_ - 0.06, 0.36), (W_ - 0.06, 0.52), (W_ - 0.2, 0.52)], rgb("#2a2a30"))
+            for i in range(3):
+                for j in range(3):
+                    pen.dot((W_ - 0.17 + i * 0.04, 0.4 + j * 0.04), 0.01, rgb("#7aff6a"))
+        else:
+            pen.poly([(0.0, 0.0), (W_, 0.0), (W_, 1.0), (0.0, 1.0)], rgb("#9cffc8"))
+            pen.poly([(0.08, 0.0), (W_ - 0.08, 0.0), (W_ - 0.18, 0.9), (0.18, 0.9)], rgb("#e8fff2"), ink=False)
+            pen.poly([(0.0, 0.0), (0.12, 0.04), (0.12, 0.96), (0.0, 1.0)], rgb("#8a9098"))
+    save(img, w * 2, h, f"{cave}/steel_door/steel_door.png")
 
 
 if __name__ == "__main__":

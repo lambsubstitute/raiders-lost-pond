@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://cjkp1pvtw2lp4"]
+
+[ext_resource type="Script" path="res://game/rooms/glacier/room_glacier_state.gd" id="1_ogtga"]
+
+[resource]
+resource_name = "Glacier"
+script = ExtResource("1_ogtga")
+script_name = "Glacier"
+scene = "res://game/rooms/glacier/room_glacier.tscn"

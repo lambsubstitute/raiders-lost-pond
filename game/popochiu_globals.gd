@@ -6,6 +6,8 @@ extends Node
 ## Museum chain: find three crystals -> scratch-test them -> fill the Mohs display -> the shutter
 ## lifts -> Gneiss's desk -> the Sniffer -> find the quartz (not the Iceland spar) -> power the
 ## Sniffer -> Sniffer on the globe -> Iceland.
+## Iceland chain: beat Grumbold's rock-knowledge battle -> ice axe -> into the cave -> chip the
+## diary page out of the ash layers -> the eruption password -> the mountain stands up.
 
 const SAVE_SLOT := 1
 
@@ -33,6 +35,13 @@ var spar_seen := false         # saw the double image through the Iceland spar
 var quartz_point_taken := false
 var sniffer_powered := false
 var museum_done := false       # the Sniffer pointed to Iceland; end of the museum level
+var glacier_intro := false     # landed in Iceland
+var battle_won := false        # beat Grumbold in the rock-knowledge battle; got the ice axe
+var cave_seen := false
+var page_taken := false        # chipped Gneiss's diary page out of the ash layers
+var gneiss_heard := false      # Gneiss jeered over the intercom
+var door_open := false         # gave the keypad the right eruption
+var iceland_done := false      # the mountain stood up; end of the Iceland level
 var entry := ""                # which door Beth just came through ("lab"), for where she appears
 
 
@@ -44,8 +53,10 @@ func _ready() -> void:
 
 ## Which puzzle step Beth is on, for Bertie's hints.
 func current_step() -> String:
-	if museum_done:
+	if iceland_done:
 		return "done"
+	if museum_done:
+		return iceland_step()
 	if slice_done:
 		return museum_step()
 	if streak_done:
@@ -85,6 +96,16 @@ func museum_step() -> String:
 	if not I.is_item_in_inventory("Sniffer"):
 		return "take"
 	return "globe"
+
+
+func iceland_step() -> String:
+	if not battle_won:
+		return "gnome"
+	if not cave_seen:
+		return "enter_cave"
+	if not page_taken:
+		return "page"
+	return "password"
 
 
 ## Saves after each puzzle step so Beth can close the laptop and carry on later.

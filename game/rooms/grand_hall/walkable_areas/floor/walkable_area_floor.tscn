@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://crjxutghxjvjp"]
 
-[ext_resource type="Script" path="res://game/rooms/grand_hall/walkable_areas/floor/walkable_area_floor.gd" id="1_wp3m7"]
+[ext_resource type="Script" uid="uid://b32lwnvku2qqp" path="res://game/rooms/grand_hall/walkable_areas/floor/walkable_area_floor.gd" id="1_wp3m7"]
 
-[sub_resource type="NavigationPolygon" id="NavigationPolygon_rc0ei"]
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_wp3m7"]
+vertices = PackedVector2Array(1270, 688, 10, 688, 10, 549, 1270, 549)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(10, 549, 1270, 549, 1270, 688, 10, 688)])
 vertices = PackedVector2Array(10, 549, 1270, 549, 1270, 688, 10, 688)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
@@ -16,4 +18,4 @@ interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 549, 127
 
 [node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=596600598]
 modulate = Color(0, 1, 0, 1)
-navigation_polygon = SubResource("NavigationPolygon_rc0ei")
+navigation_polygon = SubResource("NavigationPolygon_wp3m7")

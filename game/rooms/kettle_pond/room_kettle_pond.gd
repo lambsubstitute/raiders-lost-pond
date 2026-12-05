@@ -68,7 +68,7 @@ func play_intro() -> void:
 	await C.player.face_right()
 	await C.player.say("...That pebble just hopped.")
 	await C.Bertie.say("Told you. Don't take me for granite.")
-	await G.show_system_text("Click on things to look at them and use them. Stuck? Click Bertie for a hint.")
+	await system_text("Click on things to look at them and use them. Stuck? Click Bertie for a hint.")
 	G.unblock()
 	Globals.intro_seen = true
 	Globals.autosave()
@@ -100,15 +100,15 @@ func streak_test() -> void:
 
 func phone_call() -> void:
 	await E.wait(0.4)
-	await G.show_system_text("Bring-bring! Bring-bring!")
+	await system_text("Bring-bring! Bring-bring!")
 	await C.player.say("Hello? Dr Beth speaking.")
-	await G.show_system_text("PRIME PRESIDENT: Dr Beth? This is the Prime President of Earth. Rocks are hopping in forty-seven countries!")
+	await system_text("PRIME PRESIDENT: Dr Beth? This is the Prime President of Earth. Rocks are hopping in forty-seven countries!")
 	await C.player.say("Forty-eight, sir. One of them's in my satchel.")
-	await G.show_system_text("PRIME PRESIDENT: Then you're our geologist! A helicopter is on its way.")
+	await system_text("PRIME PRESIDENT: Then you're our geologist! A helicopter is on its way.")
 	await C.Bertie.say("A HELICOPTER?! This is going to be ROCK-ET science!")
 	await C.player.say("Bertie, pack the apples. We're going rock hunting.")
 	Globals.slice_done = true
 	Globals.autosave()
-	await G.show_system_text("Twenty minutes and one helicopter later: the Grand Museum of Geology.")
+	await system_text("Twenty minutes and one helicopter later: the Grand Museum of Geology.")
 	G.unblock()
 	R.goto_room("GrandHall")

@@ -23,11 +23,14 @@ DESC = {
     "Reception": "Reception desk", "GiftShop": "Gift shop", "Geode": "Giant geode", "Meteorite": "Meteorite",
     "Cafe": "Café", "PlantPot": "Plant pot", "LabDoor": "Lab door", "HallDoor": "Door to the hall",
     "Desk": "Dusty desk", "Microscope": "Microscope", "RockSaw": "Rock saw", "Seismograph": "Seismograph",
-    "Globe": "Globe",
+    "Globe": "Globe", "CaveMouth": "Ice cave", "Esker": "Esker", "River": "Meltwater river",
+    "Helicopter": "Helicopter", "Volcano": "Volcano", "CaveExit": "Way out", "AshLayers": "Ash layers in the ice",
+    "Fumarole": "Steam vent", "Icicles": "Icicles",
 }
-CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Curator"}
+CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Curator", "grumbold": "Grumbold"}
 ROOM_CHARS = {"kettle_pond": ["bertie"], "crisis_room": ["president", "aide"],
-              "grand_hall": ["bertie", "curator"], "back_lab": ["bertie"]}
+              "grand_hall": ["bertie", "curator"], "back_lab": ["bertie"],
+              "glacier": ["bertie", "grumbold"], "ice_cave": ["bertie"]}
 ROOM_FLAGS = {"title": {"has_player": "false", "hide_gui": "true"},
               "crisis_room": {"has_player": "false", "hide_gui": "true"}}
 PROPS = {  # room -> prop -> (png, hframes, description)
@@ -44,6 +47,10 @@ PROPS = {  # room -> prop -> (png, hframes, description)
         "Sniffer": ("sniffer.png", 2, "Neutrino Sniffer"),
         "TrayQuartz": ("tray_quartz.png", 1, "Crystal labelled 'quartz?'"),
         "TraySpar": ("tray_spar.png", 1, "Crystal labelled 'calcite?'"),
+    },
+    "ice_cave": {
+        "FrozenPage": ("frozen_page.png", 1, "Something frozen in the ice"),
+        "SteelDoor": ("steel_door.png", 2, "Steel door"),
     },
 }
 
@@ -236,7 +243,7 @@ def item_icon(item):
 
 
 if __name__ == "__main__":
-    for r in ("title", "crisis_room", "kettle_pond", "grand_hall", "back_lab"):
+    for r in ("title", "crisis_room", "kettle_pond", "grand_hall", "back_lab", "glacier", "ice_cave"):
         layout_room(r)
     for c in CHARS:
         character(c)

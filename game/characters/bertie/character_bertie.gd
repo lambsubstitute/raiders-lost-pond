@@ -64,6 +64,22 @@ const HINTS := {
 		"We need a map. Or something round with all the countries on it...",
 		"Click the Sniffer in your bag, then click the big globe.",
 	],
+	"gnome": [
+		"The Sniffer's pointing at that ice cave.",
+		"That little man is guarding it. Talk to him, Mum!",
+		"Click the gnome by the ice cave.",
+	],
+	"enter_cave": ["He's let us past! Into the cave!", "Click the ice cave, Mum."],
+	"page": [
+		"What's that square thing frozen in the stripy ice?",
+		"It's stuck fast. Something sharp would chip it out. Grumbold lent you something sharp...",
+		"Click the ice axe, then click the thing frozen in the ice.",
+	],
+	"password": [
+		"That door needs a password.",
+		"Gneiss's page said: the eruption that stopped all the planes. You know the one, Mum!",
+		"Click the steel door and pick Eyjafjallajökull. However you say it.",
+	],
 	"done": ["Can I come in the helicopter? Can I? CAN I?"],
 }
 
@@ -149,6 +165,10 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await C.player.say("When you're forty.")
 		"CrystalMilky", "CrystalPurple", "CrystalClear", "Gypsum", "Fluorite", "Quartz", "QuartzPoint":
 			await say("Shiny! Is it a diamond? ...It's not a diamond, is it.")
+		"IceAxe":
+			await say("Grumbold said not to use it on anything he's fond of. He's not fond of ME.")
+		"DiaryPage":
+			await say("'Nobody can spell it.' I can't spell anything, Mum. I'm basically a supervillain.")
 		"Sniffer":
 			await say("It's sniffing me! Do I smell of neutrinos? I smell of BANANAS.")
 		_:

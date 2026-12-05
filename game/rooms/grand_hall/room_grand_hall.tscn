@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2e0akr5djhgu"]
 
-[ext_resource type="Script" path="res://game/rooms/grand_hall/room_grand_hall.gd" id="1_hgqs3"]
+[ext_resource type="Script" uid="uid://f635q6syjj5g" path="res://game/rooms/grand_hall/room_grand_hall.gd" id="1_hgqs3"]
 [ext_resource type="PackedScene" uid="uid://crjxutghxjvjp" path="res://game/rooms/grand_hall/walkable_areas/floor/walkable_area_floor.tscn" id="2_stakw"]
 [ext_resource type="PackedScene" uid="uid://ci2ukrd7bjksb" path="res://game/rooms/grand_hall/hotspots/reception/hotspot_reception.tscn" id="3_btvkd"]
 [ext_resource type="PackedScene" uid="uid://cw7vmvlhj37bo" path="res://game/rooms/grand_hall/props/ichthyosaur/prop_ichthyosaur.tscn" id="3_ex7g1"]
@@ -15,9 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://bgboea86vkmkb" path="res://game/rooms/grand_hall/props/crystal_clear/prop_crystal_clear.tscn" id="8_cgiac"]
 [ext_resource type="PackedScene" uid="uid://bobwetis016be" path="res://game/rooms/grand_hall/hotspots/plant_pot/hotspot_plant_pot.tscn" id="8_fra5n"]
 [ext_resource type="PackedScene" uid="uid://83knjal3xqbl" path="res://game/rooms/grand_hall/hotspots/lab_door/hotspot_lab_door.tscn" id="9_hwphg"]
-[ext_resource type="Texture2D" path="res://game/rooms/grand_hall/props/bg_grand_hall.png" id="10_bg"]
-[ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="11_bertie"]
-[ext_resource type="PackedScene" path="res://game/characters/curator/character_curator.tscn" id="12_curator"]
+[ext_resource type="Texture2D" uid="uid://rjqkwfanh7ck" path="res://game/rooms/grand_hall/props/bg_grand_hall.png" id="10_bg"]
+[ext_resource type="PackedScene" uid="uid://co506idkbfvyf" path="res://game/characters/bertie/character_bertie.tscn" id="11_bertie"]
+[ext_resource type="PackedScene" uid="uid://caemgqmcrnmqa" path="res://game/characters/curator/character_curator.tscn" id="12_curator"]
 
 [node name="RoomGrandHall" type="Node2D" unique_id=1465627046]
 script = ExtResource("1_hgqs3")
@@ -25,7 +25,7 @@ script_name = "GrandHall"
 width = 1280
 height = 720
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Sprite2D" parent="." unique_id=516449792]
 z_index = -10
 texture = ExtResource("10_bg")
 centered = false
@@ -39,6 +39,7 @@ interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 549, 127
 [node name="Props" type="Node2D" parent="." unique_id=1092421744]
 
 [node name="Ichthyosaur" parent="Props" unique_id=1359862116 instance=ExtResource("3_ex7g1")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 position = Vector2(640, 305)
 description = "Ichthyosaur skeleton"
 baseline = 0
@@ -46,6 +47,7 @@ walk_to_point = Vector2(-200, 264)
 interaction_polygon = PackedVector2Array(-150, -130, 150, -130, 150, 0, -150, 0)
 
 [node name="MohsCase" parent="Props" unique_id=1988119925 instance=ExtResource("4_evf3y")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 position = Vector2(476, 447)
 description = "Mohs hardness display"
 baseline = 0
@@ -53,6 +55,7 @@ walk_to_point = Vector2(-130, 122)
 interaction_polygon = PackedVector2Array(-80, -92, 80, -92, 80, 0, -80, 0)
 
 [node name="Shutter" parent="Props" unique_id=1930500902 instance=ExtResource("5_rngcu")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 position = Vector2(1080, 465)
 description = "Security shutter"
 baseline = 0
@@ -60,6 +63,7 @@ walk_to_point = Vector2(-108, 104)
 interaction_polygon = PackedVector2Array(-58, -184, 58, -184, 58, 0, -58, 0)
 
 [node name="CrystalMilky" parent="Props" unique_id=541349624 instance=ExtResource("6_i2scq")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 position = Vector2(718, 490)
 description = "Milky crystal"
 baseline = 0
@@ -67,6 +71,7 @@ walk_to_point = Vector2(-72, 79)
 interaction_polygon = PackedVector2Array(-22, -44, 22, -44, 22, 0, -22, 0)
 
 [node name="CrystalPurple" parent="Props" unique_id=1844739774 instance=ExtResource("7_cibtr")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 position = Vector2(228, 315)
 description = "Purple crystal"
 baseline = 0
@@ -74,6 +79,7 @@ walk_to_point = Vector2(-72, 254)
 interaction_polygon = PackedVector2Array(-22, -44, 22, -44, 22, 0, -22, 0)
 
 [node name="CrystalClear" parent="Props" unique_id=324510970 instance=ExtResource("8_cgiac")]
+obstacle_polygon = [Vector2(-16, -16), Vector2(16, -16), Vector2(16, 16), Vector2(-16, 16)]
 position = Vector2(36, 499)
 description = "Clear crystal"
 baseline = 0
@@ -136,6 +142,16 @@ interaction_polygon = PackedVector2Array(1031, 290, 1138, 290, 1138, 467, 1031, 
 [node name="Markers" type="Node2D" parent="." unique_id=476858432]
 
 [node name="Characters" type="Node2D" parent="." unique_id=1016812861]
+
+[node name="CharacterBertie *" parent="Characters" unique_id=601589535 instance=ExtResource("11_bertie")]
+position = Vector2(431, 592)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Bertie"
+
+[node name="CharacterCurator *" parent="Characters" unique_id=30581482 instance=ExtResource("12_curator")]
+position = Vector2(289, 540)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Curator"
 
 [node name="CharacterBertie" parent="Characters" instance=ExtResource("11_bertie")]
 position = Vector2(431, 592)

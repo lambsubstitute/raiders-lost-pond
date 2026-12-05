@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://s7ygawxa1hob"]
+
+[ext_resource type="Script" path="res://game/inventory_items/diary_page/inventory_item_diary_page.gd" id="1_72xgp"]
+[ext_resource type="Texture2D" path="res://game/inventory_items/diary_page/diary_page.png" id="2_icon"]
+
+[node name="ItemDiaryPage" type="TextureRect" unique_id=42296570]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_72xgp")
+script_name = "DiaryPage"
+description = "Diary Page"
+texture = ExtResource("2_icon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1218781006]

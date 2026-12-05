@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cq0oloh8bwe86"]
+
+[ext_resource type="Script" path="res://game/characters/grumbold/character_grumbold.gd" id="1_8oigd"]
+[ext_resource type="Texture2D" path="res://game/characters/grumbold/grumbold.png" id="2_sheet"]
+
+[node name="CharacterGrumbold" type="Area2D" unique_id=1980867246]
+script = ExtResource("1_8oigd")
+script_name = "Grumbold"
+cursor = 8
+interaction_polygon = PackedVector2Array()
+text_color = Color(1, 0.6, 0.45, 1)
+description = "Grumbold"
+flips_when = 2
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=547917165]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1944512709]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=365026920]
+texture = ExtResource("2_sheet")
+hframes = 10
+offset = Vector2(0, -71.0)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2061200706]
+visible = false
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=599947027]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

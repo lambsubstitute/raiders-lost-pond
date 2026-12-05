@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dd72jqri83f7"]
+
+[ext_resource type="Script" path="res://game/rooms/ice_cave/hotspots/icicles/hotspot_icicles.gd" id="1_fvudu"]
+
+[node name="Icicles" type="Area2D" unique_id=1881136632]
+script = ExtResource("1_fvudu")
+script_name = "Icicles"
+description = "Icicles"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1532972543]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
