@@ -1,5 +1,5 @@
 extends "res://tests/test_base.gd"
-## Plays the whole first slice: title, cold open, kettle pond puzzle chain, phone call.
+## Plays the first slice: title, cold open, kettle pond puzzle chain, phone call, museum arrival.
 
 
 func run() -> void:
@@ -41,4 +41,5 @@ func run() -> void:
 	await use(I.Pebble, I.StreakPlate)
 	check(Globals.streak_done, "streak test done")
 	check(Globals.slice_done, "the President phones; slice complete")
+	check(await until(func(): return Globals.museum_intro, 90.0), "the helicopter drops Beth at the museum")
 	check(not G.is_blocked, "the GUI is not left blocked after the cutscenes")

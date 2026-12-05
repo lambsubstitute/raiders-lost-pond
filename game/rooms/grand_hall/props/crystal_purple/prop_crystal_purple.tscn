@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://u0jrkcdaqiyj"]
 
 [ext_resource type="Script" path="res://game/rooms/grand_hall/props/crystal_purple/prop_crystal_purple.gd" id="1_ch3g2"]
+[ext_resource type="Texture2D" path="res://game/rooms/grand_hall/props/crystal_purple/crystal_purple.png" id="2_tex"]
 
 [node name="CrystalPurple" type="Area2D" unique_id=1844739774]
 script = ExtResource("1_ch3g2")
@@ -10,14 +11,16 @@ cursor = 1
 interaction_polygon = PackedVector2Array()
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=116194440]
-texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 1
+offset = Vector2(0, -22.0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1079453461]
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=885255671]
 visible = false
 modulate = Color(1, 1, 0, 1)
-polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+polygon = PackedVector2Array(-22, -44, 22, -44, 22, 0, -22, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1144312222]
 visible = false

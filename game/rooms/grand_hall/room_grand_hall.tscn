@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" uid="uid://bgboea86vkmkb" path="res://game/rooms/grand_hall/props/crystal_clear/prop_crystal_clear.tscn" id="8_cgiac"]
 [ext_resource type="PackedScene" uid="uid://bobwetis016be" path="res://game/rooms/grand_hall/hotspots/plant_pot/hotspot_plant_pot.tscn" id="8_fra5n"]
 [ext_resource type="PackedScene" uid="uid://83knjal3xqbl" path="res://game/rooms/grand_hall/hotspots/lab_door/hotspot_lab_door.tscn" id="9_hwphg"]
+[ext_resource type="Texture2D" path="res://game/rooms/grand_hall/props/bg_grand_hall.png" id="10_bg"]
+[ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="11_bertie"]
+[ext_resource type="PackedScene" path="res://game/characters/curator/character_curator.tscn" id="12_curator"]
 
 [node name="RoomGrandHall" type="Node2D" unique_id=1465627046]
 script = ExtResource("1_hgqs3")
@@ -22,70 +25,120 @@ script_name = "GrandHall"
 width = 1280
 height = 720
 
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("10_bg")
+centered = false
+
 [node name="WalkableAreas" type="Node2D" parent="." unique_id=1020018783]
 
 [node name="Floor" parent="WalkableAreas" unique_id=479959348 instance=ExtResource("2_stakw")]
-position = Vector2(640, 360)
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+position = Vector2(0, 0)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 549, 1270, 549, 1270, 688, 10, 688)])
 
 [node name="Props" type="Node2D" parent="." unique_id=1092421744]
 
 [node name="Ichthyosaur" parent="Props" unique_id=1359862116 instance=ExtResource("3_ex7g1")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(640, 305)
+description = "Ichthyosaur skeleton"
+baseline = 0
+walk_to_point = Vector2(-200, 264)
+interaction_polygon = PackedVector2Array(-150, -130, 150, -130, 150, 0, -150, 0)
 
 [node name="MohsCase" parent="Props" unique_id=1988119925 instance=ExtResource("4_evf3y")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(476, 447)
+description = "Mohs hardness display"
+baseline = 0
+walk_to_point = Vector2(-130, 122)
+interaction_polygon = PackedVector2Array(-80, -92, 80, -92, 80, 0, -80, 0)
 
 [node name="Shutter" parent="Props" unique_id=1930500902 instance=ExtResource("5_rngcu")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(1080, 465)
+description = "Security shutter"
+baseline = 0
+walk_to_point = Vector2(-108, 104)
+interaction_polygon = PackedVector2Array(-58, -184, 58, -184, 58, 0, -58, 0)
 
 [node name="CrystalMilky" parent="Props" unique_id=541349624 instance=ExtResource("6_i2scq")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(718, 490)
+description = "Milky crystal"
+baseline = 0
+walk_to_point = Vector2(-72, 79)
+interaction_polygon = PackedVector2Array(-22, -44, 22, -44, 22, 0, -22, 0)
 
 [node name="CrystalPurple" parent="Props" unique_id=1844739774 instance=ExtResource("7_cibtr")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(228, 315)
+description = "Purple crystal"
+baseline = 0
+walk_to_point = Vector2(-72, 254)
+interaction_polygon = PackedVector2Array(-22, -44, 22, -44, 22, 0, -22, 0)
 
 [node name="CrystalClear" parent="Props" unique_id=324510970 instance=ExtResource("8_cgiac")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(36, 499)
+description = "Clear crystal"
+baseline = 0
+walk_to_point = Vector2(72, 70)
+interaction_polygon = PackedVector2Array(-22, -44, 22, -44, 22, 0, -22, 0)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1540494112]
 
 [node name="Reception" parent="Hotspots" unique_id=1970733569 instance=ExtResource("3_btvkd")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "Reception desk"
+baseline = 535
+walk_to_point = Vector2(244, 561)
+interaction_polygon = PackedVector2Array(3, 418, 294, 418, 294, 535, 3, 535)
 
 [node name="GiftShop" parent="Hotspots" unique_id=974686462 instance=ExtResource("4_dkc01")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "Gift shop"
+baseline = 474
+walk_to_point = Vector2(103, 561)
+interaction_polygon = PackedVector2Array(95, 301, 275, 301, 275, 474, 95, 474)
 
 [node name="Geode" parent="Hotspots" unique_id=1302164385 instance=ExtResource("5_1frin")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "Giant geode"
+baseline = 467
+walk_to_point = Vector2(860, 561)
+interaction_polygon = PackedVector2Array(749, 328, 878, 328, 878, 467, 749, 467)
 
 [node name="Meteorite" parent="Hotspots" unique_id=1932232590 instance=ExtResource("6_0e4ld")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "Meteorite"
+baseline = 509
+walk_to_point = Vector2(1067, 561)
+interaction_polygon = PackedVector2Array(983, 351, 1078, 351, 1078, 509, 983, 509)
 
 [node name="Cafe" parent="Hotspots" unique_id=125534994 instance=ExtResource("7_qrqc2")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "Café"
+baseline = 548
+walk_to_point = Vector2(1205, 569)
+interaction_polygon = PackedVector2Array(1176, 377, 1280, 377, 1280, 548, 1176, 548)
 
 [node name="PlantPot" parent="Hotspots" unique_id=1895145421 instance=ExtResource("8_fra5n")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "Plant pot"
+baseline = 601
+walk_to_point = Vector2(102, 595)
+interaction_polygon = PackedVector2Array(0, 347, 100, 347, 100, 601, 0, 601)
 
 [node name="LabDoor" parent="Hotspots" unique_id=692852298 instance=ExtResource("9_hwphg")]
-position = Vector2(640, 360)
-interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+position = Vector2(0, 0)
+description = "Lab door"
+baseline = 467
+walk_to_point = Vector2(1194, 561)
+interaction_polygon = PackedVector2Array(1031, 290, 1138, 290, 1138, 467, 1031, 467)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1281895950]
 
 [node name="Markers" type="Node2D" parent="." unique_id=476858432]
 
 [node name="Characters" type="Node2D" parent="." unique_id=1016812861]
+
+[node name="CharacterBertie" parent="Characters" instance=ExtResource("11_bertie")]
+position = Vector2(431, 592)
+
+[node name="CharacterCurator" parent="Characters" instance=ExtResource("12_curator")]
+position = Vector2(289, 540)

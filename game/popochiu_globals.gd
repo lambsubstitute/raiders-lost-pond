@@ -3,6 +3,9 @@ extends Node
 ##
 ## Kettle pond chain: find the bucket -> fill it at the pond -> cool the hopping pebble ->
 ## bag it -> streak test -> the President phones.
+## Museum chain: find three crystals -> scratch-test them -> fill the Mohs display -> the shutter
+## lifts -> Gneiss's desk -> the Sniffer -> find the quartz (not the Iceland spar) -> power the
+## Sniffer -> Sniffer on the globe -> Iceland.
 
 const SAVE_SLOT := 1
 
@@ -17,6 +20,21 @@ var hint_level := 0            # how many hints Bertie has given for the current
 var hint_step := ""            # the step those hints were for
 var pun_index := 0             # next of Bertie's rock puns, so he never repeats himself too soon
 
+var museum_intro := false      # met the Curator; got the coin and penknife
+var milky_taken := false       # picked up the loose crystals in the Grand Hall
+var purple_taken := false
+var clear_taken := false
+var mohs_mask := 0             # crystals back in the display: 1 gypsum, 2 fluorite, 4 quartz
+var shutter_up := false        # display complete; the lab door is open
+var lab_visited := false
+var gneiss_known := false      # read the desk: Dr Igneous Gneiss used to work here
+var sniffer_seen := false      # found the dead Sniffer and its "runs on quartz" note
+var spar_seen := false         # saw the double image through the Iceland spar
+var quartz_point_taken := false
+var sniffer_powered := false
+var museum_done := false       # the Sniffer pointed to Iceland; end of the museum level
+var entry := ""                # which door Beth just came through ("lab"), for where she appears
+
 
 func _ready() -> void:
 	var test := OS.get_environment("RLP_TEST")
@@ -26,6 +44,10 @@ func _ready() -> void:
 
 ## Which puzzle step Beth is on, for Bertie's hints.
 func current_step() -> String:
+	if museum_done:
+		return "done"
+	if slice_done:
+		return museum_step()
 	if streak_done:
 		return "done"
 	if pebble_bagged:
@@ -39,6 +61,30 @@ func current_step() -> String:
 	if pebble_seen:
 		return "bucket"
 	return "look"
+
+
+func museum_step() -> String:
+	for c in ["CrystalMilky", "CrystalPurple", "CrystalClear"]:
+		if I.is_item_in_inventory(c):
+			return "test"
+	for c in ["Gypsum", "Fluorite", "Quartz"]:
+		if I.is_item_in_inventory(c):
+			return "case"
+	if not shutter_up:
+		return "crystals"
+	if not lab_visited:
+		return "go_lab"
+	if not gneiss_known:
+		return "lab"
+	if not sniffer_seen:
+		return "sniffer"
+	if not quartz_point_taken:
+		return "spar"
+	if not sniffer_powered:
+		return "power"
+	if not I.is_item_in_inventory("Sniffer"):
+		return "take"
+	return "globe"
 
 
 ## Saves after each puzzle step so Beth can close the laptop and carry on later.

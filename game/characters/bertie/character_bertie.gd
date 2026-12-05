@@ -34,6 +34,36 @@ const HINTS := {
 		"What's that little white tile in your satchel for?",
 		"The streak test! Click the pebble, then click the streak plate.",
 	],
+	"crystals": [
+		"The Curator said three crystals hopped off. They must be in here somewhere.",
+		"I saw something shiny by the big purple rock. And the gift shop pencils are wobbling.",
+		"Look by the geode, in the gift shop's pencil pot, and in the big plant pot!",
+	],
+	"test": [
+		"Mum, you always say test, don't guess.",
+		"Try scratching them with my coin. Or the Curator's penknife.",
+		"Click my coin, then click a crystal in your bag. If the coin can't scratch it, try the penknife.",
+	],
+	"case": [
+		"Now you know what they are, they go back in the display case.",
+		"The case has numbers on it. Two, four and seven are empty.",
+		"Click a tested crystal in your bag, then click the glass display case.",
+	],
+	"go_lab": ["The shutter's up! What's in the lab?", "Click the lab door, Mum."],
+	"lab": ["That desk is SO dusty. Whose was it?", "Click the dusty desk."],
+	"sniffer": ["What's that funny gadget on the desk?", "Click the gadget on the desk."],
+	"spar": [
+		"The note said it runs on quartz. Is there any quartz in here?",
+		"There are two clear crystals on the black bench. But everything's been hopping. The labels might be wrong.",
+		"Click each crystal on the tray to look at its label through it. Calcite makes writing look double.",
+	],
+	"power": ["Put the quartz in the gadget!", "Click the quartz in your bag, then click the gadget on the desk."],
+	"take": ["It's beeping! Take it with you, Mum.", "Click the Sniffer to pick it up."],
+	"globe": [
+		"It keeps pointing the same way. Where does that go?",
+		"We need a map. Or something round with all the countries on it...",
+		"Click the Sniffer in your bag, then click the big globe.",
+	],
 	"done": ["Can I come in the helicopter? Can I? CAN I?"],
 }
 
@@ -112,5 +142,14 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 		"HandLens":
 			await say("My eyeball looks HUGE. Cool. Gneiss.")
 			await C.player.say("It's pronounced 'nice', love. ...Oh. I see what you did.")
+		"Coin":
+			await say("My banana money! Keep it, Mum. Science needs it more than I do.")
+		"Penknife":
+			await say("Can I have a penknife?")
+			await C.player.say("When you're forty.")
+		"CrystalMilky", "CrystalPurple", "CrystalClear", "Gypsum", "Fluorite", "Quartz", "QuartzPoint":
+			await say("Shiny! Is it a diamond? ...It's not a diamond, is it.")
+		"Sniffer":
+			await say("It's sniffing me! Do I smell of neutrinos? I smell of BANANAS.")
 		_:
 			await say("What am I supposed to do with that, Mum?")

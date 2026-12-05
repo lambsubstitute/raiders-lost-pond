@@ -12,7 +12,7 @@ Writes game/characters/<name>/<name>.png, room props and item icons.
 import math
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 SS = 4  # supersample
@@ -212,6 +212,19 @@ def aide_hair(hx, hy, r):
             (hx - r * 0.6, hy - r * 0.2)]
 
 
+def curator_hair(hx, hy, r):
+    return [(hx - r * 1.0, hy - r * 0.15), (hx - r * 0.95, hy + r * 0.8), (hx - r * 0.1, hy + r * 1.12),
+            (hx + r * 0.75, hy + r * 1.0), (hx + r * 1.0, hy + r * 0.7), (hx + r * 0.35, hy + r * 0.72),
+            (hx - r * 0.35, hy + r * 0.35), (hx - r * 0.55, hy - r * 0.25)]
+
+
+def curator_bun(pen, hx, hy, r):
+    """Grey bun with a pencil stuck through it."""
+    pen.capsule((hx - r * 1.35, hy + r * 1.05), (hx - r * 0.55, hy + r * 1.5), r * 0.12, rgb("#f2c84b"))
+    pen.ellipse((hx - r * 0.85, hy + r * 1.05), r * 0.42, r * 0.38, rgb("#b9b5b0"))
+    pen.arc((hx - r * 0.85, hy + r * 1.05), r * 0.22, r * 0.2, 200, 340, 0.004, rgb("#8f8a85"))
+
+
 def clipboard(pen, hand):
     x, y = hand
     pen.poly([(x - 0.02, y + 0.09), (x + 0.07, y + 0.09), (x + 0.07, y - 0.04), (x - 0.02, y - 0.04)],
@@ -248,8 +261,14 @@ LOOKS = {
         trousers=rgb("#5b606a"), trousers_dark=rgb("#4b5058"), shoe=rgb("#2a1c14"),
         hair_top=aide_hair, glasses=True, head=0.1, torso_w=0.14, prop_in_hand=clipboard,
     ),
+    "curator": dict(  # cameo slot: placeholder look until the family picks someone
+        skin=rgb("#f1c9ad"), skin_dark=rgb("#d8ab8d"), hair=rgb("#b9b5b0"), brow=rgb("#8f8a85"),
+        top=rgb("#8a6a3f"), sleeve=rgb("#8a6a3f"), sleeve_dark=rgb("#735733"), tie=rgb("#2f6b4f"),
+        trousers=rgb("#4f5a3a"), trousers_dark=rgb("#414a30"), shoe=rgb("#3a2a1c"),
+        hair_top=curator_hair, hat=curator_bun, glasses=True, head=0.1, torso_w=0.17,
+    ),
 }
-HEIGHTS = {"beth": 200, "bertie": 150, "president": 205, "aide": 196}
+HEIGHTS = {"beth": 200, "bertie": 150, "president": 205, "aide": 196, "curator": 192}
 
 
 def sheet(name):
@@ -321,6 +340,75 @@ def draw_bucket(pen, cx, cy, water=False):
         pen.ellipse((cx + 0.08, cy + 0.31), 0.1, 0.025, rgb("#a8d4f0"), ink=False)
 
 
+def draw_coin(pen, cx, cy, r=0.3):
+    pen.ellipse((cx, cy), r, r, rgb("#c87533"))
+    pen.ellipse((cx, cy), r * 0.75, r * 0.75, rgb("#d98b45"), ink=False)
+    pen.ellipse((cx - r * 0.3, cy + r * 0.35), r * 0.2, r * 0.12, rgb("#f0b47a"), ink=False)
+
+
+def draw_penknife(pen, cx, cy):
+    pen.poly([(cx - 0.12, cy - 0.02), (cx + 0.38, cy + 0.32), (cx + 0.3, cy + 0.38), (cx - 0.16, cy + 0.08)],
+             rgb("#c9d1d8"))
+    pen.capsule((cx - 0.35, cy - 0.2), (cx - 0.05, cy + 0.04), 0.13, rgb("#c8202f"))
+    pen.poly([(cx - 0.22, cy - 0.07), (cx - 0.17, cy - 0.12), (cx - 0.13, cy - 0.07), (cx - 0.17, cy - 0.03)],
+             rgb("#ffffff"), ink=False)
+
+
+# crystal looks: (body, light facet, shape)
+CRYSTALS = {
+    "milky": ("#ece6da", "#ffffff", "slab"),
+    "purple": ("#9a5fd0", "#cfa8f0", "cube"),
+    "clear": ("#d6eef8", "#ffffff", "prism"),
+}
+
+
+def draw_crystal(pen, cx, cy, kind, s=1.0, label=None):
+    body, light, shape = CRYSTALS[kind]
+    if shape == "slab":  # gypsum: flat, pearly blade
+        pen.poly([(cx - 0.3 * s, cy - 0.18 * s), (cx + 0.18 * s, cy - 0.25 * s), (cx + 0.32 * s, cy + 0.12 * s),
+                  (cx - 0.12 * s, cy + 0.26 * s)], rgb(body))
+        pen.line((cx - 0.18 * s, cy - 0.1 * s), (cx + 0.15 * s, cy + 0.12 * s), 0.02 * s, rgb(light))
+    elif shape == "cube":  # fluorite: cubes
+        pen.poly([(cx - 0.25 * s, cy - 0.25 * s), (cx + 0.15 * s, cy - 0.25 * s), (cx + 0.15 * s, cy + 0.15 * s),
+                  (cx - 0.25 * s, cy + 0.15 * s)], rgb(body))
+        pen.poly([(cx - 0.25 * s, cy + 0.15 * s), (cx - 0.1 * s, cy + 0.28 * s), (cx + 0.3 * s, cy + 0.28 * s),
+                  (cx + 0.15 * s, cy + 0.15 * s)], rgb(light))
+        pen.poly([(cx + 0.15 * s, cy - 0.25 * s), (cx + 0.3 * s, cy - 0.12 * s), (cx + 0.3 * s, cy + 0.28 * s),
+                  (cx + 0.15 * s, cy + 0.15 * s)], rgb("#7a45ad"))
+    else:  # quartz: hexagonal prism with a point
+        pen.poly([(cx - 0.14 * s, cy - 0.3 * s), (cx + 0.14 * s, cy - 0.3 * s), (cx + 0.14 * s, cy + 0.12 * s),
+                  (cx, cy + 0.36 * s), (cx - 0.14 * s, cy + 0.12 * s)], rgb(body))
+        pen.poly([(cx - 0.14 * s, cy - 0.3 * s), (cx - 0.03 * s, cy - 0.3 * s), (cx - 0.03 * s, cy + 0.14 * s),
+                  (cx, cy + 0.36 * s), (cx - 0.14 * s, cy + 0.12 * s)], rgb(light), ink=False)
+    if label:
+        tag(pen, cx + 0.22 * s, cy - 0.28 * s, label, s)
+
+
+def tag(pen, x, y, text, s=1.0):
+    """A little white label with a number on it."""
+    pen.ellipse((x, y), 0.13 * s, 0.13 * s, rgb("#fff5c8"))
+    fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Black.ttf", round(0.17 * s * pen.h))
+    px, py = pen.p(x, y)
+    pen.d.text((px, py), text, font=fnt, fill=INK, anchor="mm")
+
+
+def draw_sniffer(pen, cx, cy, on=False):
+    """Dr Gneiss's Neutrino Sniffer: a box with a dish, a dial and an empty crystal socket."""
+    pen.poly([(cx - 0.35, cy - 0.2), (cx + 0.3, cy - 0.2), (cx + 0.3, cy + 0.15), (cx - 0.35, cy + 0.15)],
+             rgb("#6b7d5a"))
+    pen.capsule((cx + 0.15, cy + 0.15), (cx + 0.22, cy + 0.32), 0.03, rgb("#555555"))
+    pen.ellipse((cx + 0.24, cy + 0.36), 0.16, 0.06, rgb("#c9d1d8"))
+    pen.ellipse((cx - 0.15, cy - 0.02), 0.11, 0.11, rgb("#fffbe8"))
+    ang = math.radians(135 if on else 200)
+    pen.line((cx - 0.15, cy - 0.02), (cx - 0.15 + 0.09 * math.cos(ang), cy - 0.02 + 0.09 * math.sin(ang)), 0.02,
+             rgb("#c8202f"))
+    pen.ellipse((cx + 0.12, cy - 0.05), 0.06, 0.06, rgb("#7aff6a") if on else rgb("#3a3a3a"))
+    if on:
+        draw_crystal(pen, cx - 0.42, cy + 0.12, "clear", 0.35)
+        for k in range(3):
+            pen.arc((cx + 0.24, cy + 0.36), 0.22 + k * 0.08, 0.12 + k * 0.05, 200, 340, 0.015, rgb("#7aff6a"))
+
+
 def icons():
     S = 80
 
@@ -344,6 +432,14 @@ def icons():
     icon("bucket", lambda p: draw_bucket(p, 0.5, 0.45))
     icon("bucket_of_water", lambda p: draw_bucket(p, 0.5, 0.45, water=True))
     icon("pebble", lambda p: draw_pebble(p, 0.5, 0.45, calm=True))
+    icon("coin", lambda p: draw_coin(p, 0.5, 0.5))
+    icon("penknife", lambda p: draw_penknife(p, 0.5, 0.45))
+    for kind in CRYSTALS:
+        icon(f"crystal_{kind}", lambda p, k=kind: draw_crystal(p, 0.48, 0.48, k, 1.1))
+    for name, kind, num in (("gypsum", "milky", "2"), ("fluorite", "purple", "4"), ("quartz", "clear", "7")):
+        icon(name, lambda p, k=kind, n=num: draw_crystal(p, 0.45, 0.45, k, 1.0, label=n))
+    icon("quartz_point", lambda p: draw_crystal(p, 0.5, 0.48, "clear", 1.2))
+    icon("sniffer", lambda p: draw_sniffer(p, 0.52, 0.42, on=True))
 
 
 def props():
@@ -358,6 +454,95 @@ def props():
     img = canvas(w, w)
     draw_bucket(Pen(img, 0, w * SS, w * SS, outline=0.02), 0.5, 0.4)
     save(img, w, w, "game/rooms/kettle_pond/props/bucket/bucket.png")
+    museum_props()
+
+
+def museum_props():
+    hall = "game/rooms/grand_hall/props"
+    # Ichthyosaur skeleton on its board, 2 frames: wiggling one way, then the other.
+    w, h = 300, 130
+    img = canvas(w * 2, h)
+    bone = rgb("#efe4c8")
+    for k, sway in enumerate((1, -1)):
+        pen = Pen(img, k * w * SS, h * SS, h * SS, outline=0.012)
+        pts = [(0.25 + i * 0.13, 0.55 + sway * 0.12 * math.sin(i * 0.7 + 0.5)) for i in range(14)]
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            pen.capsule((x0, y0), (x1, y1), 0.035, bone)
+        for i, (x, y) in enumerate(pts[1:11]):
+            for dy in (0.14, -0.14):
+                pen.capsule((x, y), (x - 0.04, y + dy * (1 - i / 14)), 0.022, bone)
+        hx, hy = pts[0]
+        pen.poly([(hx + 0.05, hy + 0.12), (hx - 0.12, hy + 0.08), (hx - 0.24, hy + 0.0), (hx - 0.12, hy - 0.08),
+                  (hx + 0.05, hy - 0.1)], bone)
+        pen.ellipse((hx - 0.03, hy + 0.03), 0.045, 0.045, rgb("#5a4a3a"))
+        tx, ty = pts[-1]
+        pen.poly([(tx, ty), (tx + 0.16, ty + 0.18), (tx + 0.08, ty), (tx + 0.16, ty - 0.18)], bone)
+        for fx, fy in (pts[3], pts[8]):
+            pen.poly([(fx, fy - 0.03), (fx - 0.1, fy - 0.24), (fx + 0.06, fy - 0.16)], bone)
+    save(img, w * 2, h, f"{hall}/ichthyosaur/ichthyosaur.png")
+
+    # Mohs display case: 10 numbered slots; 8 frames, frame = bitmask of the three refilled slots
+    # (bit 0 gypsum in slot 2, bit 1 fluorite in slot 4, bit 2 quartz in slot 7).
+    w, h = 160, 92
+    img = canvas(w * 8, h)
+    fixed = {1: "#e9e0d8", 3: "#f2f0ee", 5: "#7cc0c9", 6: "#e8b7a0", 8: "#f2d06b", 9: "#5a7fd8", 10: "#e6f6ff"}
+    for f in range(8):
+        pen = Pen(img, f * w * SS, h * SS, h * SS, outline=0.015)
+        pen.poly([(0.05, 0.02), (1.69, 0.02), (1.69, 0.9), (0.05, 0.9)], rgb("#cfe7ef", 210))
+        pen.poly([(0.05, 0.02), (1.69, 0.02), (1.69, 0.12), (0.05, 0.12)], rgb("#8a6a3f"))
+        for i in range(10):
+            x = 0.17 + (i % 5) * 0.35
+            y = 0.68 if i < 5 else 0.3
+            pen.ellipse((x, y - 0.1), 0.13, 0.03, rgb("#5a4632"), ink=False)
+            n = i + 1
+            filled = {2: f & 1, 4: f & 2, 7: f & 4}
+            if n in fixed:
+                pen.ellipse((x, y), 0.08, 0.08, rgb(fixed[n]))
+            elif filled[n]:
+                draw_crystal(pen, x, y, {2: "milky", 4: "purple", 7: "clear"}[n], 0.35)
+            else:
+                pen.ellipse((x, y), 0.06, 0.06, rgb("#3a2e24"), ink=False)
+            tag(pen, x + 0.11, y + 0.13, str(n), 0.5)
+    save(img, w * 8, h, f"{hall}/mohs_case/mohs_case.png")
+
+    # Security shutter over the lab door (door_px is 107 x 177).
+    w, h = 116, 184
+    img = canvas(w, h)
+    pen = Pen(img, 0, h * SS, h * SS, outline=0.008)
+    W_ = w / h
+    pen.poly([(0.0, 0.0), (W_, 0.0), (W_, 1.0), (0.0, 1.0)], rgb("#9aa3ab"))
+    for k in range(1, 18):
+        pen.line((0.01, k / 18), (W_ - 0.01, k / 18), 0.008, rgb("#6f7880"))
+    pen.poly([(0.12, 0.42), (W_ - 0.12, 0.42), (W_ - 0.12, 0.55), (0.12, 0.55)], rgb("#f2c84b"))
+    fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Black.ttf", round(0.06 * pen.h))
+    pen.d.text(pen.p(W_ / 2, 0.485), "LOCKED", font=fnt, fill=INK, anchor="mm")
+    save(img, w, h, f"{hall}/shutter/shutter.png")
+
+    for kind in CRYSTALS:
+        w = 44
+        img = canvas(w, w)
+        draw_crystal(Pen(img, 0, w * SS, w * SS, outline=0.03), 0.5, 0.42, kind, 1.0)
+        save(img, w, w, f"{hall}/crystal_{kind}/crystal_{kind}.png")
+
+    lab = "game/rooms/back_lab/props"
+    w, h = 80, 60
+    img = canvas(w * 2, h)
+    for k, on in enumerate((False, True)):
+        draw_sniffer(Pen(img, k * w * SS, h * SS, h * SS, outline=0.02), 0.68, 0.4, on=on)
+    save(img, w * 2, h, f"{lab}/sniffer/sniffer.png")
+    for name, label in (("tray_quartz", "quartz?"), ("tray_spar", "calcite?")):
+        w, h = 44, 46
+        img = canvas(w, h)
+        pen = Pen(img, 0, h * SS, h * SS, outline=0.03)
+        pen.poly([(0.08, 0.02), (0.88, 0.02), (0.88, 0.2), (0.08, 0.2)], rgb("#fffbe8"))
+        fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", round(0.15 * pen.h))
+        pen.d.text(pen.p(0.48, 0.11), label, font=fnt, fill=INK, anchor="mm")
+        if name == "tray_quartz":
+            draw_crystal(pen, 0.48, 0.55, "clear", 0.8)
+        else:  # calcite: a clear rhomb
+            pen.poly([(0.2, 0.3), (0.62, 0.3), (0.8, 0.75), (0.38, 0.75)], rgb("#e8f6fb"))
+            pen.line((0.3, 0.4), (0.5, 0.62), 0.02, rgb("#ffffff"))
+        save(img, w, h, f"{lab}/{name}/{name}.png")
 
 
 if __name__ == "__main__":

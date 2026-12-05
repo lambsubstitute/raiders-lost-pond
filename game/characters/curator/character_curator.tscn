@@ -1,13 +1,16 @@
 [gd_scene format=3 uid="uid://caemgqmcrnmqa"]
 
 [ext_resource type="Script" path="res://game/characters/curator/character_curator.gd" id="1_kratl"]
+[ext_resource type="Texture2D" path="res://game/characters/curator/curator.png" id="2_sheet"]
 
 [node name="CharacterCurator" type="Area2D" unique_id=938428950]
 script = ExtResource("1_kratl")
 script_name = "Curator"
-description = "Curator"
 cursor = 8
 interaction_polygon = PackedVector2Array()
+text_color = Color(0.85, 0.7, 1, 1)
+description = "Curator"
+flips_when = 2
 
 [node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=490366]
 polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
@@ -15,6 +18,9 @@ polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=244700914]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=715828231]
+texture = ExtResource("2_sheet")
+hframes = 10
+offset = Vector2(0, -103.5)
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=624925333]
 visible = false

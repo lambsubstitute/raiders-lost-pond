@@ -59,3 +59,12 @@ func click(node: Node) -> void:
 func use(item: PopochiuInventoryItem, target: Node) -> void:
 	E.clicked = target if not target is PopochiuInventoryItem else null
 	await target._on_item_used(item)
+
+
+## Saves a screenshot to $RLP_SHOTS/<name>.png when that is set (run windowed, not headless).
+func shot(name: String) -> void:
+	var dir := OS.get_environment("RLP_SHOTS")
+	if dir == "" or DisplayServer.get_name() == "headless":
+		return
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(dir.path_join(name + ".png"))

@@ -155,12 +155,12 @@ K.text("cafe_txt", "CAFÉ", (8.4, 1.9, 2.55), M["sign_text"], size=0.28, font=BL
 hot["Cafe"] = cafe
 
 # --- big plant pot, front left
-pot = [K.cyl("plant_pot", 0.6, 0.9, (-8.2, -0.6, 0.45), M["pot"], r2=0.45, verts=20)]
-pot.append(K.disc("soil", 0.56, (-8.2, -0.6, 0.91), M["soil"], verts=20))
+pot = [K.cyl("plant_pot", 0.6, 0.9, (-6.6, -0.4, 0.45), M["pot"], r2=0.45, verts=20)]
+pot.append(K.disc("soil", 0.56, (-6.6, -0.4, 0.91), M["soil"], verts=20))
 for k in range(7):
     import math
     a = k * 2 * math.pi / 7
-    pot.append(K.blob("leaf", 0.35, (-8.2 + 0.4 * math.cos(a), -0.6 + 0.2 * math.sin(a), 1.6 + 0.25 * (k % 3)),
+    pot.append(K.blob("leaf", 0.35, (-6.6 + 0.4 * math.cos(a), -0.4 + 0.2 * math.sin(a), 1.6 + 0.25 * (k % 3)),
                       M["leaf"], scale=(0.5, 0.25, 1.2), subdiv=2, outline=0.015))
 hot["PlantPot"] = pot
 
@@ -171,8 +171,8 @@ for x in (-5, 0, 5):
     K.point((x, 3.0, 7.0), 450, (1, 0.92, 0.75), radius=0.6)
 K.point((0, -4, 4), 300, (1, 0.97, 0.9), radius=1.0)
 
-WALK = {"Reception": (-5.0, 0.3), "GiftShop": (-6.4, 0.6), "Geode": (2.6, 0.5), "Meteorite": (5.0, 0.4),
-        "LabDoor": (7.2, 0.6), "Cafe": (7.2, 0.0), "PlantPot": (-7.0, -1.0)}
+WALK = {"Reception": (-4.6, 0.3), "GiftShop": (-6.4, 0.6), "Geode": (2.6, 0.5), "Meteorite": (5.0, 0.4),
+        "LabDoor": (6.6, 0.6), "Cafe": (6.4, 0.0), "PlantPot": (-5.6, -0.9)}
 door_box = K.bbox_px(door)
 data = {
     "hotspots": {n: K.bbox_px(*objs) for n, objs in hot.items()},
@@ -187,7 +187,7 @@ data = {
         "shutter": [round(v) for v in K.to_px((7.6, 5.95, 0.0))],
         "crystalmilky": [round(v) for v in K.to_px((1.2, 4.0, 0.0))],
         "crystalpurple": [round(v) for v in K.to_px((-6.75, 5.3, 2.62))],
-        "crystalclear": [round(v) for v in K.to_px((-8.05, -0.75, 0.93))],
+        "crystalclear": [round(v) for v in K.to_px((-6.45, -0.55, 0.93))],
     },
     "door_px": door_box,
     "figure_px": round(K.to_px((0, -1.4, 0))[1] - K.to_px((0, -1.4, 1.7))[1]),

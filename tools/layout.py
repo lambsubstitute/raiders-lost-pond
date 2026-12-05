@@ -20,14 +20,36 @@ W, H = 1280, 720
 DESC = {
     "Pond": "Kettle pond", "Reeds": "Reeds", "Erratic": "Big boulder", "CoreRig": "Coring rig",
     "Sign": "Sign", "WorldMap": "World map", "Start": "Start",
+    "Reception": "Reception desk", "GiftShop": "Gift shop", "Geode": "Giant geode", "Meteorite": "Meteorite",
+    "Cafe": "Café", "PlantPot": "Plant pot", "LabDoor": "Lab door", "HallDoor": "Door to the hall",
+    "Desk": "Dusty desk", "Microscope": "Microscope", "RockSaw": "Rock saw", "Seismograph": "Seismograph",
+    "Globe": "Globe",
 }
-CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide"}
-ROOM_CHARS = {"kettle_pond": ["bertie"], "crisis_room": ["president", "aide"]}
+CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Curator"}
+ROOM_CHARS = {"kettle_pond": ["bertie"], "crisis_room": ["president", "aide"],
+              "grand_hall": ["bertie", "curator"], "back_lab": ["bertie"]}
 ROOM_FLAGS = {"title": {"has_player": "false", "hide_gui": "true"},
               "crisis_room": {"has_player": "false", "hide_gui": "true"}}
 PROPS = {  # room -> prop -> (png, hframes, description)
     "kettle_pond": {"Pebble": ("pebble.png", 2, "Hopping pebble"), "Bucket": ("bucket.png", 1, "Old bucket")},
+    "grand_hall": {
+        "Ichthyosaur": ("ichthyosaur.png", 2, "Ichthyosaur skeleton"),
+        "MohsCase": ("mohs_case.png", 8, "Mohs hardness display"),
+        "Shutter": ("shutter.png", 1, "Security shutter"),
+        "CrystalMilky": ("crystal_milky.png", 1, "Milky crystal"),
+        "CrystalPurple": ("crystal_purple.png", 1, "Purple crystal"),
+        "CrystalClear": ("crystal_clear.png", 1, "Clear crystal"),
+    },
+    "back_lab": {
+        "Sniffer": ("sniffer.png", 2, "Neutrino Sniffer"),
+        "TrayQuartz": ("tray_quartz.png", 1, "Crystal labelled 'quartz?'"),
+        "TraySpar": ("tray_spar.png", 1, "Crystal labelled 'calcite?'"),
+    },
 }
+
+
+def snake(name):
+    return re.sub(r"(?<!^)(?=[A-Z])", "_", name).lower()
 
 
 def rect(x0, y0, x1, y1):
@@ -114,6 +136,15 @@ def bake_floor(room, poly):
     p.write_text(t)
 
 
+def walk_x(x, fw, floor):
+    """Stand to the left of a prop, or to its right when that would be off the floor (relative x)."""
+    left, right = floor[0][0] + 40, floor[1][0] - 40
+    wx = x - fw // 2 - 50
+    if wx < left:
+        wx = x + fw // 2 + 50
+    return round(min(right, max(left, wx)) - x)
+
+
 def layout_room(room):
     path = ROOT / f"game/rooms/{room}/room_{room}.tscn"
     text = path.read_text()
@@ -145,17 +176,18 @@ def layout_room(room):
 
     for prop, (png, frames, desc) in PROPS.get(room, {}).items():
         x, y = d["spots"][prop.lower()]
-        img = Image.open(ROOT / f"game/rooms/{room}/props/{prop.lower()}/{png}")
+        folder = snake(prop)
+        img = Image.open(ROOT / f"game/rooms/{room}/props/{folder}/{png}")
         fw, fh = img.width // frames, img.height
         poly = rect(-fw / 2, -fh, fw / 2, 0)
         text = set_node_props(text, prop, "Props", {
             "position": f"Vector2({x}, {y})", "description": f'"{desc}"', "baseline": 0,
             # stand beside it, on the floor (the bucket sits up in the reeds, behind the walk band)
-            "walk_to_point": f"Vector2({-fw // 2 - 50}, {max(8, floor[0][1] + 20 - y)})",
+            "walk_to_point": f"Vector2({walk_x(x, fw, floor)}, {max(8, floor[0][1] + 20 - y)})",
             "interaction_polygon": vec_array(poly)})
-        pp = ROOT / f"game/rooms/{room}/props/{prop.lower()}/prop_{prop.lower()}.tscn"
+        pp = ROOT / f"game/rooms/{room}/props/{folder}/prop_{folder}.tscn"
         pt = pp.read_text()
-        pt, eid = ensure_ext(pt, "Texture2D", f"res://game/rooms/{room}/props/{prop.lower()}/{png}", "tex")
+        pt, eid = ensure_ext(pt, "Texture2D", f"res://game/rooms/{room}/props/{folder}/{png}", "tex")
         pt = set_node_props(pt, "Sprite2D", ".", {"texture": f'ExtResource("{eid}")', "hframes": frames,
                                                    "offset": f"Vector2(0, {-fh / 2})"})
         pt = re.sub(r"^texture_filter = 1\n", "", pt, flags=re.M)
@@ -204,7 +236,7 @@ def item_icon(item):
 
 
 if __name__ == "__main__":
-    for r in ("title", "crisis_room", "kettle_pond"):
+    for r in ("title", "crisis_room", "kettle_pond", "grand_hall", "back_lab"):
         layout_room(r)
     for c in CHARS:
         character(c)

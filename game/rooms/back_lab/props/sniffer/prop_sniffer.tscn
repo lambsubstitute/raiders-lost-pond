@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://xh5867mioj7x"]
 
 [ext_resource type="Script" path="res://game/rooms/back_lab/props/sniffer/prop_sniffer.gd" id="1_3iekl"]
+[ext_resource type="Texture2D" path="res://game/rooms/back_lab/props/sniffer/sniffer.png" id="2_tex"]
 
 [node name="Sniffer" type="Area2D" unique_id=29043903]
 script = ExtResource("1_3iekl")
@@ -10,14 +11,16 @@ cursor = 1
 interaction_polygon = PackedVector2Array()
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=66074475]
-texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 2
+offset = Vector2(0, -30.0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=754097497]
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=59660667]
 visible = false
 modulate = Color(1, 1, 0, 1)
-polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+polygon = PackedVector2Array(-40, -60, 40, -60, 40, 0, -40, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=482916007]
 visible = false

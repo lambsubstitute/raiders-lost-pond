@@ -1,6 +1,7 @@
 @tool
 extends GameRoom
-## Beth's kettle pond: the tutorial. Catch the hopping pebble, streak-test it, take the call.
+## Beth's kettle pond: the tutorial. Catch the hopping pebble, streak-test it, take the call,
+## then off to the museum.
 
 const Data := preload('room_kettle_pond_state.gd')
 const BETH_START := Vector2(451, 540)  # art/renders/kettle_pond.json spots.beth
@@ -41,7 +42,7 @@ func _on_room_transition_finished() -> void:
 ## Picks the story up from wherever Globals say it is.
 func _resume_story() -> void:
 	if Globals.slice_done:
-		await show_end_card()
+		R.goto_room("GrandHall")  # saved just after the call: on to the museum
 	elif Globals.streak_done:
 		# saved after the streak test but before the call finished: ring again
 		G.block()
@@ -73,7 +74,7 @@ func play_intro() -> void:
 	Globals.autosave()
 
 
-## The pebble and the streak plate, either way round. Ends the slice.
+## The pebble and the streak plate, either way round. Ends the pond level.
 func streak_test() -> void:
 	if not Globals.pebble_bagged:
 		await C.player.say("I need a sample first. One that holds still.")
@@ -108,28 +109,6 @@ func phone_call() -> void:
 	await C.player.say("Bertie, pack the apples. We're going rock hunting.")
 	Globals.slice_done = true
 	Globals.autosave()
-	await show_end_card()
+	await G.show_system_text("Twenty minutes and one helicopter later: the Grand Museum of Geology.")
 	G.unblock()
-
-
-func show_end_card() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 10
-	add_child(layer)
-	var bg := ColorRect.new()
-	bg.color = Color(0.07, 0.05, 0.06, 0.0)
-	bg.size = Vector2(1280, 720)
-	layer.add_child(bg)
-	var lbl := Label.new()
-	lbl.text = "TO BE CONTINUED...\n\nNext: the Geology Museum, an Icelandic ice cave\nand the dastardly Dr Igneous Gneiss."
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.size = Vector2(1280, 720)
-	lbl.add_theme_font_size_override("font_size", 36)
-	lbl.add_theme_color_override("font_color", Color("ffd65a"))
-	lbl.modulate.a = 0.0
-	layer.add_child(lbl)
-	var tw := create_tween()
-	tw.tween_property(bg, "color:a", 0.92, 1.2)
-	tw.tween_property(lbl, "modulate:a", 1.0, 0.8)
-	await tw.finished
+	R.goto_room("GrandHall")

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgboea86vkmkb"]
 
 [ext_resource type="Script" path="res://game/rooms/grand_hall/props/crystal_clear/prop_crystal_clear.gd" id="1_61s4s"]
+[ext_resource type="Texture2D" path="res://game/rooms/grand_hall/props/crystal_clear/crystal_clear.png" id="2_tex"]
 
 [node name="CrystalClear" type="Area2D" unique_id=324510970]
 script = ExtResource("1_61s4s")
@@ -10,14 +11,16 @@ cursor = 1
 interaction_polygon = PackedVector2Array()
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1951111757]
-texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 1
+offset = Vector2(0, -22.0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=417290252]
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=452549245]
 visible = false
 modulate = Color(1, 1, 0, 1)
-polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+polygon = PackedVector2Array(-22, -44, 22, -44, 22, 0, -22, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1510071219]
 visible = false

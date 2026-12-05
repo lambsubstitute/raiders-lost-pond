@@ -6,6 +6,8 @@
 vertices = PackedVector2Array(1270, 688, 10, 688, 10, 465, 1270, 465)
 polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3)])
 outlines = Array[PackedVector2Array]([PackedVector2Array(10, 465, 1270, 465, 1270, 688, 10, 688)])
+vertices = PackedVector2Array(10, 465, 1270, 465, 1270, 688, 10, 688)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
 agent_radius = 0.0
 
 [node name="Floor" type="Node2D" unique_id=2091013718]

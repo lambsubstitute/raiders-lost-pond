@@ -3,15 +3,16 @@
 [ext_resource type="Script" path="res://game/rooms/back_lab/walkable_areas/floor/walkable_area_floor.gd" id="1_hk5xc"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_0rj1x"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(10, 506, 1270, 506, 1270, 688, 10, 688)])
+vertices = PackedVector2Array(10, 506, 1270, 506, 1270, 688, 10, 688)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
 agent_radius = 0.0
 
 [node name="Floor" type="Node2D" unique_id=1243585173]
-position = Vector2(640, 360)
 script = ExtResource("1_hk5xc")
 script_name = "Floor"
 description = "Floor"
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 506, 1270, 506, 1270, 688, 10, 688)])
 
 [node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=1800272189]
 modulate = Color(0, 1, 0, 1)

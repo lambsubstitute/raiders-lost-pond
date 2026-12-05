@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://knrpv35kg74u"]
 
 [ext_resource type="Script" path="res://game/rooms/grand_hall/props/shutter/prop_shutter.gd" id="1_7gse6"]
+[ext_resource type="Texture2D" path="res://game/rooms/grand_hall/props/shutter/shutter.png" id="2_tex"]
 
 [node name="Shutter" type="Area2D" unique_id=1930500902]
 script = ExtResource("1_7gse6")
@@ -10,14 +11,16 @@ cursor = 1
 interaction_polygon = PackedVector2Array()
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=877304922]
-texture_filter = 1
+texture = ExtResource("2_tex")
+hframes = 1
+offset = Vector2(0, -92.0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2147351731]
 
 [node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=701729787]
 visible = false
 modulate = Color(1, 1, 0, 1)
-polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+polygon = PackedVector2Array(-58, -184, 58, -184, 58, 0, -58, 0)
 
 [node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=562832330]
 visible = false

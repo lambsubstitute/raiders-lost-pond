@@ -51,7 +51,7 @@ The Popochiu **Simple Click (high res)** template:
 
 Flavour objects: the glacial erratic boulder, the coring rig, the nature-reserve sign, the hand lens, the rock hammer, and Bertie's apple.
 
-## Museum: puzzle chain (draft for review)
+## Museum: puzzle chain
 
 The helicopter drops Beth and Bertie on the roof of the Grand Museum of Geology (a made-up museum). Inside, the neutrinos have got at the exhibits. Two rooms: the **Grand Hall** and the **Back Lab** behind it. About 12 to 15 minutes. As on the pond, every puzzle is real geology; only the Sniffer is nonsense.
 
@@ -64,13 +64,13 @@ The helicopter drops Beth and Bertie on the roof of the Grand Museum of Geology 
 | 1 | Hall | Talks to the Curator | The Mohs hardness display burst open when the rocks came alive. Its security shutter slammed down over the lab door, and it won't lift until all ten minerals are back. Three are missing. | The Mohs scale: ten minerals from talc (1) to diamond (10). Each scratches the ones below it. |
 | 2 | Hall | Picks up three unlabelled crystals lying around the hall (one under the ichthyosaur, one in the gift shop's pencil pot, one in a plant pot) | Three crystals: "milky", "purple" and "clear". Beth: "Without labels I'll have to test them." | Hardness, not colour, is how you tell them apart. |
 | 3 | Hall | Gets the test kit: a copper coin from Bertie ("my emergency banana money") and a steel penknife from the Curator | Two new items | Field hardness tools: fingernail 2.5, copper coin 3.5, steel 5.5. |
-| 4 | Hall | Scratch tests: clicking a crystal tries a fingernail; using the coin or penknife on it tries those | Milky: a fingernail scratches it, so it's **gypsum (2)**. Purple: a fingernail and coin can't, but steel can: **fluorite (4)**. Clear: nothing scratches it, so it's **quartz (7)**. Each label updates as it's identified. | Real values. Fluorite is often purple; quartz beats steel. |
+| 4 | Hall | Scratch tests: using the coin or penknife on a crystal (either way round). Beth always tries her fingernail first, so the whole ladder is said out loud | Milky: a fingernail scratches it, so it's **gypsum (2)**. Purple: a fingernail and coin can't, but steel can: **fluorite (4)**. Clear: nothing scratches it, so it's **quartz (7)**. The crystal turns into the named mineral, with its number on it. | Real values. Fluorite is often purple; quartz beats steel. |
 | 5 | Hall | Uses each identified crystal on the Mohs display | Each goes into its numbered slot. With all three back, the shutter rattles up. An untested crystal gets "I'd better test it first". | The ten-step order. |
 | 6 | Lab | Looks around: a dusty desk with a 1999 staff photo ("Dr I. Gneiss, Mineral Department") and a sacking letter about the gift shop | Beth works out who is behind it. Bertie: "He went from gneiss to nasty." | |
 | 7 | Lab | Clicks the Neutrino Sniffer on the desk | It's dead. A sticky note: "Runs on QUARTZ. Do not use the cheap stuff. - I.G." | Quartz is piezoelectric: squeeze it and it makes a tiny voltage. It's why quartz watches keep time. |
 | 8 | Lab | Finds a tray of two clear crystals labelled "quartz?" and "calcite?", the labels swapped by the hopping | Uses the hand lens (or just looks) on each, held over the label text. One shows the writing **double**: that's calcite, the variety called **Iceland spar**. The other is quartz. | Calcite's double refraction is real, and clear calcite really is called Iceland spar. Legend says Vikings used it as a "sunstone" to navigate. |
 | 9 | Lab | Uses the quartz on the Sniffer | It whirrs, beeps and points north-west. | |
-| 10 | Lab | Uses the Sniffer on the big globe | Iceland lights up. The Iceland spar's donor card reads "Donated by Dr I. Gneiss, Iceland". The President phones: "Another helicopter!" Bertie: "I love helicopters. They're un-BE-LEAF-ably fast." Beth: "That's a tree pun, Bertie." On to Iceland. | |
+| 10 | Lab | Uses the Sniffer on the big globe | The Sniffer points to Iceland, where the spar came from (its donor card, found in step 8, reads "Donated by Dr I. Gneiss, Reykjavik"). The President phones: "Another helicopter!" Bertie: "I love helicopters. They're un-BE-LEAF-ably fast." Beth: "That's a tree pun, Bertie." On to Iceland. | |
 
 **Flavour objects:** the ichthyosaur fossil skeleton, wiggling ("fossils are rock too, so they've caught it as well"); a meteorite spinning in its case; a giant amethyst geode humming like a fridge; the gift shop (pencils, a "Rock On!" mug); the museum café, where Bertie can get a banana. In the lab: rock saws, thin sections under a microscope, and a seismograph scribbling wildly.
 
@@ -80,7 +80,7 @@ The helicopter drops Beth and Bertie on the roof of the Grand Museum of Geology 
 
 **Why this works for Beth:** she knows all of this for real, so it should feel like showing off, not homework. The Mohs and calcite tests are things a geologist does in their first year, and Iceland spar links the clue to the next level.
 
-**Still to decide:** the Curator cameo (who, and what they look like); whether the café is a third room or just a corner of the hall (it's a corner in this draft).
+**Built** (Dec 2026): both rooms, the Curator (placeholder tweed look), the chain above, hints for every step and `tests/museum_test.gd`. The café is a corner of the hall. **Still to decide:** the Curator cameo (who, and what they look like).
 
 ## Iceland: the rock-knowledge battle
 
