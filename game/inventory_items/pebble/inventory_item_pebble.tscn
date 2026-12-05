@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://be7v3e3bruqc2"]
+
+[ext_resource type="Script" path="res://game/inventory_items/pebble/inventory_item_pebble.gd" id="1_i8tu1"]
+
+[node name="ItemPebble" type="TextureRect" unique_id=1271897368]
+texture_filter = 1
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_i8tu1")
+script_name = "Pebble"
+description = "Pebble"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1164038629]

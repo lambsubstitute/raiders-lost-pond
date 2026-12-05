@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://dod078gvgvva5"]
+
+[ext_resource type="Script" path="res://game/inventory_items/rock_hammer/inventory_item_rock_hammer_state.gd" id="1_4mcba"]
+
+[resource]
+resource_name = "RockHammer"
+script = ExtResource("1_4mcba")
+script_name = "RockHammer"
+scene = "res://game/inventory_items/rock_hammer/inventory_item_rock_hammer.tscn"

@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bnkvijhd85dbc"]
+
+[ext_resource type="Script" path="res://game/characters/president/character_president.gd" id="1_3btkk"]
+
+[node name="CharacterPresident" type="Area2D" unique_id=32571633]
+script = ExtResource("1_3btkk")
+script_name = "President"
+description = "President"
+cursor = 8
+interaction_polygon = PackedVector2Array()
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=1584778114]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=614827319]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=440520716]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2011822069]
+visible = false
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1928330740]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

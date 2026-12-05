@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://cim3r43kex518"]
+
+[ext_resource type="Script" path="res://game/inventory_items/streak_plate/inventory_item_streak_plate_state.gd" id="1_c4u4m"]
+
+[resource]
+resource_name = "StreakPlate"
+script = ExtResource("1_c4u4m")
+script_name = "StreakPlate"
+scene = "res://game/inventory_items/streak_plate/inventory_item_streak_plate.tscn"

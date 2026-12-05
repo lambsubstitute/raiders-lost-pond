@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://bvr8n4rkjwgt8"]
+
+[ext_resource type="Script" path="res://game/characters/bertie/character_bertie_state.gd" id="1_fr50m"]
+
+[resource]
+resource_name = "Bertie"
+script = ExtResource("1_fr50m")
+script_name = "Bertie"
+scene = "res://game/characters/bertie/character_bertie.tscn"

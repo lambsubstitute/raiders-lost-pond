@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bpamnb614l8kc"]
+
+[ext_resource type="Script" path="res://game/rooms/crisis_room/walkable_areas/floor/walkable_area_floor.gd" id="1_kwb5f"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_bc3qa"]
+outlines = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+agent_radius = 0.0
+
+[node name="Floor" type="Node2D" unique_id=865645809]
+position = Vector2(640, 360)
+script = ExtResource("1_kwb5f")
+script_name = "Floor"
+description = "Floor"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+
+[node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=606793462]
+modulate = Color(0, 1, 0, 1)
+navigation_polygon = SubResource("NavigationPolygon_bc3qa")

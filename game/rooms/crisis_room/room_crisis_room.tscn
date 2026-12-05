@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://c277t871r606t"]
+
+[ext_resource type="Script" path="res://game/rooms/crisis_room/room_crisis_room.gd" id="1_0hxy3"]
+[ext_resource type="PackedScene" uid="uid://bpamnb614l8kc" path="res://game/rooms/crisis_room/walkable_areas/floor/walkable_area_floor.tscn" id="2_qrn6l"]
+[ext_resource type="PackedScene" uid="uid://dhcwvwxkmelou" path="res://game/rooms/crisis_room/hotspots/world_map/hotspot_world_map.tscn" id="3_1uqr3"]
+
+[node name="RoomCrisisRoom" type="Node2D" unique_id=554091177]
+script = ExtResource("1_0hxy3")
+script_name = "CrisisRoom"
+width = 1280
+height = 720
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=246065342]
+
+[node name="Floor" parent="WalkableAreas" unique_id=865645809 instance=ExtResource("2_qrn6l")]
+position = Vector2(640, 360)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)])
+
+[node name="Props" type="Node2D" parent="." unique_id=1627649934]
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1195880578]
+
+[node name="WorldMap" parent="Hotspots" unique_id=1132460095 instance=ExtResource("3_1uqr3")]
+position = Vector2(640, 360)
+interaction_polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1239905422]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1806311265]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1956730922]
