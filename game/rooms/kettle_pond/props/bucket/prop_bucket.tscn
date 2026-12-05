@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://kg8ya7gbkctn"]
+
+[ext_resource type="Script" path="res://game/rooms/kettle_pond/props/bucket/prop_bucket.gd" id="1_ukntl"]
+[ext_resource type="Texture2D" path="res://game/rooms/kettle_pond/props/bucket/bucket.png" id="2_tex"]
+
+[node name="Bucket" type="Area2D" unique_id=1390969759]
+script = ExtResource("1_ukntl")
+script_name = "Bucket"
+description = "Bucket"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1867870119]
+texture = ExtResource("2_tex")
+hframes = 1
+offset = Vector2(0, -40.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1347234586]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1019092514]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-40, -80, 40, -80, 40, 0, -40, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=860514034]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

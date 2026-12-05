@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dk7wbx2jecik"]
+
+[ext_resource type="Script" path="res://game/rooms/kettle_pond/walkable_areas/floor/walkable_area_floor.gd" id="1_ffqe0"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_1guqx"]
+outlines = Array[PackedVector2Array]([PackedVector2Array(10, 465, 1270, 465, 1270, 688, 10, 688)])
+vertices = PackedVector2Array(10, 465, 1270, 465, 1270, 688, 10, 688)
+polygons = [PackedInt32Array(0, 1, 2, 3)]
+agent_radius = 0.0
+
+[node name="Floor" type="Node2D" unique_id=2091013718]
+script = ExtResource("1_ffqe0")
+script_name = "Floor"
+description = "Floor"
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 465, 1270, 465, 1270, 688, 10, 688)])
+
+[node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=413508601]
+modulate = Color(0, 1, 0, 1)
+navigation_polygon = SubResource("NavigationPolygon_1guqx")

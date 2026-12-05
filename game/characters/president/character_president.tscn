@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bnkvijhd85dbc"]
+
+[ext_resource type="Script" path="res://game/characters/president/character_president.gd" id="1_3btkk"]
+[ext_resource type="Texture2D" path="res://game/characters/president/president.png" id="2_sheet"]
+
+[node name="CharacterPresident" type="Area2D" unique_id=32571633]
+script = ExtResource("1_3btkk")
+script_name = "President"
+cursor = 8
+text_color = Color(0.65, 0.82, 1, 1)
+interaction_polygon = PackedVector2Array()
+description = "Prime President"
+flips_when = 2
+
+[node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=1584778114]
+polygon = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=614827319]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=440520716]
+texture = ExtResource("2_sheet")
+hframes = 10
+offset = Vector2(0, -110.5)
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=2011822069]
+visible = false
+polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1928330740]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true
