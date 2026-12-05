@@ -80,7 +80,10 @@ func _on_click() -> void:
 func _pick_up() -> void:
 	await C.player.walk_to_clicked()
 	await C.player.face_clicked()
+	G.block()
 	await C.player.say("Gotcha. Into the sample bag you go.")
+	await C.Bertie.say("Case closed. You're STONE cold busted!")
+	G.unblock()
 	visible = false
 	clickable = false
 	Globals.pebble_bagged = true
@@ -118,7 +121,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			I.Bucket.add()
 			_busy = false
 			await C.player.say("It's stopped! The cold slows it right down. Interesting...")
-			await C.Bertie.say("It looks grumpy.")
+			await C.Bertie.say("It looks grumpy. Bit of a rocky start to its day.")
 			G.unblock()
 			Globals.autosave()
 		"Bucket":

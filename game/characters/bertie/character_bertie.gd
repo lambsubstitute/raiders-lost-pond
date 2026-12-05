@@ -1,7 +1,7 @@
 @tool
 extends CartoonActor
 ## Bertie, Beth's 10-year-old son. Clicking him is the hint button: each click on the same
-## step goes from a nudge to the full answer. Snacks on fresh food.
+## step goes from a nudge to the full answer. Snacks on fresh food and can't stop making rock puns.
 
 const Data := preload('character_bertie_state.gd')
 
@@ -37,6 +37,30 @@ const HINTS := {
 	"done": ["Can I come in the helicopter? Can I? CAN I?"],
 }
 
+## Bertie's rock puns, told in order. Beth groans at some of them.
+const PUNS := [
+	"Why was the sedimentary rock so cheap? It was on SHALE!",
+	"What's a rock's favourite music? Rock and ROLL! Get it? ROLL!",
+	"Mum, I lava good pun.",
+	"Did you hear about the rock that fell over? It was a FELDSPAR!",
+	"Don't take me for granite, Mum.",
+	"What do you call a stone that never goes to school? A SKIPPING stone!",
+	"My jokes are like sedimentary rock. They build up over time.",
+	"Igneous is bliss.",
+	"I'm not making a mountain out of a molehill. Just a pun out of a pebble.",
+	"What did the volcano say to the other volcano? I lava you!",
+	"Why don't rocks ever get lost? They always follow the BEDROCK!",
+	"This is quartz the best day ever.",
+	"I'd tell you a joke about a boulder, but it's a bit heavy.",
+	"I'm going to sleep like a rock tonight. A big, snoring boulder.",
+]
+const GROANS := [
+	"Bertie...",
+	"That's terrible. ...I'm keeping it.",
+	"Ten out of ten for puns. Two out of ten for geology.",
+	"I'm going to pretend I didn't hear that.",
+]
+
 
 func _on_room_set() -> void:
 	face_right()
@@ -58,8 +82,20 @@ func give_hint() -> void:
 		Globals.hint_level = 0
 	var lines: Array = HINTS.get(step, HINTS.done)
 	await C.player.face_clicked()
+	if Globals.hint_level >= lines.size():
+		# already told Mum everything for this step: a pun first, then the answer again
+		await pun()
 	await say(lines[min(Globals.hint_level, lines.size() - 1)])
 	Globals.hint_level += 1
+
+
+## Tells the next rock pun. Every other one gets a groan from Beth.
+func pun() -> void:
+	var i: int = Globals.pun_index % PUNS.size()
+	Globals.pun_index += 1
+	await say(PUNS[i])
+	if i % 2 == 1:
+		await C.player.say(GROANS[(i / 2) % GROANS.size()])
 
 
 func _on_item_used(item: PopochiuInventoryItem) -> void:
@@ -70,10 +106,11 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await C.player.say("Save some for later. We might be out all day.")
 			await say("I've got three more in my backpack.")
 		"Pebble":
-			await say("Ew, it's wriggling! You keep it.")
+			await say("Ew, it's wriggling! You keep it. It's got a rocky personality.")
 		"RockHammer":
 			await C.player.say("Not a toy, Bertie. Well. Not a toy for you.")
 		"HandLens":
-			await say("My eyeball looks HUGE. Cool.")
+			await say("My eyeball looks HUGE. Cool. Gneiss.")
+			await C.player.say("It's pronounced 'nice', love. ...Oh. I see what you did.")
 		_:
 			await say("What am I supposed to do with that, Mum?")

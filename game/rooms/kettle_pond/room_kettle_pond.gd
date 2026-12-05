@@ -55,9 +55,11 @@ func play_intro() -> void:
 	await $Props/Pebble.big_hop()
 	await C.Bertie.say("MUM! That pebble just HOPPED.")
 	await C.player.say("Pebbles don't hop, love. Basic geology.")
+	await C.Bertie.say("Maybe it's into rock and roll.")
 	await $Props/Pebble.big_hop()
 	await C.player.face_right()
 	await C.player.say("...That pebble just hopped.")
+	await C.Bertie.say("Told you. Don't take me for granite.")
 	await G.show_system_text("Click on things to look at them and use them. Stuck? Click Bertie for a hint.")
 	G.unblock()
 	Globals.intro_seen = true
@@ -81,7 +83,8 @@ func streak_test() -> void:
 	await C.player.say("Neutrinos!")
 	await C.Bertie.say("What's a neutrino?")
 	await C.player.say("Tiny particles that zoom straight through everything. Billions are going through you right now.")
-	await C.Bertie.say("Gross.")
+	await C.Bertie.say("Gross. Neutrinos zooming through me AND a living pebble? I'm basically a ROCK STAR.")
+	await C.player.say("...That's actually quite good, Bertie.")
 	Globals.streak_done = true
 	Globals.autosave()
 	await phone_call()
@@ -94,7 +97,7 @@ func phone_call() -> void:
 	await G.show_system_text("PRIME PRESIDENT: Dr Beth? This is the Prime President of Earth. Rocks are hopping in forty-seven countries!")
 	await C.player.say("Forty-eight, sir. One of them's in my satchel.")
 	await G.show_system_text("PRIME PRESIDENT: Then you're our geologist! A helicopter is on its way.")
-	await C.Bertie.say("A HELICOPTER?!")
+	await C.Bertie.say("A HELICOPTER?! This is going to be ROCK-ET science!")
 	await C.player.say("Bertie, pack the apples. We're going rock hunting.")
 	Globals.slice_done = true
 	Globals.autosave()

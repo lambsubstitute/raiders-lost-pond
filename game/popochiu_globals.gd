@@ -15,6 +15,7 @@ var streak_done := false       # did the streak test: rainbow glitter, neutrinos
 var slice_done := false        # the President phoned; end of the first slice
 var hint_level := 0            # how many hints Bertie has given for the current step
 var hint_step := ""            # the step those hints were for
+var pun_index := 0             # next of Bertie's rock puns, so he never repeats himself too soon
 
 
 func _ready() -> void:
