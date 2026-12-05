@@ -26,7 +26,7 @@ A point-and-click comedy adventure made for Beth (a geologist who studies glacia
 2. **Beth's kettle pond (tutorial).** Beth and Bertie are coring pond mud when a pebble starts hopping. She catches it, streak-tests it and finds rainbow glitter: neutrinos! The President phones and sends a helicopter.
 3. **The Grand Museum of Geology (built, see below).** Exhibits are coming alive. Beth restores the Mohs hardness display with real scratch tests, gets into the back lab, learns that Dr Gneiss once worked there, and powers his old Neutrino Sniffer with a quartz crystal. It points to Iceland.
 4. **Iceland glacier and ice cave (built, see below).** Follow the Neutrino Sniffer to the beam's source under the ice. The gnome Grumbold Flintwhistle blocks the cave and only lets in someone who beats him in a rock-knowledge battle.
-5. **Gneiss's walking-mountain lair.**
+5. **Gneiss's walking-mountain lair (built, see below).** Gneiss gloats; his map shows the mountain marching on Beth's own pond, to squash the antidote. Beth fills his Rock Cycle Lock and stops the mountain beside the pond, but his cannon starts charging.
 6. **Finale back at the pond.** Count back through the varves (real yearly glacial-lake mud layers) to the Ice Age layer, the one stuff neutrinos can't touch. Core it out and fire the antidote.
 
 The first playable slice is stops 1 and 2. It ends on a "To be continued" card.
@@ -112,6 +112,18 @@ Two rooms: the **Glacier** (where the helicopter lands) and the **Ice Cave**. Bu
 | 5 | Cave | Uses the ice axe on it | Gneiss's diary page: the password is his favourite eruption, "the one that stopped every plane in Europe". (The rock hammer is too blunt, the penknife too small.) | |
 | 6 | Cave | Clicks the door | Gneiss jeers over the intercom. The keypad offers Laki, Katla, Hekla and Eyjafjallajökull; each wrong one gets a real fact. | Eyjafjallajökull's 2010 ash cloud grounded European flights. Laki 1783, Katla under Mýrdalsjökull, Hekla "the gateway to hell". |
 | 7 | Cave | Picks Eyjafjallajökull | Beth pronounces it; Bertie tries ("Eye-a-fiddle-a-yoghurt?"). The door opens, the mountain stands up, and the "To be continued: the walking-mountain lair" card shows. | |
+
+## Lair: puzzle chain
+
+One room: the control room inside the walking mountain. Built Dec 2026, with `tests/lair_test.gd`.
+
+| Step | Player does | Result | The real geology |
+|---|---|---|---|
+| 1 | Arrives | Gneiss gloats ("it's pronounced NICE"), hints there's "almost nothing" that can stop him, and goes to polish his cannon. | |
+| 2 | Clicks the map screen | "Operation: Squash": a dotted line from Iceland to Beth's pond. Beth works out why: the Ice Age clay under her pond's varves is older than his beam, so it's the antidote, and he means to sit a mountain on it. | Varves are a yearly record; the bottom ones date from the end of the Ice Age. (Neutrino-proof clay is the game's nonsense science.) |
+| 3 | Picks up three rocks | Basalt broken off the columns, a sandstone doorstop, and Gneiss's gneiss paperweight ("a ROCK-trait"). | Basalt columns crack into hexagons as lava cools. |
+| 4 | Uses each rock on the Rock Cycle Lock | A menu: the volcano, layers or squeeze socket. A wrong pick gets the reason; the right one fills it. | Igneous, sedimentary, metamorphic: the rock cycle. |
+| 5 | Pulls the lever | WALK to STOP. The mountain sits down right next to the pond. Gneiss comes back and starts charging his cannon: ten minutes. "To be continued: the finale at the pond." | |
 
 ## Speech
 

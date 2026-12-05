@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://csx56ih6qjrdw"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/hotspots/hatch/hotspot_hatch.gd" id="1_cr3un"]
+
+[node name="Hatch" type="Area2D" unique_id=1833051110]
+script = ExtResource("1_cr3un")
+script_name = "Hatch"
+description = "Hatch"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1480198346]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

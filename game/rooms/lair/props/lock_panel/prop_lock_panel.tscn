@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cyjrvpwxivpp2"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/props/lock_panel/prop_lock_panel.gd" id="1_8r7ac"]
+[ext_resource type="Texture2D" path="res://game/rooms/lair/props/lock_panel/lock_panel.png" id="2_tex"]
+
+[node name="LockPanel" type="Area2D" unique_id=490057033]
+script = ExtResource("1_8r7ac")
+script_name = "LockPanel"
+description = "Lock Panel"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1391784885]
+texture = ExtResource("2_tex")
+hframes = 8
+offset = Vector2(0, -32.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1267034044]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1774252833]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-60, -64, 60, -64, 60, 0, -60, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1136829368]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

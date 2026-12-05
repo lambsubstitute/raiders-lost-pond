@@ -80,6 +80,21 @@ const HINTS := {
 		"Gneiss's page said: the eruption that stopped all the planes. You know the one, Mum!",
 		"Click the steel door and pick Eyjafjallajökull. However you say it.",
 	],
+	"map": [
+		"What's on that big green screen, Mum?",
+		"Click the map screen. There's a dotted line on it!",
+	],
+	"rocks": [
+		"That panel by the lever has three empty holes. Rock-shaped holes.",
+		"There are rocks all over this place. By the columns, by the hatch, on his desk...",
+		"Pick up the dark rock by the columns, the doorstop by the hatch and the stripy paperweight on his desk.",
+	],
+	"lock": [
+		"Put the rocks in the lock! Volcano, layers, squashy arrows...",
+		"Igneous is from volcanoes, sedimentary is layers, metamorphic is squashed. You TAUGHT me that.",
+		"Click a rock in your bag, then click the lock panel, and pick the socket that matches.",
+	],
+	"lever": ["The lock's open! Pull the lever!", "Click the lever on the console, Mum. STOP the mountain!"],
 	"done": ["Can I come in the helicopter? Can I? CAN I?"],
 }
 
@@ -165,6 +180,8 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await C.player.say("When you're forty.")
 		"CrystalMilky", "CrystalPurple", "CrystalClear", "Gypsum", "Fluorite", "Quartz", "QuartzPoint":
 			await say("Shiny! Is it a diamond? ...It's not a diamond, is it.")
+		"Basalt", "Sandstone", "GneissRock":
+			await say("A rock! My favourite thing. After bananas. And apples. And you, Mum.")
 		"IceAxe":
 			await say("Grumbold said not to use it on anything he's fond of. He's not fond of ME.")
 		"DiaryPage":

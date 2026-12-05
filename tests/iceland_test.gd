@@ -1,6 +1,6 @@
 extends "res://tests/test_base.gd"
 ## Plays the Iceland level: landing, Grumbold's rock-knowledge battle, the ice cave, the diary
-## page and the eruption password, to the end card.
+## page and the eruption password, into the walking mountain.
 
 
 func room_is(name: String) -> bool:
@@ -55,8 +55,4 @@ func run() -> void:
 	cave.on_click("SteelDoor")
 	check(await pick("Eyjafjallaj"), "Eyjafjallajökull")
 	check(await until(func(): return Globals.iceland_done, 60.0), "the door opens and the mountain stands up")
-	check(cave.get_node("Props/SteelDoor/Sprite2D").frame == 1, "door shows open")
-	check(await until(func(): return not G.is_blocked, 60.0), "the GUI is not left blocked")
-	var card := cave.find_children("*", "Label", true, false).filter(func(l): return "TO BE CONTINUED" in l.text)
-	check(not card.is_empty(), "the end card is up by the time the GUI unblocks (the cutscene stayed blocked)")
-	await shot("iceland_end")
+	check(await until(func(): return room_is("Lair"), 60.0), "and they dive into the walking mountain")

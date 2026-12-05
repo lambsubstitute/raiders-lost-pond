@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ckwtmiuc6bjg6"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/props/sandstone/prop_sandstone.gd" id="1_4w4ob"]
+[ext_resource type="Texture2D" path="res://game/rooms/lair/props/sandstone/sandstone.png" id="2_tex"]
+
+[node name="Sandstone" type="Area2D" unique_id=269060367]
+script = ExtResource("1_4w4ob")
+script_name = "Sandstone"
+description = "Sandstone"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=244521718]
+texture = ExtResource("2_tex")
+hframes = 1
+offset = Vector2(0, -28.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=180085063]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=866870123]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1830978790]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

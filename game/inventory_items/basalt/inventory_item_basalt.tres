@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://d2600jjvce32c"]
+
+[ext_resource type="Script" path="res://game/inventory_items/basalt/inventory_item_basalt_state.gd" id="1_a6qge"]
+
+[resource]
+resource_name = "Basalt"
+script = ExtResource("1_a6qge")
+script_name = "Basalt"
+scene = "res://game/inventory_items/basalt/inventory_item_basalt.tscn"

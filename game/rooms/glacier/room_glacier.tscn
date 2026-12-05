@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://r3hqbjgvlxxf"]
 
-[ext_resource type="Script" path="res://game/rooms/glacier/room_glacier.gd" id="1_2uouy"]
+[ext_resource type="Script" uid="uid://45idqs1e4y2w" path="res://game/rooms/glacier/room_glacier.gd" id="1_2uouy"]
 [ext_resource type="PackedScene" uid="uid://dtwsbsli5ol26" path="res://game/rooms/glacier/walkable_areas/floor/walkable_area_floor.tscn" id="2_x53sn"]
 [ext_resource type="PackedScene" uid="uid://qi0xha2hxnk2" path="res://game/rooms/glacier/hotspots/cave_mouth/hotspot_cave_mouth.tscn" id="3_68jur"]
 [ext_resource type="PackedScene" uid="uid://bak77e54pv4v3" path="res://game/rooms/glacier/hotspots/esker/hotspot_esker.tscn" id="4_ewti8"]
@@ -8,9 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://y5ceyl32urjm" path="res://game/rooms/glacier/hotspots/river/hotspot_river.tscn" id="6_cq313"]
 [ext_resource type="PackedScene" uid="uid://dtg4l7h7a1i60" path="res://game/rooms/glacier/hotspots/helicopter/hotspot_helicopter.tscn" id="7_su4gl"]
 [ext_resource type="PackedScene" uid="uid://cqwqhp7v6v8gt" path="res://game/rooms/glacier/hotspots/volcano/hotspot_volcano.tscn" id="8_0k0eu"]
-[ext_resource type="Texture2D" path="res://game/rooms/glacier/props/bg_glacier.png" id="9_bg"]
-[ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="10_bertie"]
-[ext_resource type="PackedScene" path="res://game/characters/grumbold/character_grumbold.tscn" id="11_grumbold"]
+[ext_resource type="Texture2D" uid="uid://bha1q8mfa7r2w" path="res://game/rooms/glacier/props/bg_glacier.png" id="9_bg"]
+[ext_resource type="PackedScene" uid="uid://co506idkbfvyf" path="res://game/characters/bertie/character_bertie.tscn" id="10_bertie"]
+[ext_resource type="PackedScene" uid="uid://cq0oloh8bwe86" path="res://game/characters/grumbold/character_grumbold.tscn" id="11_grumbold"]
 
 [node name="RoomGlacier" type="Node2D" unique_id=771092194]
 script = ExtResource("1_2uouy")
@@ -18,7 +18,7 @@ script_name = "Glacier"
 width = 1280
 height = 720
 
-[node name="Background" type="Sprite2D" parent="."]
+[node name="Background" type="Sprite2D" parent="." unique_id=129489441]
 z_index = -10
 texture = ExtResource("9_bg")
 centered = false
@@ -80,6 +80,16 @@ interaction_polygon = PackedVector2Array(173, 0, 544, 0, 544, 348, 173, 348)
 [node name="Markers" type="Node2D" parent="." unique_id=1743269583]
 
 [node name="Characters" type="Node2D" parent="." unique_id=421065348]
+
+[node name="CharacterBertie *" parent="Characters" unique_id=1900735640 instance=ExtResource("10_bertie")]
+position = Vector2(241, 551)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Bertie"
+
+[node name="CharacterGrumbold *" parent="Characters" unique_id=1646002820 instance=ExtResource("11_grumbold")]
+position = Vector2(748, 484)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Grumbold"
 
 [node name="CharacterBertie" parent="Characters" instance=ExtResource("10_bertie")]
 position = Vector2(241, 551)

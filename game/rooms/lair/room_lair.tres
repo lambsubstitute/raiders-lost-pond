@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://c78pgbnnfnk5a"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/room_lair_state.gd" id="1_aa0k6"]
+
+[resource]
+resource_name = "Lair"
+script = ExtResource("1_aa0k6")
+script_name = "Lair"
+scene = "res://game/rooms/lair/room_lair.tscn"

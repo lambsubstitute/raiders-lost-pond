@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dy3drgycv20td"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/hotspots/cannon/hotspot_cannon.gd" id="1_alqlr"]
+
+[node name="Cannon" type="Area2D" unique_id=749128459]
+script = ExtResource("1_alqlr")
+script_name = "Cannon"
+description = "Cannon"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1036621805]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

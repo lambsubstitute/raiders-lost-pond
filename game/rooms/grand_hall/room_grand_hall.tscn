@@ -153,6 +153,16 @@ position = Vector2(289, 540)
 interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
 metadata/EDITOR_TMP_COPY_OF = "Curator"
 
+[node name="CharacterBertie *2" parent="Characters" unique_id=1071380098 instance=ExtResource("11_bertie")]
+position = Vector2(431, 592)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Bertie"
+
+[node name="CharacterCurator *2" parent="Characters" unique_id=1281432886 instance=ExtResource("12_curator")]
+position = Vector2(289, 540)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Curator"
+
 [node name="CharacterBertie" parent="Characters" instance=ExtResource("11_bertie")]
 position = Vector2(431, 592)
 

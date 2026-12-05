@@ -235,6 +235,24 @@ def gnome_hat_and_beard(pen, hx, hy, r):
     pen.ellipse((hx + r * 0.95, hy - r * 0.08), r * 0.3, r * 0.26, rgb("#f0a890"))
 
 
+def gneiss_hair(hx, hy, r):
+    """Wild, spiky black hair."""
+    pts = [(hx - r * 1.0, hy - r * 0.2)]
+    for k in range(9):
+        a = math.pi * (0.95 - k * 0.11)
+        rr = r * (1.55 if k % 2 == 0 else 1.05)
+        pts.append((hx - r * 0.15 + rr * math.cos(a), hy + r * 0.2 + rr * math.sin(a)))
+    pts += [(hx + r * 0.9, hy + r * 0.55), (hx + r * 0.2, hy + r * 0.65), (hx - r * 0.5, hy + r * 0.1)]
+    return pts
+
+
+def gneiss_goggles(pen, hx, hy, r):
+    """A grey streak in the hair and goggles pushed up on the forehead."""
+    pen.line((hx - r * 0.5, hy + r * 1.1), (hx + r * 0.1, hy + r * 1.6), 0.01, rgb("#d8d8d8"))
+    pen.line((hx - r * 0.9, hy + r * 0.62), (hx + r * 0.95, hy + r * 0.72), 0.012, rgb("#3a3a3a"))
+    pen.ellipse((hx + r * 0.55, hy + r * 0.75), r * 0.28, r * 0.24, rgb("#8fe8b0"))
+
+
 def clipboard(pen, hand):
     x, y = hand
     pen.poly([(x - 0.02, y + 0.09), (x + 0.07, y + 0.09), (x + 0.07, y - 0.04), (x - 0.02, y - 0.04)],
@@ -277,6 +295,12 @@ LOOKS = {
         trousers=rgb("#6b4a2a"), trousers_dark=rgb("#573c22"), shoe=rgb("#3a2414"),
         hat=gnome_hat_and_beard, head=0.17, leg=0.24, torso=0.24, torso_w=0.26, limb=0.09, stride=0.08,
     ),
+    "gneiss": dict(  # the villain: lab coat, wild hair, goggles
+        skin=rgb("#e8c2a6"), skin_dark=rgb("#cfa486"), hair=rgb("#1f1b22"), brow=rgb("#1f1b22"),
+        top=rgb("#f2f2ee"), sleeve=rgb("#f2f2ee"), sleeve_dark=rgb("#d6d6d0"), tie=rgb("#6a2a8a"),
+        trousers=rgb("#4a2a5a"), trousers_dark=rgb("#3a2048"), shoe=rgb("#151515"),
+        hair_top=gneiss_hair, hat=gneiss_goggles, head=0.1, torso_w=0.18,
+    ),
     "curator": dict(  # cameo slot: placeholder look until the family picks someone
         skin=rgb("#f1c9ad"), skin_dark=rgb("#d8ab8d"), hair=rgb("#b9b5b0"), brow=rgb("#8f8a85"),
         top=rgb("#8a6a3f"), sleeve=rgb("#8a6a3f"), sleeve_dark=rgb("#735733"), tie=rgb("#2f6b4f"),
@@ -284,7 +308,7 @@ LOOKS = {
         hair_top=curator_hair, hat=curator_bun, glasses=True, head=0.1, torso_w=0.17,
     ),
 }
-HEIGHTS = {"beth": 200, "bertie": 150, "president": 205, "aide": 196, "curator": 192, "grumbold": 100}
+HEIGHTS = {"beth": 200, "bertie": 150, "president": 205, "aide": 196, "curator": 192, "grumbold": 100, "gneiss": 196}
 
 
 HEADROOM = {"grumbold": 1.5}  # frame height / figure height; the gnome's hat is tall
@@ -443,6 +467,31 @@ def draw_page(pen, cx, cy, s=1.0):
     pen.ellipse((cx + 0.12 * s, cy - 0.22 * s), 0.06 * s, 0.06 * s, rgb("#3fae5a"), ink=False)
 
 
+ROCKS = {"basalt": "basalt", "sandstone": "sandstone", "gneiss": "gneiss_rock"}  # kind -> file name
+
+
+def draw_rock(pen, cx, cy, kind, s=1.0):
+    """Three rock types for Gneiss's Rock Cycle Lock."""
+    if kind == "basalt":  # a chunk of hexagonal column: dark, fine-grained
+        top = [(cx + 0.22 * s * math.cos(a), cy + 0.12 * s + 0.08 * s * math.sin(a))
+               for a in [k * math.pi / 3 for k in range(6)]]
+        pen.poly([(cx - 0.22 * s, cy + 0.12 * s), (cx - 0.22 * s, cy - 0.2 * s), (cx - 0.11 * s, cy - 0.26 * s),
+                  (cx + 0.11 * s, cy - 0.26 * s), (cx + 0.22 * s, cy - 0.2 * s), (cx + 0.22 * s, cy + 0.12 * s)],
+                 rgb("#34343a"))
+        pen.poly(top, rgb("#55555e"))
+    elif kind == "sandstone":  # a layered block
+        pen.poly([(cx - 0.3 * s, cy - 0.2 * s), (cx + 0.3 * s, cy - 0.2 * s), (cx + 0.26 * s, cy + 0.18 * s),
+                  (cx - 0.28 * s, cy + 0.2 * s)], rgb("#d9a86a"))
+        for k, c in enumerate(("#c48a50", "#e8c48a", "#b97a44")):
+            y = cy - 0.1 * s + k * 0.1 * s
+            pen.line((cx - 0.28 * s, y), (cx + 0.27 * s, y + 0.01 * s), 0.025 * s, rgb(c))
+    else:  # gneiss: stripy, banded
+        pen.ellipse((cx, cy), 0.3 * s, 0.2 * s, rgb("#c9c2bc"))
+        for k, c in enumerate(("#3a3436", "#e8e2dc", "#3a3436", "#b8a08a")):
+            y = cy - 0.1 * s + k * 0.065 * s
+            pen.arc((cx, y - 0.1 * s), 0.24 * s, 0.1 * s, 200, 340, 0.02 * s, rgb(c))
+
+
 def icons():
     S = 80
 
@@ -476,6 +525,8 @@ def icons():
     icon("sniffer", lambda p: draw_sniffer(p, 0.52, 0.42, on=True))
     icon("ice_axe", draw_ice_axe)
     icon("diary_page", lambda p: draw_page(p, 0.5, 0.5))
+    for kind in ROCKS:
+        icon(ROCKS[kind], lambda p, k=kind: draw_rock(p, 0.5, 0.45, k, 1.3))
 
 
 def props():
@@ -615,6 +666,54 @@ def iceland_props():
             pen.poly([(0.08, 0.0), (W_ - 0.08, 0.0), (W_ - 0.18, 0.9), (0.18, 0.9)], rgb("#e8fff2"), ink=False)
             pen.poly([(0.0, 0.0), (0.12, 0.04), (0.12, 0.96), (0.0, 1.0)], rgb("#8a9098"))
     save(img, w * 2, h, f"{cave}/steel_door/steel_door.png")
+    lair_props()
+
+
+def lair_props():
+    lair = "game/rooms/lair/props"
+    for kind, name in ROCKS.items():
+        w = 56
+        img = canvas(w, w)
+        draw_rock(Pen(img, 0, w * SS, w * SS, outline=0.03), 0.5, 0.32, kind, 1.3)
+        save(img, w, w, f"{lair}/{name}/{name}.png")
+    # The Rock Cycle Lock: three sockets (volcano: igneous, layers: sedimentary, squeeze:
+    # metamorphic). 8 frames, frame = bitmask of filled sockets (1 basalt, 2 sandstone, 4 gneiss).
+    w, h = 120, 64
+    img = canvas(w * 8, h)
+    for f in range(8):
+        pen = Pen(img, f * w * SS, h * SS, h * SS, outline=0.02)
+        W_ = w / h
+        pen.poly([(0.04, 0.04), (W_ - 0.04, 0.04), (W_ - 0.04, 0.96), (0.04, 0.96)], rgb("#3a3e46"))
+        for i, kind in enumerate(ROCKS):
+            x = 0.32 + i * 0.6
+            filled = f & (1 << i)
+            pen.ellipse((x, 0.38), 0.22, 0.22, rgb("#7aff6a") if filled else rgb("#1a1c20"))
+            if filled:
+                draw_rock(pen, x, 0.36, kind, 0.6)
+            # symbol above each socket
+            if i == 0:
+                pen.poly([(x - 0.12, 0.66), (x + 0.12, 0.66), (x + 0.03, 0.86), (x - 0.03, 0.86)], rgb("#e8643a"))
+            elif i == 1:
+                for k in range(3):
+                    pen.line((x - 0.13, 0.68 + k * 0.07), (x + 0.13, 0.68 + k * 0.07), 0.03, rgb("#e8c48a"))
+            else:
+                pen.line((x - 0.16, 0.76), (x - 0.04, 0.76), 0.03, rgb("#8fd0ff"))
+                pen.line((x + 0.04, 0.76), (x + 0.16, 0.76), 0.03, rgb("#8fd0ff"))
+                pen.poly([(x - 0.04, 0.82), (x, 0.76), (x - 0.04, 0.7)], rgb("#8fd0ff"), ink=False)
+                pen.poly([(x + 0.04, 0.82), (x, 0.76), (x + 0.04, 0.7)], rgb("#8fd0ff"), ink=False)
+    save(img, w * 8, h, f"{lair}/lock_panel/lock_panel.png")
+    # The steering lever, 2 frames: forward (WALK) and pulled back (STOP).
+    w, h = 64, 80
+    img = canvas(w * 2, h)
+    for k in range(2):
+        pen = Pen(img, k * w * SS, h * SS, h * SS, outline=0.02)
+        pen.poly([(0.15, 0.02), (0.65, 0.02), (0.65, 0.2), (0.15, 0.2)], rgb("#3a3e46"))
+        tip = (0.62, 0.8) if k == 0 else (0.18, 0.8)
+        pen.capsule((0.4, 0.18), tip, 0.05, rgb("#9aa3ab"))
+        pen.ellipse(tip, 0.09, 0.09, rgb("#c8302a"))
+        fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Black.ttf", round(0.1 * pen.h))
+        pen.d.text(pen.p(0.4, 0.11), "WALK" if k == 0 else "STOP", font=fnt, fill=(255, 245, 220, 255), anchor="mm")
+    save(img, w * 2, h, f"{lair}/lever/lever.png")
 
 
 if __name__ == "__main__":

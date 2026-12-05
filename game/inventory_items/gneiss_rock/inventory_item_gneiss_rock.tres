@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://wtaxm26x8haa"]
+
+[ext_resource type="Script" path="res://game/inventory_items/gneiss_rock/inventory_item_gneiss_rock_state.gd" id="1_fqo4c"]
+
+[resource]
+resource_name = "GneissRock"
+script = ExtResource("1_fqo4c")
+script_name = "GneissRock"
+scene = "res://game/inventory_items/gneiss_rock/inventory_item_gneiss_rock.tscn"

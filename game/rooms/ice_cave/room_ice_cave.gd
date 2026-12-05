@@ -7,7 +7,6 @@ extends GameRoom
 
 const Data := preload('room_ice_cave_state.gd')
 const FROM_GLACIER := Vector2(202, 544)  # art/renders/ice_cave.json spots.beth
-const END_TEXT := "TO BE CONTINUED...\n\nNext: Dr Gneiss's walking-mountain lair\nand a race back to the pond."
 const LOOKS := {
 	"CaveExit": ["The way back out to the glacier."],
 	"AshLayers": ["Black bands of volcanic ash in the ice. Every band is an eruption, snowed over and squashed into ice.",
@@ -58,7 +57,7 @@ func _sync_props() -> void:
 
 func _resume_story() -> void:
 	if Globals.iceland_done:
-		await show_end_card(END_TEXT)
+		R.goto_room("Lair")  # saved just as the mountain stood up: on to the lair
 	elif not Globals.cave_seen:
 		G.block()
 		await C.Bertie.say("Whoa. It's all BLUE.")
@@ -133,7 +132,8 @@ func chip_page() -> void:
 
 func keypad() -> void:
 	if Globals.door_open:
-		await finale()
+		Globals.entry = "cave"
+		R.goto_room("Lair")
 		return
 	G.block()
 	if not Globals.gneiss_heard:
@@ -177,5 +177,6 @@ func finale() -> void:
 	await C.Bertie.say("This is going to be EPIC. Epic-entre. Like an earthquake. ...I'll keep working on it.")
 	Globals.iceland_done = true
 	Globals.autosave()
-	await show_end_card(END_TEXT)
+	await system_text("Beth and Bertie dive through the door, into the heart of the walking mountain...")
 	G.unblock()
+	R.goto_room("Lair")

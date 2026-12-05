@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ct54qpu85gepe"]
+
+[ext_resource type="Script" path="res://game/inventory_items/sandstone/inventory_item_sandstone.gd" id="1_dhmhw"]
+[ext_resource type="Texture2D" path="res://game/inventory_items/sandstone/sandstone.png" id="2_icon"]
+
+[node name="ItemSandstone" type="TextureRect" unique_id=1767361788]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_dhmhw")
+script_name = "Sandstone"
+description = "Sandstone"
+texture = ExtResource("2_icon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1655511188]

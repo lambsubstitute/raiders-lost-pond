@@ -27,6 +27,9 @@ const DESCRIBE := {
 	"DiaryPage": ["A page from Dr Gneiss's diary.",
 		"'Day 300. Password reminder: my favourite eruption. The one that stopped every plane in Europe.'",
 		"'Nobody can spell it. Not even me.'"],
+	"Basalt": ["Basalt. Dark and fine-grained: lava that cooled fast. Igneous."],
+	"Sandstone": ["Sandstone. Sand grains glued together, layer on layer. Sedimentary."],
+	"GneissRock": ["A gneiss. Squeezed and heated deep underground until its minerals lined up in stripes. Metamorphic."],
 }
 
 

@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://d1wcgoly4efgm"]
+
+[ext_resource type="Script" path="res://game/inventory_items/sandstone/inventory_item_sandstone_state.gd" id="1_tnnsh"]
+
+[resource]
+resource_name = "Sandstone"
+script = ExtResource("1_tnnsh")
+script_name = "Sandstone"
+scene = "res://game/inventory_items/sandstone/inventory_item_sandstone.tscn"

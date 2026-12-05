@@ -8,6 +8,7 @@ const PCPresident := preload("res://game/characters/president/character_presiden
 const PCAide := preload("res://game/characters/aide/character_aide.gd")
 const PCCurator := preload("res://game/characters/curator/character_curator.gd")
 const PCGrumbold := preload("res://game/characters/grumbold/character_grumbold.gd")
+const PCGneiss := preload("res://game/characters/gneiss/character_gneiss.gd")
 # ---- classes
 
 # nodes ----
@@ -17,6 +18,7 @@ var President: PCPresident : get = get_President
 var Aide: PCAide : get = get_Aide
 var Curator: PCCurator : get = get_Curator
 var Grumbold: PCGrumbold : get = get_Grumbold
+var Gneiss: PCGneiss : get = get_Gneiss
 # ---- nodes
 
 # functions ----
@@ -26,5 +28,6 @@ func get_President() -> PCPresident: return get_runtime_character("President")
 func get_Aide() -> PCAide: return get_runtime_character("Aide")
 func get_Curator() -> PCCurator: return get_runtime_character("Curator")
 func get_Grumbold() -> PCGrumbold: return get_runtime_character("Grumbold")
+func get_Gneiss() -> PCGneiss: return get_runtime_character("Gneiss")
 # ---- functions
 

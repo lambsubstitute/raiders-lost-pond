@@ -1,0 +1,128 @@
+[gd_scene format=3 uid="uid://dc63kh3mdhv1g"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/room_lair.gd" id="1_xe36e"]
+[ext_resource type="PackedScene" uid="uid://c2fv4kvjdo531" path="res://game/rooms/lair/walkable_areas/floor/walkable_area_floor.tscn" id="2_qwtth"]
+[ext_resource type="PackedScene" uid="uid://c8tyaxl5wfp6m" path="res://game/rooms/lair/props/basalt/prop_basalt.tscn" id="3_sy5bk"]
+[ext_resource type="PackedScene" uid="uid://csx56ih6qjrdw" path="res://game/rooms/lair/hotspots/hatch/hotspot_hatch.tscn" id="3_xbvyu"]
+[ext_resource type="PackedScene" uid="uid://ckwtmiuc6bjg6" path="res://game/rooms/lair/props/sandstone/prop_sandstone.tscn" id="4_543oc"]
+[ext_resource type="PackedScene" uid="uid://nmsptqvrqliq" path="res://game/rooms/lair/hotspots/columns/hotspot_columns.tscn" id="4_le8cf"]
+[ext_resource type="PackedScene" uid="uid://cbvcukgvufd5r" path="res://game/rooms/lair/props/gneiss_rock/prop_gneiss_rock.tscn" id="5_g5c5v"]
+[ext_resource type="PackedScene" uid="uid://c0j70balrdh22" path="res://game/rooms/lair/hotspots/map_screen/hotspot_map_screen.tscn" id="5_i6ol4"]
+[ext_resource type="PackedScene" uid="uid://cyjrvpwxivpp2" path="res://game/rooms/lair/props/lock_panel/prop_lock_panel.tscn" id="6_demug"]
+[ext_resource type="PackedScene" uid="uid://0klsxuxgvdqj" path="res://game/rooms/lair/hotspots/window/hotspot_window.tscn" id="6_mqsxl"]
+[ext_resource type="PackedScene" uid="uid://cab2mpo7k5lns" path="res://game/rooms/lair/props/lever/prop_lever.tscn" id="7_an6he"]
+[ext_resource type="PackedScene" uid="uid://dy3drgycv20td" path="res://game/rooms/lair/hotspots/cannon/hotspot_cannon.tscn" id="7_cgljv"]
+[ext_resource type="PackedScene" uid="uid://de2p5jpuft60w" path="res://game/rooms/lair/hotspots/desk/hotspot_desk.tscn" id="8_ip161"]
+[ext_resource type="Texture2D" path="res://game/rooms/lair/props/bg_lair.png" id="9_bg"]
+[ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="10_bertie"]
+[ext_resource type="PackedScene" path="res://game/characters/gneiss/character_gneiss.tscn" id="11_gneiss"]
+
+[node name="RoomLair" type="Node2D" unique_id=1955738777]
+script = ExtResource("1_xe36e")
+script_name = "Lair"
+width = 1280
+height = 720
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("9_bg")
+centered = false
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=133103992]
+
+[node name="Floor" parent="WalkableAreas" unique_id=1810384410 instance=ExtResource("2_qwtth")]
+position = Vector2(0, 0)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 496, 1270, 496, 1270, 688, 10, 688)])
+
+[node name="Props" type="Node2D" parent="." unique_id=842954034]
+
+[node name="Basalt" parent="Props" unique_id=2132125038 instance=ExtResource("3_sy5bk")]
+position = Vector2(103, 554)
+description = "Dark rock"
+baseline = 0
+walk_to_point = Vector2(78, 8)
+interaction_polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
+
+[node name="Sandstone" parent="Props" unique_id=269060367 instance=ExtResource("4_543oc")]
+position = Vector2(463, 491)
+description = "Doorstop"
+baseline = 0
+walk_to_point = Vector2(-78, 25)
+interaction_polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
+
+[node name="GneissRock" parent="Props" unique_id=1982153258 instance=ExtResource("5_g5c5v")]
+position = Vector2(1111, 450)
+description = "Paperweight"
+baseline = 0
+walk_to_point = Vector2(-78, 66)
+interaction_polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
+
+[node name="LockPanel" parent="Props" unique_id=490057033 instance=ExtResource("6_demug")]
+position = Vector2(685, 410)
+description = "Rock Cycle Lock"
+baseline = 0
+walk_to_point = Vector2(-110, 106)
+interaction_polygon = PackedVector2Array(-60, -64, 60, -64, 60, 0, -60, 0)
+
+[node name="Lever" parent="Props" unique_id=765653082 instance=ExtResource("7_an6he")]
+position = Vector2(782, 410)
+description = "Steering lever"
+baseline = 0
+walk_to_point = Vector2(-82, 106)
+interaction_polygon = PackedVector2Array(-32, -80, 32, -80, 32, 0, -32, 0)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=1951865274]
+
+[node name="Hatch" parent="Hotspots" unique_id=1833051110 instance=ExtResource("3_xbvyu")]
+position = Vector2(0, 0)
+description = "Hatch"
+baseline = 454
+walk_to_point = Vector2(337, 508)
+interaction_polygon = PackedVector2Array(314, 309, 463, 309, 463, 454, 314, 454)
+
+[node name="Columns" parent="Hotspots" unique_id=626201152 instance=ExtResource("4_le8cf")]
+position = Vector2(0, 0)
+description = "Basalt columns"
+baseline = 512
+walk_to_point = Vector2(203, 516)
+interaction_polygon = PackedVector2Array(0, 164, 259, 164, 259, 512, 0, 512)
+
+[node name="MapScreen" parent="Hotspots" unique_id=941399176 instance=ExtResource("5_i6ol4")]
+position = Vector2(0, 0)
+description = "Map screen"
+baseline = 315
+walk_to_point = Vector2(613, 508)
+interaction_polygon = PackedVector2Array(487, 160, 746, 160, 746, 315, 487, 315)
+
+[node name="Window" parent="Hotspots" unique_id=625392608 instance=ExtResource("6_mqsxl")]
+position = Vector2(0, 0)
+description = "Window"
+baseline = 335
+walk_to_point = Vector2(925, 508)
+interaction_polygon = PackedVector2Array(813, 151, 999, 151, 999, 335, 813, 335)
+
+[node name="Cannon" parent="Hotspots" unique_id=749128459 instance=ExtResource("7_cgljv")]
+position = Vector2(0, 0)
+description = "Neutrino cannon"
+baseline = 313
+walk_to_point = Vector2(1102, 508)
+interaction_polygon = PackedVector2Array(1070, 0, 1280, 0, 1280, 313, 1070, 313)
+
+[node name="Desk" parent="Hotspots" unique_id=793890697 instance=ExtResource("8_ip161")]
+position = Vector2(0, 0)
+description = "Gneiss's desk"
+baseline = 559
+walk_to_point = Vector2(1026, 554)
+interaction_polygon = PackedVector2Array(1011, 392, 1280, 392, 1280, 559, 1011, 559)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1548280988]
+
+[node name="Markers" type="Node2D" parent="." unique_id=354412035]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1185131250]
+
+[node name="CharacterBertie" parent="Characters" instance=ExtResource("10_bertie")]
+position = Vector2(261, 516)
+
+[node name="CharacterGneiss" parent="Characters" instance=ExtResource("11_gneiss")]
+position = Vector2(850, 506)

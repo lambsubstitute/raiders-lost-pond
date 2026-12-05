@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://ryogh2sf64hr"]
+
+[ext_resource type="Script" path="res://game/inventory_items/gneiss_rock/inventory_item_gneiss_rock.gd" id="1_m7cpu"]
+[ext_resource type="Texture2D" path="res://game/inventory_items/gneiss_rock/gneiss_rock.png" id="2_icon"]
+
+[node name="ItemGneissRock" type="TextureRect" unique_id=770026603]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_m7cpu")
+script_name = "GneissRock"
+description = "Gneiss (the rock)"
+texture = ExtResource("2_icon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1219982222]

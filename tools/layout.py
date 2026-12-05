@@ -25,12 +25,14 @@ DESC = {
     "Desk": "Dusty desk", "Microscope": "Microscope", "RockSaw": "Rock saw", "Seismograph": "Seismograph",
     "Globe": "Globe", "CaveMouth": "Ice cave", "Esker": "Esker", "River": "Meltwater river",
     "Helicopter": "Helicopter", "Volcano": "Volcano", "CaveExit": "Way out", "AshLayers": "Ash layers in the ice",
-    "Fumarole": "Steam vent", "Icicles": "Icicles",
+    "Fumarole": "Steam vent", "Icicles": "Icicles", "Hatch": "Hatch", "Columns": "Basalt columns",
+    "MapScreen": "Map screen", "Window": "Window", "Cannon": "Neutrino cannon", "lair/Desk": "Gneiss's desk",
 }
-CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Curator", "grumbold": "Grumbold"}
+CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Curator", "grumbold": "Grumbold", "gneiss": "Dr Gneiss"}
 ROOM_CHARS = {"kettle_pond": ["bertie"], "crisis_room": ["president", "aide"],
               "grand_hall": ["bertie", "curator"], "back_lab": ["bertie"],
-              "glacier": ["bertie", "grumbold"], "ice_cave": ["bertie"]}
+              "glacier": ["bertie", "grumbold"], "ice_cave": ["bertie"],
+              "lair": ["bertie", "gneiss"]}
 ROOM_FLAGS = {"title": {"has_player": "false", "hide_gui": "true"},
               "crisis_room": {"has_player": "false", "hide_gui": "true"}}
 PROPS = {  # room -> prop -> (png, hframes, description)
@@ -51,6 +53,13 @@ PROPS = {  # room -> prop -> (png, hframes, description)
     "ice_cave": {
         "FrozenPage": ("frozen_page.png", 1, "Something frozen in the ice"),
         "SteelDoor": ("steel_door.png", 2, "Steel door"),
+    },
+    "lair": {
+        "Basalt": ("basalt.png", 1, "Dark rock"),
+        "Sandstone": ("sandstone.png", 1, "Doorstop"),
+        "GneissRock": ("gneiss_rock.png", 1, "Paperweight"),
+        "LockPanel": ("lock_panel.png", 8, "Rock Cycle Lock"),
+        "Lever": ("lever.png", 2, "Steering lever"),
     },
 }
 
@@ -173,7 +182,7 @@ def layout_room(room):
             wx = min(floor[1][0] - 20, max(floor[0][0] + 20, wx))
             wy = max(floor[0][1] + 12, wy)
             text = set_node_props(text, name, "Hotspots", {
-                "position": "Vector2(0, 0)", "description": f'"{DESC.get(name, name)}"', "baseline": y1,
+                "position": "Vector2(0, 0)", "description": f'"{DESC.get(f"{room}/{name}", DESC.get(name, name))}"', "baseline": y1,
                 "walk_to_point": f"Vector2({round(wx)}, {round(wy)})",
                 "interaction_polygon": vec_array(rect(x0, y0, x1, y1))})
     text = set_node_props(text, "Floor", "WalkableAreas", {
@@ -243,7 +252,7 @@ def item_icon(item):
 
 
 if __name__ == "__main__":
-    for r in ("title", "crisis_room", "kettle_pond", "grand_hall", "back_lab", "glacier", "ice_cave"):
+    for r in ("title", "crisis_room", "kettle_pond", "grand_hall", "back_lab", "glacier", "ice_cave", "lair"):
         layout_room(r)
     for c in CHARS:
         character(c)

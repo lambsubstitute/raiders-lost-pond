@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://nmsptqvrqliq"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/hotspots/columns/hotspot_columns.gd" id="1_5tw6d"]
+
+[node name="Columns" type="Area2D" unique_id=626201152]
+script = ExtResource("1_5tw6d")
+script_name = "Columns"
+description = "Columns"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=811953227]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

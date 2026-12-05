@@ -63,6 +63,16 @@ position = Vector2(386, 577)
 interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
 metadata/EDITOR_TMP_COPY_OF = "Aide"
 
+[node name="CharacterPresident *3" parent="Characters" unique_id=1301706156 instance=ExtResource("5_president")]
+position = Vector2(864, 561)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "President"
+
+[node name="CharacterAide *3" parent="Characters" unique_id=1566705978 instance=ExtResource("6_aide")]
+position = Vector2(386, 577)
+interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+metadata/EDITOR_TMP_COPY_OF = "Aide"
+
 [node name="CharacterPresident" parent="Characters" instance=ExtResource("5_president")]
 position = Vector2(864, 561)
 

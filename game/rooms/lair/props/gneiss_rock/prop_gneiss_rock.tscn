@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cbvcukgvufd5r"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/props/gneiss_rock/prop_gneiss_rock.gd" id="1_66x4p"]
+[ext_resource type="Texture2D" path="res://game/rooms/lair/props/gneiss_rock/gneiss_rock.png" id="2_tex"]
+
+[node name="GneissRock" type="Area2D" unique_id=1982153258]
+script = ExtResource("1_66x4p")
+script_name = "GneissRock"
+description = "Gneiss Rock"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=214371859]
+texture = ExtResource("2_tex")
+hframes = 1
+offset = Vector2(0, -28.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=566013680]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=867338571]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=523144971]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

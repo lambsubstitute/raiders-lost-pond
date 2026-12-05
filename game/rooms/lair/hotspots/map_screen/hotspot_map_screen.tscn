@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c0j70balrdh22"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/hotspots/map_screen/hotspot_map_screen.gd" id="1_goc51"]
+
+[node name="MapScreen" type="Area2D" unique_id=941399176]
+script = ExtResource("1_goc51")
+script_name = "MapScreen"
+description = "Map Screen"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1990385899]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

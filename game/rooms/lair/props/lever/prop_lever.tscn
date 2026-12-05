@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://cab2mpo7k5lns"]
+
+[ext_resource type="Script" path="res://game/rooms/lair/props/lever/prop_lever.gd" id="1_otwuo"]
+[ext_resource type="Texture2D" path="res://game/rooms/lair/props/lever/lever.png" id="2_tex"]
+
+[node name="Lever" type="Area2D" unique_id=765653082]
+script = ExtResource("1_otwuo")
+script_name = "Lever"
+description = "Lever"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1177886806]
+texture = ExtResource("2_tex")
+hframes = 2
+offset = Vector2(0, -40.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=359540797]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=962585775]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-32, -80, 32, -80, 32, 0, -32, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=1481974414]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

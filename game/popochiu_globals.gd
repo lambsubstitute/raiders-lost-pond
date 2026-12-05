@@ -8,6 +8,8 @@ extends Node
 ## Sniffer -> Sniffer on the globe -> Iceland.
 ## Iceland chain: beat Grumbold's rock-knowledge battle -> ice axe -> into the cave -> chip the
 ## diary page out of the ash layers -> the eruption password -> the mountain stands up.
+## Lair chain: Gneiss gloats -> the map (he's marching on Beth's pond, the antidote) -> three
+## rock types into the Rock Cycle Lock -> the lever stops the mountain beside the pond.
 
 const SAVE_SLOT := 1
 
@@ -42,6 +44,13 @@ var page_taken := false        # chipped Gneiss's diary page out of the ash laye
 var gneiss_heard := false      # Gneiss jeered over the intercom
 var door_open := false         # gave the keypad the right eruption
 var iceland_done := false      # the mountain stood up; end of the Iceland level
+var lair_intro := false        # met Dr Gneiss in his walking mountain
+var map_seen := false          # the map: the mountain is marching on Beth's pond, the antidote
+var basalt_taken := false
+var sandstone_taken := false
+var gneiss_rock_taken := false
+var lock_mask := 0             # Rock Cycle Lock sockets filled: 1 igneous, 2 sedimentary, 4 metamorphic
+var mountain_stopped := false  # pulled the lever: end of the lair level
 var entry := ""                # which door Beth just came through ("lab"), for where she appears
 
 
@@ -53,8 +62,10 @@ func _ready() -> void:
 
 ## Which puzzle step Beth is on, for Bertie's hints.
 func current_step() -> String:
-	if iceland_done:
+	if mountain_stopped:
 		return "done"
+	if iceland_done:
+		return lair_step()
 	if museum_done:
 		return iceland_step()
 	if slice_done:
@@ -106,6 +117,17 @@ func iceland_step() -> String:
 	if not page_taken:
 		return "page"
 	return "password"
+
+
+func lair_step() -> String:
+	if not map_seen:
+		return "map"
+	for r in ["Basalt", "Sandstone", "GneissRock"]:
+		if I.is_item_in_inventory(r):
+			return "lock"
+	if lock_mask != 7:
+		return "rocks"
+	return "lever"
 
 
 ## Saves after each puzzle step so Beth can close the laptop and carry on later.
