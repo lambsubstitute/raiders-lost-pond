@@ -196,6 +196,7 @@ data = {
         "bertie": [round(v) for v in K.to_px((-4.0, -2.4, 0))],
         "gneiss": [round(v) for v in K.to_px((7.2, -3.0, 0))],
         "coretable": [round(v) for v in K.to_px((4.4, -1.5, 0))],
+        "president": [round(v) for v in K.to_px((-9.5, -3.4, 0))],
     },
     "figure_px": round(K.to_px((0, -3.4, 0))[1] - K.to_px((0, -3.4, 1.7))[1]),
 }

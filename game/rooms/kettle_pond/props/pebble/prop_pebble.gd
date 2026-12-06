@@ -119,8 +119,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await tw.finished
 			set_calm(true)
 			Globals.pebble_calm = true
-			I.BucketOfWater.remove()
-			I.Bucket.add()
+			I.BucketOfWater.remove()  # the empty bucket stays by the pond
 			_busy = false
 			await C.player.say("It's stopped! The cold slows it right down. Interesting...")
 			await C.Bertie.say("It looks grumpy. Bit of a rocky start to its day.")

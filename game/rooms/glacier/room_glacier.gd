@@ -39,7 +39,7 @@ const QUESTIONS := [
 		"wrong": {0: "A moraine is a whole HEAP of rubble the ice leaves behind, not one lonely wanderer.",
 			2: "Holidays! Boulders do not take holidays, madam. They take MILLENNIA."},
 		"ok": "...Correct. An erratic. Though I note you took your time.",
-		"beth": "There's one by my pond. I say hello to it every morning.",
+		"beth": "There's one by my pond. I say hello to it every morning. And Birmingham is full of them: I've been recording them for years.",
 		"hint": "Like the big boulder by our pond, Mum. The one you say hello to.",
 	},
 	{
@@ -198,7 +198,7 @@ func ask(q: Dictionary, wrong_so_far: int) -> bool:
 	await C.Grumbold.say(q.q)
 	var options: Array = q.a + [BERTIE_HELP]
 	while true:
-		var i := await choose(options)
+		var i := await choose(options, q.q)
 		if i == options.size() - 1:
 			await C.Bertie.say(q.hint)
 			continue

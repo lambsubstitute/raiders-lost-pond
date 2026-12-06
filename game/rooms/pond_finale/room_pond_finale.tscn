@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://game/rooms/pond_finale/props/bg_pond_finale.png" id="9_bg"]
 [ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="10_bertie"]
 [ext_resource type="PackedScene" path="res://game/characters/gneiss/character_gneiss.tscn" id="11_gneiss"]
+[ext_resource type="PackedScene" path="res://game/characters/president/character_president.tscn" id="12_president"]
 
 [node name="RoomPondFinale" type="Node2D" unique_id=122181939]
 script = ExtResource("1_e4757")
@@ -94,3 +95,6 @@ position = Vector2(357, 506)
 
 [node name="CharacterGneiss" parent="Characters" instance=ExtResource("11_gneiss")]
 position = Vector2(1170, 526)
+
+[node name="CharacterPresident" parent="Characters" instance=ExtResource("12_president")]
+position = Vector2(-78, 540)

@@ -13,6 +13,7 @@ const ROCKS := {  # prop/item -> [Globals flag, lock bit, the right socket, wher
 	"Sandstone": ["sandstone_taken", 2, 1, "He's using a lump of sandstone as a doorstop."],
 	"GneissRock": ["gneiss_rock_taken", 4, 2, "His paperweight. A gneiss. Of course it is."],
 }
+const ROCK_NAMES := {"Basalt": "basalt", "Sandstone": "sandstone", "GneissRock": "gneiss"}
 const SOCKETS := ["The volcano socket", "The layers socket", "The squeeze socket", "Not yet"]
 const WRONG_SOCKET := {
 	"Basalt": "No. Basalt came out of a volcano as lava and cooled fast. That makes it igneous: the volcano socket.",
@@ -133,14 +134,15 @@ func read_map() -> void:
 			"B:He's going to SIT on it. With a MOUNTAIN."])
 		return
 	G.block()
-	await C.player.say("'Operation: Squash.' A dotted line from Iceland, across the sea, to England...")
-	await C.player.say("...to a little blue dot. That's MY pond! Why would he march a mountain to my pond?")
+	await C.player.say("'Operation: Squash.' A dotted line from Iceland, across the sea, over Wales, past the Malvern Hills...")
+	await C.player.say("...to a little blue dot in Herefordshire. That's MY pond! Why would he march a mountain to my pond?")
 	await C.Bertie.say("Maybe he wants to see the boulder. Everyone likes the boulder.")
 	await C.player.say("No... The varves! My pond's mud is a perfect record, one layer a year, all the way back to the Ice Age.")
 	await C.player.say("At the bottom is Ice Age clay, sealed away for twelve thousand years. Older than his beam. Untouched by it.")
-	await C.player.say("If anything can calm the rocks down, that can. That's what he's afraid of. The antidote is in my back garden!")
+	await C.player.say("If anything can calm the rocks down, that can. That's what he's afraid of. The antidote is in my pond!")
 	await C.Bertie.say("And he's going to squash it with a MOUNTAIN.")
-	await C.player.say("Not if I stop this mountain first.")
+	await C.player.say("That pond is a protected Ice Age site. I've spent years looking after it.")
+	await C.player.say("Nobody squashes it. Not if I stop this mountain first.")
 	Globals.map_seen = true
 	Globals.autosave()
 	G.unblock()
@@ -182,7 +184,7 @@ func on_use(item: String, what: String) -> void:
 
 func fill_socket(rock: String) -> void:
 	await C.player.say("Which socket does this go in?")
-	var i := await choose(SOCKETS)
+	var i := await choose(SOCKETS, "Which socket for the %s? Volcano: igneous. Layers: sedimentary. Squeeze: metamorphic." % ROCK_NAMES[rock])
 	if i == SOCKETS.size() - 1:
 		return
 	if i != ROCKS[rock][2]:
@@ -221,6 +223,6 @@ func pull_lever() -> void:
 	await C.Bertie.say("To the pond! This is getting SEDIMENTAL.")
 	Globals.mountain_stopped = true
 	Globals.autosave()
-	await system_text("Beth and Bertie slide down the mountain's leg and land in their own back garden...")
+	await system_text("Beth and Bertie slide down the mountain's leg and land in a heap beside the pond...")
 	G.unblock()
 	R.goto_room("PondFinale")

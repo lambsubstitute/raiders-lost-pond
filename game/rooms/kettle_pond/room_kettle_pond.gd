@@ -101,12 +101,14 @@ func streak_test() -> void:
 func phone_call() -> void:
 	await E.wait(0.4)
 	await system_text("Bring-bring! Bring-bring!")
-	await C.player.say("Hello? Dr Beth speaking.")
+	await C.player.say("Hello? Beth Andrews, Earth Heritage Trust.")
 	await system_text("PRIME PRESIDENT: Dr Beth? This is the Prime President of Earth. Rocks are hopping in forty-seven countries!")
 	await C.player.say("Forty-eight, sir. One of them's in my satchel.")
 	await system_text("PRIME PRESIDENT: Then you're our geologist! A helicopter is on its way.")
 	await C.Bertie.say("A HELICOPTER?! This is going to be ROCK-ET science!")
 	await C.player.say("Bertie, pack the apples. We're going rock hunting.")
+	if I.is_item_in_inventory("StreakPlate"):
+		I.StreakPlate.remove()  # done with: keeps the inventory bar short
 	Globals.slice_done = true
 	Globals.autosave()
 	await system_text("Twenty minutes and one helicopter later: the Grand Museum of Geology.")

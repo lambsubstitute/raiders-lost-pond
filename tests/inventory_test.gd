@@ -31,3 +31,12 @@ func run() -> void:
 	await pond.on_item_used(I.active)
 	check(I.is_item_in_inventory("BucketOfWater"), "then clicking the pond fills the bucket")
 	check(I.active == null, "the cursor goes back to normal after using an item")
+
+	# a full late-game bag still fits on the bar
+	for it in ["RockHammer", "HandLens", "StreakPlate", "Apple", "Pebble", "Coin", "Penknife", "Sniffer",
+			"IceAxe", "DiaryPage", "Basalt", "Sandstone", "GneissRock"]:
+		I.get_item_instance(it).add()
+	await wait(3.0)
+	var off := get_tree().root.find_children("*", "PopochiuInventoryItem", true, false).filter(func(n):
+		return n.is_visible_in_tree() and (n.get_global_rect().position.x < 0 or n.get_global_rect().end.x > 1200))
+	check(off.is_empty(), "all fourteen items fit on the inventory bar %s" % [off.map(func(n): return n.script_name)])

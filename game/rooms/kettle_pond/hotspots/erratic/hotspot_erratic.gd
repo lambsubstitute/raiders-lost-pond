@@ -8,6 +8,7 @@ func _on_click() -> void:
 	await C.player.face_clicked()
 	await C.player.say("A glacial erratic. The ice carried this boulder here from miles away, then melted and left it behind.")
 	await C.player.say("Like a giant who forgot their luggage.")
+	await C.player.say("Birmingham's full of them too. I've spent years recording those.")
 	if Globals.pebble_seen and not Globals.pebble_calm:
 		await C.player.say("At least THIS one isn't hopping. Yet.")
 

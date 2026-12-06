@@ -9,6 +9,10 @@ A point-and-click comedy adventure made for Beth (a geologist who studies glacia
 3. **Nobody gets stuck.** One click does everything. No death, no dead ends. Bertie gives hints that start as a nudge and end with the answer. Once he has given the answer, he tells a rock pun before giving it again.
 4. **Light and very family friendly.** Rock puns welcome.
 
+## Beth's real work (for personal touches)
+
+Beth Andrews is a geoconservation specialist with the Herefordshire and Worcestershire Earth Heritage Trust (outreach, and now a trustee and director). She records, protects and explains local geological heritage across the West Midlands: interpretation panels, public talks (such as "Stories in Deep Time"), Herefordshire's Ice Age landscapes and Ice Age ponds, the Malvern Hills quarries, and the Birmingham Erratic Boulders Project. The game nods to these: Gneiss is squashing a protected Ice Age pond (her job is protecting it), the erratic lines mention Birmingham's boulders, the mountain marches past the Malverns, the Curator has been to her talk, and at the end she promises an interpretation panel for Herefordshire's newest hill.
+
 ## Cast
 
 | Character | Role |
@@ -136,7 +140,7 @@ Back at the kettle pond (`PondFinale`, the pond's art re-rendered with the walki
 | 3 | Uses the penknife on the core | Cuts out the Ice Age clay. | Clay holds its shape when squeezed. |
 | 4 | Uses the clay on Bertie | Bertie, "the best bowler in Year Six", bowls it into the cannon as it fires. The beam goes through the clay and comes out blue and calm; rocks stop hopping all over the world. The mountain sits down and becomes a hill ("a GNEISS hill"). The President phones. "Is it lunchtime yet?" "Yes, Bertie." Then the ending card. | |
 
-The ending card's text is `ENDING` in `game/rooms/pond_finale/room_pond_finale.gd`. For now it says "THE END / Merry Christmas, Dr Beth! / Love from all of us x"; the family's own message replaces it.
+The ending card's text is `ENDING` in `game/rooms/pond_finale/room_pond_finale.gd`: "THE END / Merry Christmas, Beth, Paul and Bertie! / Love from Jen and Beef x".
 
 ## Speech
 
@@ -167,9 +171,30 @@ All original, made from scratch by `tools/audio.py` (a small synth in plain Pyth
 
 `tests/run_tests.sh` runs each `tests/*_test.gd` in the real game, headless. `RLP_TEST=<name>` loads `tests/<name>_test.gd` (see `game/popochiu_globals.gd`). A test prints `[pass]` or `[fail]` lines and quits with code 0 or 1.
 
+## Review, Dec 2026: improvements
+
+From a full review of the art, screenshots and scripts. Ticked items are done.
+
+Gameplay
+- [x] 1. Late-game items ran off the inventory bar (about ten fit). Used-up items now go (the bucket after the pebble, the streak plate after the pond, Bertie's coin after the museum, the diary page after the door), and the bar shrinks its icons when it's full.
+- [x] 2. Grumbold's question vanished while the answer buttons showed. `choose()` now takes a prompt, shown above the buttons (also on the keypad, the lock and the core).
+- [ ] 3. Clickable things can be hard to spot (the Sniffer, the crystal tray, the lair rocks). A sparkle on clickables, or a button that flashes them.
+- [ ] 4. The finale countdown has no visible tension: a charge meter or a growing glow at the cannon.
+
+Story
+- [x] 5. Beth's real work woven in (see "Beth's real work").
+- [x] 6. Payoffs: the ice axe goes back to Grumbold clean, the tutorial pebble calms down and becomes Bertie's pet (Rocky), Gneiss ends up running the museum gift shop.
+- [x] 7. A bigger ending: the President turns up in person ("Get me a MEDAL, STAT!"), then a credits roll before the family's message.
+
+Graphics
+- [ ] 8. Beth's, Bertie's and the Curator's real looks.
+- [ ] 9. Wasted screen: the bottom third of most rooms is empty floor, and the top 120 px is under the inventory bar (hiding the museum sign, the lair cannon, the icicles). Re-frame the cameras or add foreground details.
+- [ ] 10. Room fixes: the glacier is flat (crevasses, blue ice bands, far peaks); the ice cave's exit is a plain white disc and its ash bands float off the wall; the back lab has a bare wall and a stray shadow wedge; the café sign is cut off ("CA"); the lair window's sea is a flat strip and orange bars float on its walls.
+- [ ] 11. Gentle movement: pond ripples, volcano smoke, the seismograph needle, the blinking map, steam.
+- [ ] 12. The ending screen: show the mountain sat down as a hill, with confetti.
+
 ## Still open
 
 - Beth's personal details (her real ponds, fieldwork places, catchphrases, in-jokes, pets).
 - Family cameos, and whether the world leader is a family cameo.
 - Bertie's catchphrases beyond the rock puns.
-- The ending message (written by the family): replace `ENDING` in `room_pond_finale.gd`.

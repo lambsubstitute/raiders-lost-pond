@@ -9,8 +9,42 @@ extends GameRoom
 
 const Data := preload('room_pond_finale_state.gd')
 const BETH_START := Vector2(451, 540)  # art/renders/pond_finale.json spots.beth
-## The family's message to Beth goes in here.
-const ENDING := "THE END\n\nMerry Christmas, Dr Beth!\n\nLove from all of us x"
+## The message to the family at the very end.
+const ENDING := "THE END\n\nMerry Christmas, Beth, Paul and Bertie!\n\nLove from Jen and Beef x"
+const PRESIDENT_IN := Vector2(200, 532)
+const CREDITS := """RAIDERS OF THE LOST POND
+
+
+Starring
+
+DR BETH ANDREWS
+as herself
+
+BERTIE
+chief rock-punner
+
+THE PRIME PRESIDENT OF EARTH
+
+THE AIDE
+
+THE CURATOR
+
+GRUMBOLD FLINTWHISTLE
+guardian of the ice cave, aged 412
+
+DR IGNEOUS GNEISS
+now managing the museum gift shop
+
+and introducing
+ROCKY
+the pebble
+
+
+Filmed on location in Herefordshire, Iceland
+and inside a walking mountain
+
+No rocks were harmed in the making of this game.
+A few were mildly inconvenienced."""
 const LAYERS := ["The black band near the top", "The pale band in the middle", "The grey clay at the very bottom",
 	"Let me think"]
 const LOOKS := {
@@ -52,6 +86,7 @@ func _on_room_transition_finished() -> void:
 func _sync_props() -> void:
 	$Props/CoreTable/Sprite2D.frame = 2 if Globals.clay_taken else (1 if Globals.core_taken else 0)
 	C.Gneiss.face_left()
+	C.President.visible = Globals.antidote_fired  # he flies in at the very end
 
 
 func _resume_story() -> void:
@@ -65,10 +100,13 @@ func _resume_story() -> void:
 
 func arrival() -> void:
 	G.block()
-	await C.Bertie.say("We're home! And there's a MOUNTAIN in the field.")
+	await C.Bertie.say("We're back at the pond! And there's a MOUNTAIN in the field.")
 	await C.Gneiss.say("Dr Beth! How kind of you to join me. Front row seats!")
 	await C.Gneiss.say("My cannon is charging. Ten percent! When it hits one hundred, your precious pond goes KABOOM.")
 	await C.Gneiss.say("No pond, no clay. No clay, no antidote. And every rock on Earth answers to ME!")
+	await C.player.say("This pond is a protected Ice Age site, Dr Gneiss. Nobody blasts it on my watch.")
+	await C.Gneiss.say("Protected? By WHOM?")
+	await C.player.say("By me. It's my job.")
 	await C.player.say("Bertie, we need the very bottom of that pond. Fast.")
 	await C.Bertie.say("How deep is the bottom?")
 	await C.player.say("Six metres of mud, one varve a year. The Ice Age clay is right at the bottom.")
@@ -161,7 +199,7 @@ func read_core() -> void:
 	await C.Bertie.say("So we count them, like tree rings! One, two, three, four, five...")
 	await C.player.say("There are twelve thousand of them, Bertie. We'll read the clues instead. Where's the Ice Age layer?")
 	while true:
-		var i := await choose(LAYERS)
+		var i := await choose(LAYERS, "Which layer is the Ice Age clay?")
 		match i:
 			0:
 				await C.player.say("The black band is volcanic ash, sixteen varves down. Sixteen years ago: 2010.")
@@ -225,14 +263,35 @@ func bowl() -> void:
 	await system_text("RUMBLE... CREAK... The walking mountain sits down. And stays down.")
 	await C.Gneiss.say("My mountain! It's just a... a HILL.")
 	await C.Bertie.say("It's a very nice hill. A GNEISS hill.")
-	await C.player.say("Bertie, that's actually quite good.")
-	await system_text("Bring-bring! Bring-bring!")
-	await system_text("PRIME PRESIDENT: Dr Beth! The rocks have stopped! You've saved the world!")
-	await C.player.say("Just a bit of geology, sir. Could someone come and collect Dr Gneiss? And his hill.")
+	await C.player.say("Bertie, that's actually quite good. Herefordshire's newest hill. I'll have to write it an interpretation panel.")
+	await C.Bertie.say("'Gneiss Hill. Rock type: SULKY.'")
+	await C.player.say("Oh! Bertie, look. Our pebble from this morning. It's stopped fizzing.")
+	await C.Bertie.say("Can I keep him? I'll call him Rocky.")
+	await C.player.say("You can keep him.")
+	await system_text("WHUP-WHUP-WHUP... A helicopter lands in the field.")
+	C.President.visible = true
+	C.President.position = Vector2(20, 532)
+	await C.President.walk_to(PRESIDENT_IN)
+	await C.President.face_right()
+	await C.President.say("Dr Beth! The rocks have stopped hopping, all over the world! You've saved us!")
+	await C.player.say("Just a bit of geology, Mr Prime President.")
+	await C.President.say("Somebody get me a MEDAL, STAT!")
+	await C.President.say("...Oh. I brought one.")
+	await system_text("The Prime President pins a gold medal on Dr Beth: GEOLOGIST OF THE YEAR.")
+	await C.Bertie.say("Real gold? Can I scratch-test it?")
+	await C.player.say("Gold is only two and a half on the Mohs scale, love. Your fingernail would scratch it. So, no.")
+	await C.President.say("And what shall we do with Dr Gneiss?")
+	await C.player.say("The museum gift shop needs a new manager. He knows an awful lot about mugs.")
+	await C.Gneiss.say("...Do I get a badge?")
+	await C.player.say("And someone needs to fly Grumbold's ice axe back to Iceland. Clean.")
+	await C.Bertie.say("In a helicopter? Can I go WITH it?")
 	await C.Bertie.say("Mum? Is it lunchtime yet?")
 	await C.player.say("Yes, Bertie. It's lunchtime.")
+	if I.is_item_in_inventory("IceAxe"):
+		I.IceAxe.remove()
 	Globals.antidote_fired = true
 	Globals.autosave()
+	await roll_credits(CREDITS)
 	await show_end_card(ENDING)
 	G.unblock()
 

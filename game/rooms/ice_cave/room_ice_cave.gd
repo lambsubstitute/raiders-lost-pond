@@ -146,7 +146,7 @@ func keypad() -> void:
 		Globals.autosave()
 	await C.player.say("A keypad with names of Icelandic volcanoes on it.")
 	while true:
-		var i := await choose(ERUPTIONS)
+		var i := await choose(ERUPTIONS, "The password is Dr Gneiss's favourite eruption: the one that stopped every plane in Europe.")
 		if i == ERUPTIONS.size() - 1:
 			break
 		await C.player.say(ERUPTIONS[i] + "...")
@@ -160,6 +160,8 @@ func keypad() -> void:
 		await C.Bertie.say("Eye-a-fiddle-a-yoghurt?")
 		await C.player.say("Close enough.")
 		$Props/SteelDoor/Sprite2D.frame = 1
+		if I.is_item_in_inventory("DiaryPage"):
+			I.DiaryPage.remove()
 		Globals.door_open = true
 		Globals.autosave()
 		await system_text("DR GNEISS: WHAT?! Nobody can say that!")

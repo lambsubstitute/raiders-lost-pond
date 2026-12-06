@@ -73,13 +73,41 @@ func show_end_card(text: String) -> void:
 	await tw.finished
 
 
+## Credits that scroll up the screen over a dark background, then clear away.
+func roll_credits(text: String) -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "Credits"
+	layer.layer = 11
+	add_child(layer)
+	var bg := ColorRect.new()
+	bg.color = Color(0.07, 0.05, 0.06, 0.0)
+	bg.size = Vector2(1280, 720)
+	layer.add_child(bg)
+	var lbl := Label.new()
+	lbl.text = text
+	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lbl.custom_minimum_size = Vector2(1280, 0)
+	lbl.add_theme_font_size_override("font_size", 30)
+	lbl.add_theme_color_override("font_color", Color("ffe9a8"))
+	layer.add_child(lbl)
+	lbl.reset_size()
+	lbl.position = Vector2(0, 740)
+	var h := lbl.get_combined_minimum_size().y
+	var tw := create_tween()
+	tw.tween_property(bg, "color:a", 0.92, 1.0)
+	tw.tween_property(lbl, "position:y", -h - 20, (h + 760) / 70.0)
+	await tw.finished
+	layer.queue_free()
+
+
 signal _chosen(index: int)
 
 
 ## A menu of big buttons near the bottom of the screen; one click picks. Returns the index.
-## Used for Grumbold's rock-knowledge battle and Gneiss's keypad. It sits above the GUI's block
-## layer, so it works while G.block() is on.
-func choose(options: Array) -> int:
+## The prompt (the question being answered) shows in a box above the buttons, so it stays on
+## screen while Beth decides. It sits above the GUI's block layer, so it works while G.block()
+## is on.
+func choose(options: Array, prompt := "") -> int:
 	var layer := CanvasLayer.new()
 	layer.name = "ChoiceMenu"
 	layer.layer = 20
@@ -89,6 +117,24 @@ func choose(options: Array) -> int:
 	box.size = Vector2(1040, 0)
 	box.position = Vector2(120, 704 - options.size() * 60)
 	layer.add_child(box)
+	if prompt != "":
+		var panel := PanelContainer.new()
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = Color("1d1a1c", 0.88)
+		sb.set_corner_radius_all(14)
+		sb.set_content_margin_all(14)
+		panel.add_theme_stylebox_override("panel", sb)
+		var q := Label.new()
+		q.name = "Prompt"
+		q.text = prompt
+		q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		q.custom_minimum_size = Vector2(1012, 0)
+		q.add_theme_font_size_override("font_size", 24)
+		q.add_theme_color_override("font_color", Color("ffe9a8"))
+		panel.add_child(q)
+		layer.add_child(panel)
+		panel.reset_size()
+		panel.position = Vector2(120, box.position.y - panel.get_combined_minimum_size().y - 10)
 	for i in options.size():
 		var b := Button.new()
 		b.text = "  " + str(options[i])

@@ -32,7 +32,7 @@ func run() -> void:
 
 	await use(I.BucketOfWater, pond.get_node("Props/Pebble"))
 	check(Globals.pebble_calm, "icy water calms the pebble")
-	check(I.is_item_in_inventory("Bucket") and not I.is_item_in_inventory("BucketOfWater"), "bucket is empty again")
+	check(not I.is_item_in_inventory("Bucket") and not I.is_item_in_inventory("BucketOfWater"), "the empty bucket is left by the pond")
 
 	await click(pond.get_node("Props/Pebble"))
 	check(Globals.pebble_bagged and I.is_item_in_inventory("Pebble"), "calm pebble picked up")

@@ -12,7 +12,7 @@ const ROOM_MUSIC := {
 }
 ## The first match in a system text plays.
 const TEXT_SOUNDS := [
-	["Bring-bring", "phone"], ["helicopter later", "helicopter"], ["helicopter ride later", "helicopter"],
+	["Bring-bring", "phone"], ["WHUP", "helicopter"], ["helicopter later", "helicopter"], ["helicopter ride later", "helicopter"],
 	["Whirr", "whirr"], ["BEEEE", "beep_long"], ["BEEP", "beep"], ["BZZT", "buzz"], ["CLICK!", "click"],
 	["CLUNK", "clunk"], ["CLANK", "core"], ["CREEEAK", "creak_thud"], ["RUMBLE", "rumble"],
 	["THWOCK", "thwock"], ["KA-BWOO", "boom"], ["intercom", "static"],

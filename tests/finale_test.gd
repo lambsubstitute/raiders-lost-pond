@@ -32,6 +32,9 @@ func run() -> void:
 	check(Globals.hint_level == 1, "Bertie hints in the finale")
 
 	room.on_use("HandLens", "CoreTable")
+	await until(func(): return room.find_child("ChoiceMenu", true, false) != null, 60.0)
+	var prompt: Node = room.find_child("Prompt", true, false)
+	check(prompt != null and "Ice Age clay" in prompt.text, "the question stays on screen above the answers")
 	check(await pick("The black band near the top", true), "a layer menu, clicked for real")
 	check(await pick("The grey clay at the very bottom"), "the ash is too young; the bottom clay is the one")
 	await until(func(): return Globals.varves_read and not G.is_blocked, 60.0)
@@ -48,6 +51,7 @@ func run() -> void:
 	await use(I.get_item_instance("IceAgeClay"), C.Bertie)
 	check(await until(func(): return Globals.antidote_fired and not G.is_blocked, 120.0), "Bertie bowls it in")
 	check(not I.is_item_in_inventory("IceAgeClay"), "the clay went into the cannon")
+	check(C.President.visible, "the President flies in with a medal")
 	check(Globals.current_step() == "done", "the game is done")
 	var card := room.find_children("*", "Label", true, false).filter(func(l): return "THE END" in l.text)
 	check(not card.is_empty(), "the ending card shows")

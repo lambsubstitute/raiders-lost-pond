@@ -32,7 +32,7 @@ CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "ai
 ROOM_CHARS = {"kettle_pond": ["bertie"], "crisis_room": ["president", "aide"],
               "grand_hall": ["bertie", "curator"], "back_lab": ["bertie"],
               "glacier": ["bertie", "grumbold"], "ice_cave": ["bertie"],
-              "lair": ["bertie", "gneiss"], "pond_finale": ["bertie", "gneiss"]}
+              "lair": ["bertie", "gneiss"], "pond_finale": ["bertie", "gneiss", "president"]}
 ROOM_FLAGS = {"title": {"has_player": "false", "hide_gui": "true"},
               "crisis_room": {"has_player": "false", "hide_gui": "true"}}
 PROPS = {  # room -> prop -> (png, hframes, description)
