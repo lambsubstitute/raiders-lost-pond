@@ -27,7 +27,7 @@ centered = false
 
 [node name="Floor" parent="WalkableAreas" unique_id=1941660333 instance=ExtResource("2_x53sn")]
 position = Vector2(0, 0)
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 493, 1270, 493, 1270, 688, 10, 688)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 547, 1270, 547, 1270, 708, 10, 708)])
 
 [node name="Props" type="Node2D" parent="." unique_id=125090799]
 
@@ -36,44 +36,44 @@ interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 493, 127
 [node name="CaveMouth" parent="Hotspots" unique_id=2114232561 instance=ExtResource("3_68jur")]
 position = Vector2(0, 0)
 description = "Ice cave"
-baseline = 482
-walk_to_point = Vector2(817, 505)
-interaction_polygon = PackedVector2Array(712, 295, 900, 295, 900, 482, 712, 482)
+baseline = 535
+walk_to_point = Vector2(818, 559)
+interaction_polygon = PackedVector2Array(712, 348, 900, 348, 900, 535, 712, 535)
 
 [node name="Esker" parent="Hotspots" unique_id=2055260099 instance=ExtResource("4_ewti8")]
 position = Vector2(0, 0)
 description = "Esker"
-baseline = 548
-walk_to_point = Vector2(321, 509)
-interaction_polygon = PackedVector2Array(33, 405, 529, 405, 529, 548, 33, 548)
+baseline = 604
+walk_to_point = Vector2(318, 563)
+interaction_polygon = PackedVector2Array(29, 459, 528, 459, 528, 604, 29, 604)
 
 [node name="Erratic" parent="Hotspots" unique_id=1276181406 instance=ExtResource("5_dcalw")]
 position = Vector2(0, 0)
 description = "Big boulder"
-baseline = 499
-walk_to_point = Vector2(555, 509)
-interaction_polygon = PackedVector2Array(468, 397, 603, 397, 603, 499, 468, 499)
+baseline = 553
+walk_to_point = Vector2(554, 563)
+interaction_polygon = PackedVector2Array(467, 450, 603, 450, 603, 553, 467, 553)
 
 [node name="River" parent="Hotspots" unique_id=1104659307 instance=ExtResource("6_cq313")]
 position = Vector2(0, 0)
 description = "Meltwater river"
 baseline = 720
-walk_to_point = Vector2(953, 564)
-interaction_polygon = PackedVector2Array(777, 453, 1280, 453, 1280, 720, 777, 720)
+walk_to_point = Vector2(956, 619)
+interaction_polygon = PackedVector2Array(778, 506, 1280, 506, 1280, 720, 778, 720)
 
 [node name="Helicopter" parent="Hotspots" unique_id=1502909504 instance=ExtResource("7_su4gl")]
 position = Vector2(0, 0)
 description = "Helicopter"
-baseline = 543
-walk_to_point = Vector2(251, 569)
-interaction_polygon = PackedVector2Array(0, 333, 334, 333, 334, 543, 0, 543)
+baseline = 598
+walk_to_point = Vector2(246, 625)
+interaction_polygon = PackedVector2Array(0, 386, 334, 386, 334, 598, 0, 598)
 
 [node name="Volcano" parent="Hotspots" unique_id=1307566225 instance=ExtResource("8_0k0eu")]
 position = Vector2(0, 0)
 description = "Volcano"
-baseline = 348
-walk_to_point = Vector2(458, 516)
-interaction_polygon = PackedVector2Array(173, 0, 544, 0, 544, 348, 173, 348)
+baseline = 401
+walk_to_point = Vector2(456, 571)
+interaction_polygon = PackedVector2Array(173, 0, 544, 0, 544, 401, 173, 401)
 
 [node name="Regions" type="Node2D" parent="." unique_id=550093096]
 
@@ -92,7 +92,7 @@ interaction_polygon = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
 metadata/EDITOR_TMP_COPY_OF = "Grumbold"
 
 [node name="CharacterBertie" parent="Characters" instance=ExtResource("10_bertie")]
-position = Vector2(241, 551)
+position = Vector2(236, 607)
 
 [node name="CharacterGrumbold" parent="Characters" instance=ExtResource("11_grumbold")]
-position = Vector2(748, 484)
+position = Vector2(749, 538)

@@ -16,7 +16,7 @@ import toon_kit as K  # noqa: E402
 
 K.reset_scene()
 K.world_color(top=(0.45, 0.58, 0.75), horizon=(0.82, 0.86, 0.90))
-K.camera((0, -11, 3.4), (0, 4, 2.0), lens=28)
+K.camera((0, -11, 3.4), (0, 4, 2.8), lens=28)
 K.sun((48, 0, -30), energy=2.8, color=(1.0, 0.97, 0.92))
 
 M = {
@@ -49,9 +49,11 @@ for k, (x, y, r) in enumerate([(-5, -2, 1.4), (2, -1.5, 1.0), (-1, 2.5, 1.2), (6
     K.disc("patch", r, (x, y, 0.004), M["gravel_lt"], scale=(1.6, 1, 1), jitter=0.2, seed=k)
 
 # --- mountains and the volcano far behind
-for k, (x, y, r, h) in enumerate([(-22, 60, 14, 12), (2, 70, 18, 14), (26, 62, 15, 11)]):
-    K.cyl("mountain", r, h, (x, y, h / 2), M["mountain"], r2=r * 0.15, verts=7, outline=0.08)
-    K.cyl("snowcap", r * 0.36, h * 0.3, (x, y - 0.5, h * 0.86), M["snow"], r2=r * 0.12, verts=7, outline=0.05)
+for k, (x, y, r, h) in enumerate([(-30, 75, 12, 19), (-8, 85, 15, 25), (12, 78, 11, 20), (32, 82, 14, 23),
+                                  (48, 70, 11, 16)]):
+    K.cyl("mountain", r, h, (x, y, h / 2), M["mountain"], r2=r * 0.06, verts=6 + k % 2, outline=0.1)
+    K.cyl("snowcap", r * 0.42, h * 0.42, (x, y - 0.3, h * 0.79), M["snow"], r2=r * 0.05, verts=6 + k % 2,
+          outline=0.06)
 vol = [K.cyl("volcano", 9, 9, (-14, 40, 4.5), M["volcano"], r2=2.2, verts=12, outline=0.06)]
 vol.append(K.cyl("vol_snow", 3.6, 2.6, (-14, 39.6, 7.9), M["snow"], r2=2.2, verts=12, outline=0.04))
 for k in range(5):
@@ -67,15 +69,21 @@ for k in range(14):
     x = -15 + k * 2.3
     K.blob("serac", 1.3, (x, 7.6 + 0.3 * (k % 3), 4.3 + 0.3 * (k % 2)), M["ice"] if k % 3 else M["ice_blue"],
            scale=(1.0, 0.8, 0.7), jitter=0.3, seed=k, subdiv=1, outline=0.04)
-for k, x in enumerate((-10, -6.5, -1.5, 6.5, 10.5)):
-    K.box("crevasse", (0.12, 0.1, 2.4), (x, 6.95, 2.0 + 0.2 * (k % 2)), M["ice_blue"], rot=(0, 8 - 4 * k, 0),
-          outline=0)
+# blue bands of old compressed snow across the face, and deep crevasses splitting it
+for k, (z, h) in enumerate([(0.9, 0.22), (1.9, 0.12), (2.7, 0.3), (3.6, 0.14)]):
+    K.box("ice_band", (34, 0.04, h), (0, 6.985, z), M["ice_blue"], rot=(0, 0.8 * (k % 2) - 0.4, 0), outline=0)
+for k, (x, w, h) in enumerate([(-11, 0.5, 3.6), (-7.2, 0.35, 2.6), (-3.4, 0.6, 4.0), (0.4, 0.3, 2.2),
+                               (7.2, 0.55, 3.8), (11.0, 0.4, 3.0)]):
+    top, lean = 4.4, 0.25 * (k % 3 - 1)
+    K.poly("crevasse", [(x - w, 6.95, top), (x + w, 6.95, top), (x + lean, 6.95, top - h)], M["ice_blue"])
+    K.poly("crevasse_deep", [(x - w * 0.45, 6.94, top), (x + w * 0.45, 6.94, top),
+                             (x + lean * 0.8, 6.94, top - h * 0.8)], M["cave_deep"])
 K.blob("dirty_ice", 1.0, (0, 6.9, 0.2), M["ice_dirty"], scale=(17, 0.8, 0.4), subdiv=2, outline=0.03)
-cave = [K.disc("cave_mouth", 1.7, (3.0, 6.9, 1.2), M["cave"], scale=(1, 1, 1.15), verts=32)]
+cave = [K.disc("cave_mouth", 1.7, (3.0, 6.93, 1.2), M["cave"], scale=(1, 1, 1.15), verts=32)]
 cave[-1].rotation_euler = (math.radians(90), 0, 0)
-cave.append(K.disc("cave_deep", 1.1, (3.0, 6.95, 1.0), M["cave_deep"], scale=(1, 1, 1.2), verts=32))
+cave.append(K.disc("cave_deep", 1.1, (3.0, 6.91, 1.0), M["cave_deep"], scale=(1, 1, 1.2), verts=32))
 cave[-1].rotation_euler = (math.radians(90), 0, 0)
-cave.append(K.disc("beam_glow", 0.35, (3.0, 6.98, 0.9), M["beam"], verts=20))
+cave.append(K.disc("beam_glow", 0.35, (3.0, 6.89, 0.9), M["beam"], verts=20))
 cave[-1].rotation_euler = (math.radians(90), 0, 0)
 hot["CaveMouth"] = cave
 
@@ -137,8 +145,8 @@ WALK = {"CaveMouth": (2.6, 3.4), "Esker": (-4.5, 2.8), "Erratic": (-1.2, 2.8), "
 data = {
     "hotspots": {n: K.bbox_px(*objs) for n, objs in hot.items()},
     "walk_points": {n: [round(v) for v in K.to_px((x, y, 0))] for n, (x, y) in WALK.items()},
-    "floor": [[round(v) for v in K.to_px(p)] for p in [(-7.5, 3.8, 0), (7.5, 3.8, 0), (7.5, -3.2, 0),
-                                                       (-7.5, -3.2, 0)]],
+    "floor": [[round(v) for v in K.to_px(p)] for p in [(-7.5, 3.8, 0), (7.5, 3.8, 0), (7.5, -2.4, 0),
+                                                       (-7.5, -2.4, 0)]],
     "spots": {
         "beth": [round(v) for v in K.to_px((-3.6, 0.2, 0))],
         "bertie": [round(v) for v in K.to_px((-4.8, 0.7, 0))],

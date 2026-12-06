@@ -155,6 +155,7 @@ for i in range(30):  # grass tufts
 # The same pond for the finale (tools/blender/pond_finale.py sets RLP_FINALE=1), with Dr Gneiss's
 # walking mountain sitting in the field behind, its neutrino cannon aimed at the pond.
 FINALE = os.environ.get("RLP_FINALE") == "1"
+HILL = os.environ.get("RLP_HILL") == "1"  # the end of the finale: the mountain has sat down
 WALK = {"Pond": (-1.6, -1.6), "Reeds": (-6.4, -1.8), "Erratic": (5.4, -1.6), "CoreRig": (1.8, -1.4),
         "Sign": (7.6, -1.6)}
 if FINALE:
@@ -165,6 +166,19 @@ if FINALE:
     M["steel"] = K.toon("steel", (0.55, 0.58, 0.62))
     M["glow"] = K.flat("glow", (0.55, 1.0, 0.75), strength=1.6)
     MX, MY = 3.0, 24.0  # it has to fit under the top of the frame (about 6.5 m up)
+if FINALE and HILL:
+    # sat down for good: a low grassy hill with a few grey tors, the snow patch and the cannon lying in the grass
+    hill = [K.blob("hill", 3.2, (MX, MY, 0.4), M["grass_far"], scale=(2.4, 1.3, 0.75), jitter=0.08, seed=11,
+                   subdiv=3, outline=0.08)]
+    for k, (dx, dz, r) in enumerate([(-1.6, 2.4, 0.8), (0.3, 2.7, 1.0), (2.2, 2.1, 0.7)]):
+        hill.append(K.blob("tor", r, (MX + dx, MY - 0.6, dz), M["mrock"], scale=(1.2, 1, 0.8), jitter=0.2, seed=k,
+                           subdiv=1, smooth=False, outline=0.04))
+    hill.append(K.blob("snowpatch", 0.9, (MX + 0.3, MY - 0.8, 3.15), M["cloud"], scale=(1.5, 1, 0.3), subdiv=2,
+                       outline=0.03))
+    gun = K.cyl("cannon", 0.5, 4.0, (MX - 5.2, MY - 3.0, 0.5), M["steel"], rot=(0, 84, 25), verts=16, outline=0.04)
+    hot["Mountain"] = hill + [gun]
+    WALK["Mountain"] = (4.0, -1.8)
+elif FINALE:
     mountain = [K.blob("mountain", 3.2, (MX, MY, 4.3), M["mrock"], scale=(1.6, 1.0, 0.8), jitter=0.12, seed=11,
                        subdiv=2, smooth=False, outline=0.08)]
     K.blob("snowcap", 1.4, (MX - 0.6, MY, 6.3), M["cloud"], scale=(1.4, 1, 0.35), subdiv=2, outline=0.05)
@@ -200,5 +214,5 @@ data = {
     },
     "figure_px": round(K.to_px((0, -3.4, 0))[1] - K.to_px((0, -3.4, 1.7))[1]),
 }
-K.render("pond_finale" if FINALE else "kettle_pond", data)
+K.render(("pond_finale_hill" if HILL else "pond_finale") if FINALE else "kettle_pond", data)
 print(data)

@@ -3,8 +3,8 @@
 [ext_resource type="Script" path="res://game/rooms/lair/walkable_areas/floor/walkable_area_floor.gd" id="1_lssgr"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_h5rk6"]
-outlines = Array[PackedVector2Array]([PackedVector2Array(10, 496, 1270, 496, 1270, 688, 10, 688)])
-vertices = PackedVector2Array(10, 496, 1270, 496, 1270, 688, 10, 688)
+outlines = Array[PackedVector2Array]([PackedVector2Array(10, 550, 1270, 550, 1270, 708, 10, 708)])
+vertices = PackedVector2Array(10, 550, 1270, 550, 1270, 708, 10, 708)
 polygons = [PackedInt32Array(0, 1, 2, 3)]
 agent_radius = 0.0
 
@@ -12,7 +12,7 @@ agent_radius = 0.0
 script = ExtResource("1_lssgr")
 script_name = "Floor"
 description = "Floor"
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 496, 1270, 496, 1270, 688, 10, 688)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 550, 1270, 550, 1270, 708, 10, 708)])
 
 [node name="Perimeter" type="NavigationRegion2D" parent="." unique_id=1999187569]
 modulate = Color(0, 1, 0, 1)

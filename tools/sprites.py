@@ -262,9 +262,9 @@ def clipboard(pen, hand):
 
 
 LOOKS = {
-    # Placeholder colours until the family sends photos (hair, skin and so on).
+    # Beth's white-blonde hair is from a photo; the rest are placeholder colours until more arrive.
     "beth": dict(
-        skin=rgb("#f2c7a5"), skin_dark=rgb("#d9a985"), hair=rgb("#7a4a2a"), brow=rgb("#5a3420"),
+        skin=rgb("#f2c7a5"), skin_dark=rgb("#d9a985"), hair=rgb("#efebe2"), brow=rgb("#b3a58e"),
         top=rgb("#d8c18f"), sleeve=rgb("#d8c18f"), sleeve_dark=rgb("#bfa676"), forearm=rgb("#f2c7a5"),
         trousers=rgb("#6e5b3e"), trousers_dark=rgb("#5a4a32"), shoe=rgb("#4a3020"),
         belt=rgb("#4a2f1c"), strap=rgb("#5c3a1e"), satchel=rgb("#8a5a2b"), hammer=True,

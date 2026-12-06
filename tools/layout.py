@@ -128,6 +128,8 @@ def room_background(room, text):
     if src.exists():
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(src, dst)
+    for variant in (ROOT / "art" / "renders").glob(f"{room}_*.png"):  # e.g. pond_finale_hill, swapped in by code
+        shutil.copy(variant, dst.parent / f"bg_{variant.name}")
     if not dst.exists():
         return text
     text, eid = ensure_ext(text, "Texture2D", f"res://game/rooms/{room}/props/bg_{room}.png", "bg")

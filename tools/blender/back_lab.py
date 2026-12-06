@@ -18,7 +18,7 @@ BLACK = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
 
 K.reset_scene()
 K.world_color(top=(0.3, 0.32, 0.35), horizon=(0.4, 0.42, 0.45))
-K.camera((0, -11, 3.4), (0, 4, 2.0), lens=28)
+K.camera((0, -11, 3.4), (0, 4, 2.8), lens=28)
 K.sun((55, 0, 25), energy=2.4, color=(0.95, 0.97, 1.0))
 
 M = {
@@ -62,14 +62,43 @@ for i in range(-10, 11):
 # --- walls
 K.box("back_wall", (30, 0.3, 10), (0, 6.3, 5), M["wall"], outline=0)
 K.box("skirting", (30, 0.35, 0.4), (0, 6.1, 0.2), M["trim"], outline=0.02)
-K.box("side_wall_l", (0.3, 20, 10), (-11.5, 0, 5), M["wall_dark"], outline=0.03)
-K.box("side_wall_r", (0.3, 20, 10), (11.5, 0, 5), M["wall_dark"], outline=0.03)
+for side in (-1, 1):
+    # the side walls used to throw a big shadow wedge across the back wall
+    K.box("side_wall", (0.3, 20, 10), (11.5 * side, 0, 5), M["wall_dark"], outline=0.03).visible_shadow = False
 K.box("shelf_high", (6.0, 0.5, 0.08), (-1.0, 6.0, 4.6), M["wood_top"], outline=0.015)
 for k, x in enumerate((-3.4, -2.6, -1.8, -0.8, 0.2, 1.2)):
     K.blob("shelf_rock", 0.25 + 0.05 * (k % 2), (x, 5.95, 4.9), M["rock"], jitter=0.25, seed=k, subdiv=1,
            outline=0.015)
 K.box("lab_sign", (2.4, 0.06, 0.5), (-1.0, 6.05, 5.6), M["trim"], outline=0.02)
 K.text("lab_sign_txt", "MINERAL LAB", (-1.0, 6.0, 5.6), M["sign_text"], size=0.28, font=BLACK)
+
+# --- wall decorations: a deep time chart over the door, a clock, a window on the hills, a rock cycle poster
+WF = 6.13  # just proud of the back wall
+K.box("time_frame", (1.9, 0.06, 2.3), (-6.0, WF, 5.0), M["trim"], outline=0.02)
+TIME = [("QUATERNARY", (0.98, 0.95, 0.55)), ("NEOGENE", (0.98, 0.85, 0.35)), ("PALEOGENE", (0.96, 0.66, 0.38)),
+        ("CRETACEOUS", (0.55, 0.78, 0.40)), ("JURASSIC", (0.35, 0.72, 0.85)), ("TRIASSIC", (0.62, 0.45, 0.70)),
+        ("PERMIAN", (0.85, 0.40, 0.30)), ("CARBONIFEROUS", (0.45, 0.58, 0.58)), ("DEVONIAN", (0.75, 0.55, 0.35))]
+for k, (name, col) in enumerate(TIME):
+    z = 5.95 - 0.21 * k
+    K.box("era", (1.7, 0.04, 0.2), (-6.0, WF - 0.03, z), K.flat("era%d" % k, col), outline=0)
+    K.text("era_txt", name, (-6.0, WF - 0.06, z), M["ink_text"], size=0.11, font=BLACK)
+K.text("time_txt", "DEEP TIME", (-6.0, WF - 0.03, 6.3), M["ink_text"], size=0.2, font=BLACK)
+clock = [K.cyl("clock", 0.45, 0.08, (2.4, WF - 0.02, 5.7), M["paper"], rot=(90, 0, 0), verts=24, outline=0.04)]
+clock.append(K.box("hand_h", (0.05, 0.03, 0.26), (2.4, WF - 0.08, 5.8), M["black"], outline=0))
+clock.append(K.box("hand_m", (0.04, 0.03, 0.36), (2.52, WF - 0.09, 5.76), M["black"], rot=(0, 70, 0), outline=0))
+K.box("window", (2.8, 0.1, 1.8), (6.4, WF, 5.6), M["trim"], outline=0.03)
+K.box("window_sky", (2.5, 0.05, 1.5), (6.4, WF - 0.05, 5.6), K.flat("win_sky", (0.62, 0.80, 0.96)), outline=0)
+K.poly("hills", [(5.15, WF - 0.08, 4.85), (5.6, WF - 0.08, 5.55), (6.0, WF - 0.08, 5.3), (6.5, WF - 0.08, 5.95),
+                 (7.0, WF - 0.08, 5.45), (7.65, WF - 0.08, 5.7), (7.65, WF - 0.08, 4.85)], M["land"])
+K.box("window_bar", (0.06, 0.05, 1.5), (6.4, WF - 0.1, 5.6), M["trim"], outline=0)
+K.box("rock_cycle", (2.0, 0.05, 2.3), (8.8, WF, 3.4), M["paper"], outline=0.02)
+K.text("cycle_txt", "THE ROCK CYCLE", (8.8, WF - 0.04, 4.3), M["ink_text"], size=0.15, font=BLACK)
+for k, (dx, dz, col, name) in enumerate([(0, 0.25, (0.85, 0.35, 0.25), "IGNEOUS"),
+                                        (-0.5, -0.55, (0.90, 0.78, 0.50), "SEDIMENTARY"),
+                                        (0.5, -0.55, (0.60, 0.45, 0.75), "METAMORPHIC")]):
+    K.cyl("cycle_rock", 0.26, 0.04, (8.8 + dx, WF - 0.04, 3.4 + dz), K.flat("cyc%d" % k, col), rot=(90, 0, 0),
+          verts=7, outline=0.015)
+    K.text("cycle_name", name, (8.8 + dx, WF - 0.07, 3.4 + dz - 0.38), M["ink_text"], size=0.09, font=BLACK)
 
 # --- door back to the hall, back left
 K.box("door_frame", (2.0, 0.3, 3.3), (-6.0, 6.05, 1.65), M["trim"], outline=0.03)
@@ -121,7 +150,7 @@ for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
     ang = math.degrees(math.atan2(z1 - z0, x1 - x0))
     K.box("trace", (length, 0.01, 0.025), ((x0 + x1) / 2, 5.8, (z0 + z1) / 2), M["trace"], rot=(0, -ang, 0),
           outline=0)
-seis.append(K.cyl("seis_pen", 0.03, 0.5, (5.35, 5.8, 3.2), M["red"], rot=(0, 30, 0), verts=6, outline=0.01))
+# the pen is drawn and animated in game/ambient.gd, from spots.seis_pivot to spots.seis_tip
 K.box("seis_label", (1.2, 0.05, 0.25), (4.4, 5.83, 3.9), M["trim"], outline=0.01)
 K.text("seis_txt", "SEISMOGRAPH", (4.4, 5.8, 3.9), M["sign_text"], size=0.12, font=BLACK)
 hot["Seismograph"] = seis
@@ -148,13 +177,15 @@ WALK = {"HallDoor": (-6.0, 1.0), "Desk": (-3.0, 0.0), "Microscope": (-0.8, 2.6),
 data = {
     "hotspots": {n: K.bbox_px(*objs) for n, objs in hot.items()},
     "walk_points": {n: [round(v) for v in K.to_px((x, y, 0))] for n, (x, y) in WALK.items()},
-    "floor": [[round(v) for v in K.to_px(p)] for p in [(-7, 3.0, 0), (6.5, 3.0, 0), (7, -3.2, 0), (-7, -3.2, 0)]],
+    "floor": [[round(v) for v in K.to_px(p)] for p in [(-7, 3.0, 0), (6.5, 3.0, 0), (7, -2.4, 0), (-7, -2.4, 0)]],
     "spots": {
         "beth": [round(v) for v in K.to_px((-5.4, 0.6, 0))],
         "bertie": [round(v) for v in K.to_px((-6.6, 0.9, 0))],
         "sniffer": [round(v) for v in K.to_px((-4.4, 1.3, 1.2))],
         "trayquartz": [round(v) for v in K.to_px((1.0, 4.4, 1.16))],
         "trayspar": [round(v) for v in K.to_px((1.6, 4.4, 1.16))],
+        "seis_pivot": [round(v) for v in K.to_px((5.48, 5.8, 3.42))],
+        "seis_tip": [round(v) for v in K.to_px((5.22, 5.8, 2.98))],
     },
     "door_px": K.bbox_px(door),
     "figure_px": round(K.to_px((0, -1.4, 0))[1] - K.to_px((0, -1.4, 1.7))[1]),

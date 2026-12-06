@@ -17,7 +17,7 @@ BLACK = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
 
 K.reset_scene()
 K.world_color(top=(0.3, 0.3, 0.35), horizon=(0.4, 0.4, 0.45))
-K.camera((0, -11, 3.4), (0, 4, 2.0), lens=28)
+K.camera((0, -11, 3.4), (0, 4, 2.8), lens=28)
 K.sun((55, 0, 25), energy=2.6, color=(1.0, 0.96, 0.9))
 
 M = {
@@ -71,8 +71,8 @@ K.box("cornice", (30, 0.5, 0.35), (0, 6.05, 7.6), M["trim"], outline=0.02)
 for x in (-9.6, -4.6, 4.6, 9.6):
     K.box("pilaster", (0.8, 0.4, 7.6), (x, 6.0, 3.8), M["stone"], outline=0.03)
     K.box("pilaster_cap", (1.1, 0.5, 0.3), (x, 5.95, 7.45), M["stone"], outline=0.03)
-K.box("banner", (8.0, 0.1, 1.0), (0, 6.05, 6.85), M["banner"], outline=0.03)
-K.text("banner_txt", "THE GRAND MUSEUM OF GEOLOGY", (0, 5.98, 6.85), M["gold"], size=0.46, font=BLACK)
+K.box("banner", (8.0, 0.1, 1.0), (0, 6.05, 6.0), M["banner"], outline=0.03)
+K.text("banner_txt", "THE GRAND MUSEUM OF GEOLOGY", (0, 5.98, 6.0), M["gold"], size=0.46, font=BLACK)
 K.box("side_wall_l", (0.3, 20, 10), (-11.5, 0, 5), M["wall_dark"], outline=0.03)
 K.box("side_wall_r", (0.3, 20, 10), (11.5, 0, 5), M["wall_dark"], outline=0.03)
 
@@ -142,16 +142,16 @@ K.text("door_txt", "STAFF ONLY: LAB", (7.6, 5.76, 3.65), M["sign"], size=0.17, f
 hot["LabDoor"] = [door]
 
 # --- café counter, front right
-cafe = [K.box("cafe_counter", (2.4, 1.0, 1.15), (8.4, 1.4, 0.58), M["white"], bevel=0.04),
-        K.box("cafe_top", (2.6, 1.2, 0.1), (8.4, 1.4, 1.2), M["wood_top"], bevel=0.02)]
-cafe.append(K.box("coffee_machine", (0.6, 0.5, 0.7), (9.1, 1.6, 1.6), M["coffee"], bevel=0.04))
-K.cyl("fruit_bowl", 0.35, 0.18, (7.9, 1.3, 1.33), M["white"], r2=0.22, verts=20, outline=0.015)
+cafe = [K.box("cafe_counter", (2.4, 1.0, 1.15), (7.4, 1.4, 0.58), M["white"], bevel=0.04),
+        K.box("cafe_top", (2.6, 1.2, 0.1), (7.4, 1.4, 1.2), M["wood_top"], bevel=0.02)]
+cafe.append(K.box("coffee_machine", (0.6, 0.5, 0.7), (8.1, 1.6, 1.6), M["coffee"], bevel=0.04))
+K.cyl("fruit_bowl", 0.35, 0.18, (6.9, 1.3, 1.33), M["white"], r2=0.22, verts=20, outline=0.015)
 for k, (dx, m) in enumerate([(-0.12, "apple"), (0.12, "apple"), (0.0, "apple")]):
-    K.blob("fruit", 0.12, (7.9 + dx, 1.3 + 0.05 * k, 1.48 + 0.06 * (k == 2)), M[m], subdiv=2, outline=0.012)
-K.cyl("banana", 0.06, 0.45, (8.15, 1.25, 1.5), M["banana"], rot=(0, 70, 20), verts=8, outline=0.012)
-K.box("cafe_sign", (1.6, 0.06, 0.45), (8.4, 1.95, 2.55), M["sign"], outline=0.02)
-K.cyl("cafe_sign_pole", 0.03, 0.8, (8.4, 1.95, 2.0), M["brass"], verts=6, outline=0.01)
-K.text("cafe_txt", "CAFÉ", (8.4, 1.9, 2.55), M["sign_text"], size=0.28, font=BLACK)
+    K.blob("fruit", 0.12, (6.9 + dx, 1.3 + 0.05 * k, 1.48 + 0.06 * (k == 2)), M[m], subdiv=2, outline=0.012)
+K.cyl("banana", 0.06, 0.45, (7.15, 1.25, 1.5), M["banana"], rot=(0, 70, 20), verts=8, outline=0.012)
+K.box("cafe_sign", (1.6, 0.06, 0.45), (7.4, 1.95, 2.55), M["sign"], outline=0.02)
+K.cyl("cafe_sign_pole", 0.03, 0.8, (7.4, 1.95, 2.0), M["brass"], verts=6, outline=0.01)
+K.text("cafe_txt", "CAFÉ", (7.4, 1.9, 2.55), M["sign_text"], size=0.28, font=BLACK)
 hot["Cafe"] = cafe
 
 # --- big plant pot, front left
@@ -172,12 +172,12 @@ for x in (-5, 0, 5):
 K.point((0, -4, 4), 300, (1, 0.97, 0.9), radius=1.0)
 
 WALK = {"Reception": (-4.6, 0.3), "GiftShop": (-6.4, 0.6), "Geode": (2.6, 0.5), "Meteorite": (5.0, 0.4),
-        "LabDoor": (6.6, 0.6), "Cafe": (6.4, 0.0), "PlantPot": (-5.6, -0.9)}
+        "LabDoor": (6.6, 0.6), "Cafe": (5.8, 0.0), "PlantPot": (-5.6, -0.9)}
 door_box = K.bbox_px(door)
 data = {
     "hotspots": {n: K.bbox_px(*objs) for n, objs in hot.items()},
     "walk_points": {n: [round(v) for v in K.to_px((x, y, 0))] for n, (x, y) in WALK.items()},
-    "floor": [[round(v) for v in K.to_px(p)] for p in [(-9, 0.8, 0), (9, 0.8, 0), (9, -3.2, 0), (-9, -3.2, 0)]],
+    "floor": [[round(v) for v in K.to_px(p)] for p in [(-9, 0.8, 0), (9, 0.8, 0), (9, -2.4, 0), (-9, -2.4, 0)]],
     "spots": {
         "beth": [round(v) for v in K.to_px((-0.8, -1.4, 0))],
         "bertie": [round(v) for v in K.to_px((-2.2, -0.8, 0))],

@@ -62,7 +62,7 @@ func play_intro() -> void:
 	await C.Bertie.say("Second breakfast, then.")
 	await $Props/Pebble.big_hop()
 	await C.Bertie.say("MUM! That pebble just HOPPED.")
-	await C.player.say("Pebbles don't hop, love. Basic geology.")
+	await C.player.say("Pebbles don't hop, Bertie. Basic geology.")
 	await C.Bertie.say("Maybe it's into rock and roll.")
 	await $Props/Pebble.big_hop()
 	await C.player.face_right()

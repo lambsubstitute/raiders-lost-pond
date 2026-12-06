@@ -259,6 +259,14 @@ def plane(name, size, loc, material, rot=(0, 0, 0), outline=0.0):
     return _finish(o, material, outline)
 
 
+def poly(name, pts, material, outline=0.0):
+    """Flat polygon through the given world points, in order (a crevasse, a sea segment, a crack)."""
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([tuple(p) for p in pts], [], [list(range(len(pts)))])
+    me.update()
+    return _finish(_link(bpy.data.objects.new(name, me)), material, outline)
+
+
 def disc(name, radius, loc, material, scale=(1, 1, 1), verts=48, outline=0.0, jitter=0.0, seed=0):
     """Flat irregular disc (pond surface, rug)."""
     bpy.ops.mesh.primitive_circle_add(vertices=verts, radius=radius, fill_type="NGON", location=loc)

@@ -9,7 +9,7 @@ extends GameRoom
 ## calcite (Iceland spar); TraySpar says "calcite?" but is really quartz.
 
 const Data := preload('room_back_lab_state.gd')
-const FROM_HALL := Vector2(187, 554)  # art/renders/back_lab.json spots.beth
+const FROM_HALL := Vector2(182, 609)  # art/renders/back_lab.json spots.beth
 const LOOKS := {
 	"HallDoor": ["The door back to the Grand Hall."],
 	"Desk": ["Dr Gneiss's old desk, still covered in dust."],

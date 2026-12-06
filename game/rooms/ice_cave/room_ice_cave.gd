@@ -6,7 +6,7 @@ extends GameRoom
 ## and the mountain stands up: the end of the Iceland level.
 
 const Data := preload('room_ice_cave_state.gd')
-const FROM_GLACIER := Vector2(202, 544)  # art/renders/ice_cave.json spots.beth
+const FROM_GLACIER := Vector2(197, 600)  # art/renders/ice_cave.json spots.beth
 const LOOKS := {
 	"CaveExit": ["The way back out to the glacier."],
 	"AshLayers": ["Black bands of volcanic ash in the ice. Every band is an eruption, snowed over and squashed into ice.",
@@ -141,7 +141,7 @@ func keypad() -> void:
 		await system_text("DR GNEISS (over a crackly intercom): Who's there? ...A GEOLOGIST? Ha!")
 		await system_text("DR GNEISS: You'll never guess my password, Dr Beth. Nobody can even SPELL it! Mwa-ha-ha!")
 		await C.Bertie.say("He sounds nice.")
-		await C.player.say("It's pronounced 'nice', love. He isn't.")
+		await C.player.say("It's pronounced 'nice', Bertie. He isn't.")
 		Globals.gneiss_heard = true
 		Globals.autosave()
 	await C.player.say("A keypad with names of Icelandic volcanoes on it.")

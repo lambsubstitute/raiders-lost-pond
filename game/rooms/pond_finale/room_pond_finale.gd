@@ -60,6 +60,8 @@ const LOOKS := {
 }
 
 var state: Data = load("res://game/rooms/pond_finale/room_pond_finale.tres")
+var confetti_layer: CanvasLayer  # for the tests
+const HILL_BG := preload("res://game/rooms/pond_finale/props/bg_pond_finale_hill.png")
 
 
 func _on_room_entered() -> void:
@@ -87,6 +89,8 @@ func _sync_props() -> void:
 	$Props/CoreTable/Sprite2D.frame = 2 if Globals.clay_taken else (1 if Globals.core_taken else 0)
 	C.Gneiss.face_left()
 	C.President.visible = Globals.antidote_fired  # he flies in at the very end
+	if Globals.antidote_fired:
+		$Background.texture = HILL_BG
 
 
 func _resume_story() -> void:
@@ -261,6 +265,7 @@ func bowl() -> void:
 	await C.player.say("They've calmed down too. Every rock they touch is going to sit still.")
 	await system_text("All over the world, rocks stop hopping. The Mohs display stays put. Grumbold's glacier goes quiet.")
 	await system_text("RUMBLE... CREAK... The walking mountain sits down. And stays down.")
+	await _sit_down()
 	await C.Gneiss.say("My mountain! It's just a... a HILL.")
 	await C.Bertie.say("It's a very nice hill. A GNEISS hill.")
 	await C.player.say("Bertie, that's actually quite good. Herefordshire's newest hill. I'll have to write it an interpretation panel.")
@@ -277,9 +282,10 @@ func bowl() -> void:
 	await C.player.say("Just a bit of geology, Mr Prime President.")
 	await C.President.say("Somebody get me a MEDAL, STAT!")
 	await C.President.say("...Oh. I brought one.")
+	_confetti()
 	await system_text("The Prime President pins a gold medal on Dr Beth: GEOLOGIST OF THE YEAR.")
 	await C.Bertie.say("Real gold? Can I scratch-test it?")
-	await C.player.say("Gold is only two and a half on the Mohs scale, love. Your fingernail would scratch it. So, no.")
+	await C.player.say("Gold is only two and a half on the Mohs scale, Bertie. Your fingernail would scratch it. So, no.")
 	await C.President.say("And what shall we do with Dr Gneiss?")
 	await C.player.say("The museum gift shop needs a new manager. He knows an awful lot about mugs.")
 	await C.Gneiss.say("...Do I get a badge?")
@@ -294,6 +300,79 @@ func bowl() -> void:
 	await roll_credits(CREDITS)
 	await show_end_card(ENDING)
 	G.unblock()
+
+
+## The mountain sits down: the ground shakes, dust hides it, and when the dust clears it's a hill.
+func _sit_down() -> void:
+	var bg: Sprite2D = $Background
+	var shake := create_tween()
+	for k in 10:
+		shake.tween_property(bg, "position", Vector2(randf_range(-6, 6), randf_range(-4, 4)), 0.06)
+	shake.tween_property(bg, "position", Vector2.ZERO, 0.06)
+	var dust := CPUParticles2D.new()
+	dust.position = Vector2(720, 190)  # the mountain's feet, behind the pond
+	dust.z_index = -9
+	dust.amount = 60
+	dust.lifetime = 1.6
+	dust.one_shot = true
+	dust.explosiveness = 0.85
+	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	dust.emission_rect_extents = Vector2(220, 20)
+	dust.direction = Vector2.UP
+	dust.spread = 70.0
+	dust.initial_velocity_min = 30.0
+	dust.initial_velocity_max = 90.0
+	dust.gravity = Vector2(0, 20)
+	dust.scale_amount_min = 14.0
+	dust.scale_amount_max = 30.0
+	dust.color = Color(0.72, 0.68, 0.62, 0.9)
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, 1, 1, 1))
+	fade.set_color(1, Color(1, 1, 1, 0))
+	dust.color_ramp = fade
+	add_child(dust)
+	dust.emitting = true
+	await shake.finished
+	await get_tree().create_timer(0.35).timeout
+	bg.texture = HILL_BG
+	Sound.play("creak_thud")
+	await get_tree().create_timer(1.4).timeout
+	dust.queue_free()
+
+
+## Confetti tumbling down over the whole scene, for the medal.
+func _confetti() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 8
+	add_child(layer)
+	var c := CPUParticles2D.new()
+	c.position = Vector2(640, -20)
+	c.amount = 160
+	c.lifetime = 5.0
+	c.one_shot = true
+	c.explosiveness = 0.5
+	c.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	c.emission_rect_extents = Vector2(660, 10)
+	c.direction = Vector2.DOWN
+	c.spread = 25.0
+	c.initial_velocity_min = 60.0
+	c.initial_velocity_max = 160.0
+	c.gravity = Vector2(0, 60)
+	c.angular_velocity_min = -360.0
+	c.angular_velocity_max = 360.0
+	c.angle_min = 0.0
+	c.angle_max = 360.0
+	c.scale_amount_min = 7.0
+	c.scale_amount_max = 12.0
+	var colours := Gradient.new()
+	colours.offsets = PackedFloat32Array([0.0, 0.2, 0.4, 0.6, 0.8, 1.0])
+	colours.colors = PackedColorArray([Color("e63946"), Color("f4a261"), Color("ffd166"), Color("06d6a0"),
+			Color("118ab2"), Color("b56ee8")])
+	c.color_initial_ramp = colours
+	layer.add_child(c)
+	c.emitting = true
+	confetti_layer = layer
+	get_tree().create_timer(6.0).timeout.connect(layer.queue_free)
 
 
 ## A blue-white flash over the room: the cannon fires.

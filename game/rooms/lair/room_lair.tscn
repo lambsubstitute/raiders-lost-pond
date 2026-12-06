@@ -32,43 +32,43 @@ centered = false
 
 [node name="Floor" parent="WalkableAreas" unique_id=1810384410 instance=ExtResource("2_qwtth")]
 position = Vector2(0, 0)
-interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 496, 1270, 496, 1270, 688, 10, 688)])
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 550, 1270, 550, 1270, 708, 10, 708)])
 
 [node name="Props" type="Node2D" parent="." unique_id=842954034]
 
 [node name="Basalt" parent="Props" unique_id=2132125038 instance=ExtResource("3_sy5bk")]
-position = Vector2(103, 554)
+position = Vector2(97, 609)
 description = "Dark rock"
 baseline = 0
 walk_to_point = Vector2(78, 8)
 interaction_polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
 
 [node name="Sandstone" parent="Props" unique_id=269060367 instance=ExtResource("4_543oc")]
-position = Vector2(463, 491)
+position = Vector2(461, 546)
 description = "Doorstop"
 baseline = 0
-walk_to_point = Vector2(-78, 25)
+walk_to_point = Vector2(-78, 24)
 interaction_polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
 
 [node name="GneissRock" parent="Props" unique_id=1982153258 instance=ExtResource("5_g5c5v")]
-position = Vector2(1111, 450)
+position = Vector2(1114, 503)
 description = "Paperweight"
 baseline = 0
-walk_to_point = Vector2(-78, 66)
+walk_to_point = Vector2(-78, 67)
 interaction_polygon = PackedVector2Array(-28, -56, 28, -56, 28, 0, -28, 0)
 
 [node name="LockPanel" parent="Props" unique_id=490057033 instance=ExtResource("6_demug")]
-position = Vector2(685, 410)
+position = Vector2(685, 463)
 description = "Rock Cycle Lock"
 baseline = 0
-walk_to_point = Vector2(-110, 106)
+walk_to_point = Vector2(-110, 107)
 interaction_polygon = PackedVector2Array(-60, -64, 60, -64, 60, 0, -60, 0)
 
 [node name="Lever" parent="Props" unique_id=765653082 instance=ExtResource("7_an6he")]
-position = Vector2(782, 410)
+position = Vector2(782, 463)
 description = "Steering lever"
 baseline = 0
-walk_to_point = Vector2(-82, 106)
+walk_to_point = Vector2(-82, 107)
 interaction_polygon = PackedVector2Array(-32, -80, 32, -80, 32, 0, -32, 0)
 
 [node name="Hotspots" type="Node2D" parent="." unique_id=1951865274]
@@ -76,44 +76,44 @@ interaction_polygon = PackedVector2Array(-32, -80, 32, -80, 32, 0, -32, 0)
 [node name="Hatch" parent="Hotspots" unique_id=1833051110 instance=ExtResource("3_xbvyu")]
 position = Vector2(0, 0)
 description = "Hatch"
-baseline = 454
-walk_to_point = Vector2(337, 508)
-interaction_polygon = PackedVector2Array(314, 309, 463, 309, 463, 454, 314, 454)
+baseline = 508
+walk_to_point = Vector2(334, 562)
+interaction_polygon = PackedVector2Array(314, 362, 462, 362, 462, 508, 314, 508)
 
 [node name="Columns" parent="Hotspots" unique_id=626201152 instance=ExtResource("4_le8cf")]
 position = Vector2(0, 0)
 description = "Basalt columns"
-baseline = 512
-walk_to_point = Vector2(203, 516)
-interaction_polygon = PackedVector2Array(0, 164, 259, 164, 259, 512, 0, 512)
+baseline = 567
+walk_to_point = Vector2(198, 571)
+interaction_polygon = PackedVector2Array(0, 218, 256, 218, 256, 567, 0, 567)
 
 [node name="MapScreen" parent="Hotspots" unique_id=941399176 instance=ExtResource("5_i6ol4")]
 position = Vector2(0, 0)
 description = "Map screen"
-baseline = 315
-walk_to_point = Vector2(613, 508)
-interaction_polygon = PackedVector2Array(487, 160, 746, 160, 746, 315, 487, 315)
+baseline = 367
+walk_to_point = Vector2(613, 562)
+interaction_polygon = PackedVector2Array(488, 215, 746, 215, 746, 367, 488, 367)
 
 [node name="Window" parent="Hotspots" unique_id=625392608 instance=ExtResource("6_mqsxl")]
 position = Vector2(0, 0)
 description = "Window"
-baseline = 335
-walk_to_point = Vector2(925, 508)
-interaction_polygon = PackedVector2Array(813, 151, 999, 151, 999, 335, 813, 335)
+baseline = 388
+walk_to_point = Vector2(928, 562)
+interaction_polygon = PackedVector2Array(813, 205, 998, 205, 998, 388, 813, 388)
 
 [node name="Cannon" parent="Hotspots" unique_id=749128459 instance=ExtResource("7_cgljv")]
 position = Vector2(0, 0)
 description = "Neutrino cannon"
-baseline = 313
-walk_to_point = Vector2(1102, 508)
-interaction_polygon = PackedVector2Array(1070, 0, 1280, 0, 1280, 313, 1070, 313)
+baseline = 366
+walk_to_point = Vector2(1106, 562)
+interaction_polygon = PackedVector2Array(1068, 0, 1280, 0, 1280, 366, 1068, 366)
 
 [node name="Desk" parent="Hotspots" unique_id=793890697 instance=ExtResource("8_ip161")]
 position = Vector2(0, 0)
 description = "Gneiss's desk"
-baseline = 559
-walk_to_point = Vector2(1026, 554)
-interaction_polygon = PackedVector2Array(1011, 392, 1280, 392, 1280, 559, 1011, 559)
+baseline = 614
+walk_to_point = Vector2(1031, 609)
+interaction_polygon = PackedVector2Array(1014, 445, 1280, 445, 1280, 614, 1014, 614)
 
 [node name="Regions" type="Node2D" parent="." unique_id=1548280988]
 
@@ -122,7 +122,7 @@ interaction_polygon = PackedVector2Array(1011, 392, 1280, 392, 1280, 559, 1011, 
 [node name="Characters" type="Node2D" parent="." unique_id=1185131250]
 
 [node name="CharacterBertie" parent="Characters" instance=ExtResource("10_bertie")]
-position = Vector2(261, 516)
+position = Vector2(257, 571)
 
 [node name="CharacterGneiss" parent="Characters" instance=ExtResource("11_gneiss")]
-position = Vector2(850, 506)
+position = Vector2(851, 560)

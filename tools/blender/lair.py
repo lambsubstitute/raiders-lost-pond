@@ -19,7 +19,7 @@ BLACK = "/System/Library/Fonts/Supplemental/Arial Black.ttf"
 
 K.reset_scene()
 K.world_color(top=(0.18, 0.16, 0.20), horizon=(0.28, 0.24, 0.28))
-K.camera((0, -11, 3.4), (0, 4, 2.0), lens=28)
+K.camera((0, -11, 3.4), (0, 4, 2.8), lens=28)
 K.sun((55, 0, 25), energy=1.8, color=(1.0, 0.9, 0.85))
 
 M = {
@@ -44,6 +44,9 @@ M = {
     "orange": K.toon("orange", (0.95, 0.55, 0.15)),
     "white": K.toon("white", (0.95, 0.94, 0.90)),
     "lava": K.flat("lava", (1.0, 0.45, 0.10), strength=1.4),
+    "glow": K.flat("glow", (0.45, 0.24, 0.20)),
+    "sea_lt": K.flat("sea_lt", (0.40, 0.62, 0.85)),
+    "island": K.flat("island", (0.25, 0.30, 0.28)),
     "sign_text": K.flat("sign_text", (1.0, 0.97, 0.88)),
     "ink_text": K.flat("ink_text", (0.15, 0.12, 0.12)),
 }
@@ -65,8 +68,16 @@ for k, (x, z, r) in enumerate([(-9.5, 6.5, 1.6), (-2.5, 6.8, 1.2), (3.0, 6.4, 1.
            outline=0.03)
 K.box("ceiling", (30, 14, 0.4), (0, 0, 8.6), M["rock"], outline=0)
 # lava glow seams in the back wall
-for k, (x, z, a) in enumerate([(-6.5, 5.2, 20), (1.8, 6.2, -15), (8.0, 4.8, 35)]):
-    K.box("lava_seam", (1.6, 0.05, 0.06), (x, 6.42, z), M["lava"], rot=(0, a, 0), outline=0)
+# jagged cracks running down the wall face (y 6.45) in clear rock, each with a dull glow round it
+for k, (x, z0, z1) in enumerate([(-5.4, 6.0, 3.3), (-0.2, 7.6, 5.6), (6.9, 5.6, 2.5)]):
+    wob = [0.0, 0.06, -0.03, 0.09, 0.02, -0.05, 0.04, -0.02, 0.07, 0.0]
+    n = len(wob)
+    pts = [(x + wob[(i + 3 * k) % n] - 0.04 * i * (k - 1), z0 + (z1 - z0) * i / (n - 1)) for i in range(n)]
+    K.blob("crack_glow", 0.5, (x - 0.18 * (k - 1), 6.47, (z0 + z1) / 2), M["glow"], scale=(0.7, 0.05, abs(z0 - z1) * 1.1),
+           subdiv=2, outline=0)
+    for i, ((xa, za), (xb, zb)) in enumerate(zip(pts, pts[1:])):
+        w = 0.045 - 0.004 * i
+        K.poly("crack", [(xa - w, 6.43, za), (xb - w, 6.43, zb), (xb + w, 6.43, zb), (xa + w, 6.43, za)], M["lava"])
 
 # --- hexagonal basalt columns, left
 cols = []
@@ -105,8 +116,16 @@ win = [K.cyl("window_rim", 1.55, 0.25, (4.6, 6.35, 3.8), M["steel_dk"], rot=(90,
 sky = K.disc("window_sky", 1.35, (4.6, 6.2, 3.8), M["sky"], verts=28)
 sky.rotation_euler = (math.radians(90), 0, 0)
 win.append(sky)
-sea = K.box("window_sea", (2.1, 0.05, 0.62), (4.6, 6.17, 3.2), M["sea"], outline=0)
-win.append(sea)
+# the sea fills the bottom of the round window up to a horizon, with a far island and wave glints
+R, CX, CZ, HZ, Y = 1.35, 4.6, 3.8, 3.55, 6.17
+A0 = math.asin((HZ - CZ) / R)  # the horizon's angle on the rim, below the centre
+arc = [(CX + R * math.cos(a), Y, CZ + R * math.sin(a))
+       for a in [math.pi - A0 + (math.pi + 2 * A0) * i / 24 for i in range(25)]]
+win.append(K.poly("window_sea", arc, M["sea"]))
+win.append(K.poly("island", [(4.9, Y - 0.01, HZ), (5.15, Y - 0.01, HZ + 0.28), (5.35, Y - 0.01, HZ + 0.22),
+                             (5.6, Y - 0.01, HZ)], M["island"]))
+for k, (dx, dz, w) in enumerate([(-0.6, -0.25, 0.35), (0.2, -0.45, 0.45), (-0.2, -0.8, 0.3), (0.6, -0.15, 0.25)]):
+    win.append(K.box("wave", (w, 0.02, 0.04), (CX + dx, Y - 0.02, HZ + dz), M["sea_lt"], outline=0))
 for k, (dx, dz) in enumerate([(-0.5, 0.5), (0.4, 0.8), (0.7, 0.2)]):
     win.append(K.blob("cloud", 0.25, (4.6 + dx, 6.12, 3.8 + dz), M["cloud"], scale=(1.6, 0.3, 0.7), subdiv=1,
                       outline=0.01))
@@ -146,8 +165,8 @@ WALK = {"Hatch": (-4.4, 3.2), "Columns": (-6.0, 2.4), "MapScreen": (-0.4, 3.4), 
 data = {
     "hotspots": {n: K.bbox_px(*objs) for n, objs in hot.items()},
     "walk_points": {n: [round(v) for v in K.to_px((x, y, 0))] for n, (x, y) in WALK.items()},
-    "floor": [[round(v) for v in K.to_px(p)] for p in [(-7.5, 3.6, 0), (7.5, 3.6, 0), (7.5, -3.2, 0),
-                                                       (-7.5, -3.2, 0)]],
+    "floor": [[round(v) for v in K.to_px(p)] for p in [(-7.5, 3.6, 0), (7.5, 3.6, 0), (7.5, -2.4, 0),
+                                                       (-7.5, -2.4, 0)]],
     "spots": {
         "beth": [round(v) for v in K.to_px((-4.0, 2.6, 0))],
         "bertie": [round(v) for v in K.to_px((-5.2, 2.4, 0))],

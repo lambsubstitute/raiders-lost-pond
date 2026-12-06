@@ -6,8 +6,8 @@ extends GameRoom
 ## on_use here.
 
 const Data := preload('room_grand_hall_state.gd')
-const BETH_START := Vector2(559, 611)  # art/renders/grand_hall.json spots.beth
-const FROM_LAB := Vector2(1060, 580)  # just in front of the lab door
+const BETH_START := Vector2(558, 668)  # art/renders/grand_hall.json spots.beth
+const FROM_LAB := Vector2(1066, 636)  # just in front of the lab door
 const CRYSTALS := {  # prop -> [Globals flag, where it was hiding]
 	"CrystalMilky": ["milky_taken", "A milky crystal, hiding behind the geode."],
 	"CrystalPurple": ["purple_taken", "A purple crystal, in with the gift-shop pencils."],
@@ -96,7 +96,7 @@ func arrival() -> void:
 	G.block()
 	await C.player.say("Hello? Anyone here? The Prime President sent us.")
 	await C.Bertie.say("Mum. That dinosaur is DANCING.")
-	await C.player.say("It's an ichthyosaur, love. A sea reptile, not a dinosaur. ...But yes. It's dancing.")
+	await C.player.say("It's an ichthyosaur, Bertie. A sea reptile, not a dinosaur. ...But yes. It's dancing.")
 	await C.Curator.say("Oh, thank goodness. Are you the geologist?")
 	await C.player.say("Dr Beth Andrews, Earth Heritage Trust. And this is Bertie.")
 	await C.Curator.say("THE Beth Andrews? I came to your 'Stories in Deep Time' talk! Oh, what a relief.")

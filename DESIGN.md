@@ -17,7 +17,7 @@ Beth Andrews is a geoconservation specialist with the Herefordshire and Worceste
 
 | Character | Role |
 |---|---|
-| Dr Beth | Player character. Glacial-pond geologist. |
+| Dr Beth | Player character. Glacial-pond geologist. White-blonde hair (from a photo). She always calls her son Bertie, never "love" or a pet name. |
 | Bertie (10) | Beth's son, always at her side. Clicking him gives a hint for the current step. Snacks on fresh food. Can't stop making rock puns; Beth groans at every other one. Not playable for now. |
 | The Prime President of Earth | Pompous world leader. Says "Get me a geologist, stat!" in the cold open. |
 | The Aide | The President's nervous assistant. |
@@ -149,7 +149,7 @@ Cutscenes call `system_text()` (in `GameRoom`), not `G.show_system_text()` direc
 ## Art
 
 The cleaner cartoon look is made by scripts, like Paul's Pub Crawl:
-- **Backgrounds:** `tools/blender/<room>.py` builds each room in Blender with cel shading (stepped light ramp) and dark outlines (an inverted hull). It renders at 1280x720 and writes hotspot and floor positions to `art/renders/<room>.json`.
+- **Backgrounds:** `tools/blender/<room>.py` builds each room in Blender with cel shading (stepped light ramp) and dark outlines (an inverted hull). It renders at 1280x720 and writes hotspot and floor positions to `art/renders/<room>.json`. A few room scripts copy positions from that json into constants (BETH_START, FROM_CAVE, Gneiss's walk in the lair, the ambient effects): if a camera moves, update those too. `<room>_*.png` variants (the finale's hill) are copied next to the main background by `tools/layout.py`.
 - **Characters and items:** `tools/sprites.py` draws them as smooth vector shapes with Pillow, at 4x size then shrunk for clean edges. Each sheet is 10 frames in one row: 0 idle, 1-8 walk, 9 talk, facing right.
 - **Layout:** `tools/layout.py` copies the backgrounds, hotspot polygons, walk points and floors into the room scenes.
 
@@ -188,10 +188,10 @@ Story
 
 Graphics
 - [ ] 8. Beth's, Bertie's and the Curator's real looks.
-- [ ] 9. Wasted screen: the bottom third of most rooms is empty floor, and the top 120 px is under the inventory bar (hiding the museum sign, the lair cannon, the icicles). Re-frame the cameras or add foreground details.
-- [ ] 10. Room fixes: the glacier is flat (crevasses, blue ice bands, far peaks); the ice cave's exit is a plain white disc and its ash bands float off the wall; the back lab has a bare wall and a stray shadow wedge; the café sign is cut off ("CA"); the lair window's sea is a flat strip and orange bars float on its walls.
-- [ ] 11. Gentle movement: pond ripples, volcano smoke, the seismograph needle, the blinking map, steam.
-- [ ] 12. The ending screen: show the mountain sat down as a hill, with confetti.
+- [x] 9. Wasted screen: the bottom third of most rooms is empty floor, and the top 120 px is under the inventory bar (hiding the museum sign, the lair cannon, the icicles). The indoor and glacier cameras now look at z 2.8 instead of 2.0 (everything sits about 58 px lower), the walkable floor stops at y -2.4 so nobody walks off the bottom, and the museum banner hangs lower. The pond keeps its camera: its top is only sky.
+- [x] 10. Room fixes: the glacier is flat (crevasses, blue ice bands, far peaks); the ice cave's exit is a plain white disc and its ash bands float off the wall; the back lab has a bare wall and a stray shadow wedge; the café sign is cut off ("CA"); the lair window's sea is a flat strip and orange bars float on its walls. All fixed in the Blender scripts. The lab gained a deep time chart, a clock, a window on the hills and a rock cycle poster; the lair's bars are now glowing cracks in clear rock. `toon_kit.poly()` draws flat shapes flush on a wall.
+- [x] 11. Gentle movement: pond ripples, volcano smoke, the seismograph needle, the blinking map, steam. `game/ambient.gd` draws them in code over the background (z -9), set per room in its `ROOMS` table in background pixels; GameRoom adds it on ready.
+- [x] 12. The ending screen: show the mountain sat down as a hill, with confetti. `tools/blender/pond_hill.py` renders `pond_finale_hill.png`; after "RUMBLE... CREAK..." the ground shakes, dust rises and the background swaps to the hill (also on reload after the end). Confetti falls when the medal is pinned on.
 
 ## Still open
 

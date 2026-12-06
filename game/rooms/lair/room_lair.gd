@@ -7,7 +7,7 @@ extends GameRoom
 ## Hotspot and prop scripts call on_click / on_look / on_use here.
 
 const Data := preload('room_lair_state.gd')
-const BETH_START := Vector2(353, 512)  # art/renders/lair.json spots.beth
+const BETH_START := Vector2(350, 567)  # art/renders/lair.json spots.beth
 const ROCKS := {  # prop/item -> [Globals flag, lock bit, the right socket, where it was]
 	"Basalt": ["basalt_taken", 1, 0, "A lump of dark rock that's broken off the columns."],
 	"Sandstone": ["sandstone_taken", 2, 1, "He's using a lump of sandstone as a doorstop."],
@@ -95,7 +95,7 @@ func arrival() -> void:
 	await C.player.say("Your neutrinos have rocks hopping all over the world. Turn it off.")
 	await C.Gneiss.say("Never! And there is nothing you can do to stop me. Well. Almost nothing. Nothing you'll ever find.")
 	await C.Gneiss.say("Now, if you'll excuse me, my cannon needs polishing. Do make yourselves at home. Touch nothing!")
-	await C.Gneiss.walk_to(Vector2(1240, 500))
+	await C.Gneiss.walk_to(Vector2(1245, 554))
 	C.Gneiss.visible = false
 	await C.player.say("'Almost nothing'... What's he hiding?")
 	Globals.lair_intro = true
@@ -213,8 +213,8 @@ func pull_lever() -> void:
 	await C.player.say("It's stopped! Where are we?")
 	await C.Bertie.say("Mum, look out the window. There's the boulder! We're right next to our POND!")
 	C.Gneiss.visible = true
-	C.Gneiss.position = Vector2(1240, 500)
-	await C.Gneiss.walk_to(Vector2(900, 506))
+	C.Gneiss.position = Vector2(1245, 554)
+	await C.Gneiss.walk_to(Vector2(902, 560))
 	await C.Gneiss.face_left()
 	await C.Gneiss.say("WHO STOPPED MY MOUNTAIN?!")
 	await C.Gneiss.say("...No matter. We're close enough. I'll blast your precious pond with the cannon from right here!")

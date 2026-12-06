@@ -6,9 +6,9 @@ extends GameRoom
 ## Winning gets the ice axe and the way into the cave.
 
 const Data := preload('room_glacier_state.gd')
-const BETH_START := Vector2(327, 564)  # art/renders/glacier.json spots.beth
-const FROM_CAVE := Vector2(820, 520)
-const GRUMBOLD_ASIDE := Vector2(665, 482)  # spots.grumbold_aside: out of the cave mouth
+const BETH_START := Vector2(324, 619)  # art/renders/glacier.json spots.beth
+const FROM_CAVE := Vector2(822, 575)
+const GRUMBOLD_ASIDE := Vector2(665, 536)  # spots.grumbold_aside: out of the cave mouth
 const LOOKS := {
 	"Esker": ["An esker! A ridge of gravel laid down by a river that ran in a tunnel under the glacier.",
 		"When the ice melted, the river's gravel was left standing.", "B:It looks like a big gravel snake."],
@@ -18,7 +18,7 @@ const LOOKS := {
 		"B:Rock flour? Can you make cakes with it? ROCK cakes?"],
 	"Helicopter": ["Our helicopter. The pilot's having a flask of tea.", "B:Can we fly home the long way?"],
 	"Volcano": ["A volcano, steaming away. Iceland sits on the Mid-Atlantic Ridge, where two plates pull apart.",
-		"B:Is it going to erupt?", "Not today, love. Probably."],
+		"B:Is it going to erupt?", "Not today, Bertie. Probably."],
 	"CaveMouth": ["An ice cave. The Sniffer's beeping its head off at it."],
 }
 const QUESTIONS := [

@@ -190,7 +190,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await C.player.say("Not a toy, Bertie. Well. Not a toy for you.")
 		"HandLens":
 			await say("My eyeball looks HUGE. Cool. Gneiss.")
-			await C.player.say("It's pronounced 'nice', love. ...Oh. I see what you did.")
+			await C.player.say("It's pronounced 'nice', Bertie. ...Oh. I see what you did.")
 		"Coin":
 			await say("My banana money! Keep it, Mum. Science needs it more than I do.")
 		"Penknife":

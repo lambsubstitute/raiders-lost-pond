@@ -12,6 +12,11 @@ extends PopochiuRoom
 ## landed between two lines made Beth wander off. Blocked means blocked here.
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_READY and not Engine.is_editor_hint():
+		Ambient.add_to(self)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if G.is_blocked:
 		return
