@@ -17,6 +17,8 @@ func run() -> void:
 	check(await until(func(): return room_is("PondFinale"), 30.0), "back at the pond")
 	check(await until(func(): return Globals.finale_intro and not G.is_blocked, 90.0), "Gneiss starts his cannon")
 	var room: Node = R.current
+	var cannon: CannonCharge = room.cannon
+	check(cannon != null and cannon.visible and cannon.target == 10.0, "the cannon's charge meter shows 10 percent")
 	await shot("finale")
 	check(Globals.current_step() == "core", "first step: core the pond")
 
@@ -26,6 +28,7 @@ func run() -> void:
 	check(not Globals.clay_taken, "nothing to cut before coring")
 	await click(room.get_node("Hotspots/CoreRig"))
 	check(Globals.core_taken, "cored the pond")
+	check(cannon.target == 30.0, "the meter climbs to 30 percent")
 	check(room.get_node("Props/CoreTable/Sprite2D").frame == 1, "the core is on the table")
 	check(Globals.current_step() == "read", "next: read the core")
 	await click(C.Bertie)
@@ -39,6 +42,7 @@ func run() -> void:
 	check(await pick("The grey clay at the very bottom"), "the ash is too young; the bottom clay is the one")
 	await until(func(): return Globals.varves_read and not G.is_blocked, 60.0)
 	check(Globals.varves_read, "found the Ice Age clay")
+	check(cannon.target == 60.0, "the meter climbs to 60 percent")
 	check(Globals.current_step() == "cut", "next: cut the clay")
 
 	await use(I.get_item_instance("Penknife"), room.get_node("Props/CoreTable"))
@@ -46,6 +50,8 @@ func run() -> void:
 	check(I.is_item_in_inventory("IceAgeClay"), "cut out the Ice Age clay")
 	check(room.get_node("Props/CoreTable/Sprite2D").frame == 2, "the core has a gap where the clay was")
 	check(Globals.current_step() == "bowl", "next: get it into the cannon")
+	await wait(1.2)
+	check(cannon.charge == 90.0 and cannon.colour().r > cannon.colour().b, "90 percent, glowing hot")
 	await shot("finale_core")
 
 	var bg: Sprite2D = room.get_node("Background")
@@ -53,6 +59,7 @@ func run() -> void:
 	use(I.get_item_instance("IceAgeClay"), C.Bertie)
 	check(await until(func(): return bg.texture == room.HILL_BG, 90.0), "the mountain sits down into a hill")
 	check(bg.texture != mountain, "the background really changes")
+	check(not cannon.visible, "the cannon fired: its glow and meter are gone")
 	await wait(1.5)
 	await shot("finale_hill")
 	check(await until(func(): return room.confetti_layer != null, 90.0), "confetti for the medal")

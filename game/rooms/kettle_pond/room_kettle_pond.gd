@@ -68,7 +68,7 @@ func play_intro() -> void:
 	await C.player.face_right()
 	await C.player.say("...That pebble just hopped.")
 	await C.Bertie.say("Told you. Don't take me for granite.")
-	await system_text("Click on things to look at them and use them. Stuck? Click Bertie for a hint.")
+	await system_text("Click on things to look at them and use them. Can't see what to click? Click the gold star at the top. Stuck? Click Bertie for a hint.")
 	G.unblock()
 	Globals.intro_seen = true
 	Globals.autosave()

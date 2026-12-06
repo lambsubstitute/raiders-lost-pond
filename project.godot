@@ -29,6 +29,7 @@ T="*uid://30lm6k5s368s"
 Sound="*res://game/sound.gd"
 InventoryFit="*res://game/inventory_fit.gd"
 HoverPriority="*res://game/hover_priority.gd"
+Spotlight="*res://game/spotlight.gd"
 
 [display]
 

@@ -131,7 +131,7 @@ One room: the control room inside the walking mountain. Built Dec 2026, with `te
 
 ## Finale: puzzle chain
 
-Back at the kettle pond (`PondFinale`, the pond's art re-rendered with the walking mountain parked in the field and its cannon aimed at the water). Gneiss stands by the sign calling out the cannon's charge after each step: 10, 30, 60, 90, 100 percent. It is only a countdown in words; nothing ever fires before Beth is ready, so there is no way to lose.
+Back at the kettle pond (`PondFinale`, the pond's art re-rendered with the walking mountain parked in the field and its cannon aimed at the water). Gneiss stands by the sign calling out the cannon's charge after each step: 10, 30, 60, 90, 100 percent. A charge meter under the mountain and a growing glow at the muzzle show it too (review point 4). It only follows the story; nothing ever fires before Beth is ready, so there is no way to lose.
 
 | Step | Player does | Result | Real geology |
 |---|---|---|---|
@@ -178,8 +178,8 @@ From a full review of the art, screenshots and scripts. Ticked items are done.
 Gameplay
 - [x] 1. Late-game items ran off the inventory bar (about ten fit). Used-up items now go (the bucket after the pebble, the streak plate after the pond, Bertie's coin after the museum, the diary page after the door), and the bar shrinks its icons when it's full.
 - [x] 2. Grumbold's question vanished while the answer buttons showed. `choose()` now takes a prompt, shown above the buttons (also on the keypad, the lock and the core).
-- [ ] 3. Clickable things can be hard to spot (the Sniffer, the crystal tray, the lair rocks). A sparkle on clickables, or a button that flashes them.
-- [ ] 4. The finale countdown has no visible tension: a charge meter or a growing glow at the cannon.
+- [x] 3. Clickable things can be hard to spot (the Sniffer, the crystal tray, the lair rocks). A gold star in the top bar, left of the settings button (or Space), outlines everything clickable in the room with a gold glow and a sparkle for a few seconds (`game/spotlight.gd`, autoload `Spotlight`). The pond tutorial text points at it.
+- [x] 4. The finale countdown has no visible tension: a charge meter or a growing glow at the cannon. `CannonCharge` (`game/rooms/pond_finale/cannon_charge.gd`) draws a charge meter under the mountain and a glow at the muzzle that grows, warms from cyan to red and throbs faster. It fills with a whine each time Gneiss calls out 10, 30, 60, 90 and 100 percent, and goes with the flash when the cannon fires. Still only follows the story; it never fires early.
 
 Story
 - [x] 5. Beth's real work woven in (see "Beth's real work").

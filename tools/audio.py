@@ -406,6 +406,10 @@ SOUNDS = {
     "whirr": lambda: cat(tone(150, 700, 0.7, "square", 0.12), silence(0.1),
                          *[cat(tone(1000, 1000, 0.12, vol=0.35), silence(0.15)) for _ in range(3)]),
     "static": lambda: [v * (1 if rng.random() < 0.3 else 0.3) for v in noise(0.8, 0.8, 0, 0.3)],
+    "sparkle": lambda: layered(*[cat(silence(0.06 * k), tone(f, f, 0.5, vol=0.3, decay=9))
+                                 for k, f in enumerate((1568, 2093, 2637, 3136))]),
+    "charge": lambda: [v * (0.7 + 0.3 * math.sin(2 * math.pi * 18 * i / SR)) for i, v in
+                       enumerate(layered(tone(160, 520, 0.9, "square", 0.12), tone(320, 1040, 0.9, vol=0.2)))],
     "clink": lambda: [sum(math.sin(2 * math.pi * f * i / SR) for f in (2093, 3136, 4400)) / 3 * math.exp(-7 * i / SR)
                       * 0.5 for i in range(int(0.8 * SR))],
 }

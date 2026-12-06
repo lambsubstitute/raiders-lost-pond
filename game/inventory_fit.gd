@@ -3,7 +3,7 @@ extends Node
 ## is tall (about 120 px), so only ten fit; with more, every icon shrinks to share the width.
 ## Autoloaded as InventoryFit.
 
-const RESERVED := 100.0  # the settings button on the right, and a margin
+const RESERVED := 190.0  # the sparkle and settings buttons on the right, and a margin
 
 
 func _ready() -> void:

@@ -61,6 +61,7 @@ const LOOKS := {
 
 var state: Data = load("res://game/rooms/pond_finale/room_pond_finale.tres")
 var confetti_layer: CanvasLayer  # for the tests
+var cannon: CannonCharge  # the glow at the muzzle and the charge meter
 const HILL_BG := preload("res://game/rooms/pond_finale/props/bg_pond_finale_hill.png")
 
 
@@ -86,11 +87,28 @@ func _on_room_transition_finished() -> void:
 
 
 func _sync_props() -> void:
+	if cannon == null:
+		cannon = CannonCharge.new()
+		cannon.name = "CannonCharge"
+		add_child(cannon)
+	cannon.set_charge(charge_level(), false)
+	cannon.visible = not Globals.antidote_fired
 	$Props/CoreTable/Sprite2D.frame = 2 if Globals.clay_taken else (1 if Globals.core_taken else 0)
 	C.Gneiss.face_left()
 	C.President.visible = Globals.antidote_fired  # he flies in at the very end
 	if Globals.antidote_fired:
 		$Background.texture = HILL_BG
+
+
+## The cannon's charge, as Gneiss last called it out.
+func charge_level() -> float:
+	if Globals.clay_taken:
+		return 90.0
+	if Globals.varves_read:
+		return 60.0
+	if Globals.core_taken:
+		return 30.0
+	return 10.0 if Globals.finale_intro else 0.0
 
 
 func _resume_story() -> void:
@@ -106,6 +124,7 @@ func arrival() -> void:
 	G.block()
 	await C.Bertie.say("We're back at the pond! And there's a MOUNTAIN in the field.")
 	await C.Gneiss.say("Dr Beth! How kind of you to join me. Front row seats!")
+	cannon.set_charge(10)
 	await C.Gneiss.say("My cannon is charging. Ten percent! When it hits one hundred, your precious pond goes KABOOM.")
 	await C.Gneiss.say("No pond, no clay. No clay, no antidote. And every rock on Earth answers to ME!")
 	await C.player.say("This pond is a protected Ice Age site, Dr Gneiss. Nobody blasts it on my watch.")
@@ -159,6 +178,7 @@ func take_core() -> void:
 	await C.player.say("Got it! Six metres of pond history in one tube.")
 	$Props/CoreTable/Sprite2D.frame = 1
 	await C.Bertie.say("It looks like a giant stripy sausage.")
+	cannon.set_charge(30)
 	await C.Gneiss.say("Thirty percent! Ooh, a sausage. How frightening.")
 	Globals.core_taken = true
 	Globals.autosave()
@@ -218,6 +238,7 @@ func read_core() -> void:
 				await C.player.say("That's from the very end of the Ice Age, when the ice block melted and made this pond.")
 				await C.player.say("Twelve thousand years old, sealed under all that mud. No neutrino beam has ever touched it.")
 				await C.Bertie.say("It's older than GRANDAD.")
+				cannon.set_charge(60)
 				await C.Gneiss.say("Sixty percent! Do hurry up, I'm getting bored.")
 				Globals.varves_read = true
 				Globals.autosave()
@@ -243,6 +264,7 @@ func cut_clay() -> void:
 	I.IceAgeClay.add()
 	Globals.clay_taken = true
 	await Museum.describe("IceAgeClay")
+	cannon.set_charge(90)
 	await C.Gneiss.say("Ninety percent! Say goodbye to your pond, Dr Beth!")
 	await C.player.say("I need to get this into that cannon. But the barrel is way up high...")
 	Globals.autosave()
@@ -255,10 +277,12 @@ func bowl() -> void:
 	await C.player.say("Bertie. The cannon barrel. Can you hit it from here?")
 	await C.Bertie.say("Mum. I'm the best bowler in Year Six.")
 	I.IceAgeClay.remove()
+	cannon.set_charge(100)
 	await C.Gneiss.say("One hundred percent! FIRE!")
 	await C.Bertie.say("HOWZAT!")
 	await system_text("THWOCK! The ball of clay sails up and drops straight down the cannon barrel...")
 	await _flash()
+	cannon.visible = false  # fired: the glow and the meter go with the flash
 	await system_text("KA-BWOOOOOM!")
 	await C.Gneiss.say("Why is my beam... BLUE?")
 	await C.player.say("Your neutrinos just went through twelve thousand years of calm, untouched Ice Age clay.")
