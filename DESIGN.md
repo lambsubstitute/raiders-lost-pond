@@ -149,6 +149,14 @@ The cleaner cartoon look is made by scripts, like Paul's Pub Crawl:
 - **Characters and items:** `tools/sprites.py` draws them as smooth vector shapes with Pillow, at 4x size then shrunk for clean edges. Each sheet is 10 frames in one row: 0 idle, 1-8 walk, 9 talk, facing right.
 - **Layout:** `tools/layout.py` copies the backgrounds, hotspot polygons, walk points and floors into the room scenes.
 
+## Music and sound
+
+All original, made from scratch by `tools/audio.py` (a small synth in plain Python, no samples): `python3 tools/audio.py` writes WAVs to `game/audio/music/` and `game/audio/sfx/`, and Godot imports them compressed (QOA). Music files loop (`edit/loop_mode=2` in their `.import`).
+
+- **Tunes:** one adventure theme in C major, played on brass for the title, on a flute over plucked strings at the pond, fast and driving for the finale, and as a march for the ending card. Plus a tense march for the crisis room, a sneaky pizzicato tune for the museum, slow bells and pads for Iceland, and a minor villain tune for the lair.
+- **Sounds:** the pebble's hop, splashes, crystal clinks, the phone, the helicopter, the Sniffer's beeps, buzz for a wrong answer and a click-and-chime for a right one, rumbles, the mountain's creak and thuds, the core coming up, Bertie's THWOCK and the cannon's boom. Picking anything up plays a little two-note chime; menu buttons tick.
+- **How it plays:** `game/sound.gd` (autoload `Sound`) crossfades to each room's tune and plays the ending tune on the end card. Cutscenes don't need to ask for sounds: `GameRoom.system_text()` passes each line to `Sound.from_text()`, which plays the sound for words like "BZZT!", "RUMBLE..." or "Bring-bring!". Music and sounds have their own buses (Music, Effects), so the settings menu has a slider for each.
+
 ## Tech
 
 - Godot 4.7 + Popochiu 2.2.1. Viewport 1280x720, smooth texture filtering.
@@ -164,5 +172,4 @@ The cleaner cartoon look is made by scripts, like Paul's Pub Crawl:
 - Beth's personal details (her real ponds, fieldwork places, catchphrases, in-jokes, pets).
 - Family cameos, and whether the world leader is a family cameo.
 - Bertie's catchphrases beyond the rock puns.
-- Music and sound effects.
 - The ending message (written by the family): replace `ENDING` in `room_pond_finale.gd`.

@@ -189,6 +189,7 @@ func fill_socket(rock: String) -> void:
 		await system_text("BZZT!")
 		await C.player.say(WRONG_SOCKET[rock])
 		return
+	Sound.play("click")
 	await C.player.say(RIGHT_SOCKET[rock])
 	I.get_item_instance(rock).remove()
 	Globals.lock_mask |= ROCKS[rock][1]

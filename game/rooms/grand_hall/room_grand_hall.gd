@@ -192,6 +192,7 @@ func use_on_case(item: String) -> void:
 		await C.player.say("%s, hardness %s. Back in slot %s." % [item, SLOTS[item][1], SLOTS[item][1]])
 		I.get_item_instance(item).remove()
 		Globals.mohs_mask |= SLOTS[item][0]
+		Sound.play("clink")
 		$Props/MohsCase/Sprite2D.frame = Globals.mohs_mask
 		Globals.autosave()
 		if Globals.mohs_mask == 7:
@@ -206,6 +207,7 @@ func open_shutter() -> void:
 	G.block()
 	await C.player.say("Talc, gypsum, calcite, fluorite, apatite, orthoclase, quartz, topaz, corundum, diamond. All ten!")
 	var shutter: PopochiuProp = $Props/Shutter
+	Sound.play("rumble")
 	var tw := create_tween()
 	tw.tween_property(shutter, "position:y", shutter.position.y - 180.0, 1.6)
 	tw.parallel().tween_property(shutter, "modulate:a", 0.0, 1.6)

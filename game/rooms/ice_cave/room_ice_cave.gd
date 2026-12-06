@@ -119,6 +119,7 @@ func on_use(item: String, what: String) -> void:
 
 
 func chip_page() -> void:
+	Sound.play("clink")
 	await C.player.say("Careful... chip, chip... chip...")
 	$Props/FrozenPage.visible = false
 	$Props/FrozenPage.clickable = false

@@ -204,10 +204,12 @@ func ask(q: Dictionary, wrong_so_far: int) -> bool:
 			continue
 		await C.player.say(q.a[i])
 		if i == q.right:
+			Sound.play("click")
 			await C.Grumbold.say(q.ok)
 			if q.beth != "":
 				await C.player.say(q.beth)
 			return true
+		Sound.play("buzz")
 		await C.Grumbold.say(SMUG[wrong_so_far % SMUG.size()])
 		await C.Grumbold.say(q.wrong[i])
 		await C.Bertie.say(CHEERS[wrong_so_far % CHEERS.size()])

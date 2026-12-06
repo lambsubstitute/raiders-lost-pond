@@ -26,6 +26,7 @@ D="*uid://58e1g4ubk7re"
 A="*uid://buppxuk8ntiv5"
 G="*uid://blk6nfpfiqrd2"
 T="*uid://30lm6k5s368s"
+Sound="*res://game/sound.gd"
 
 [display]
 

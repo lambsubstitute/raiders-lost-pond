@@ -50,6 +50,7 @@ func hop_to(target: Vector2, height := 50.0, time := 0.45) -> void:
 ## A big showy hop on the spot (the intro).
 func big_hop() -> void:
 	_busy = true
+	Sound.play("hop")
 	await hop_to(position + Vector2(randf_range(-30, 30), 0), 120.0, 0.7)
 	_busy = false
 
@@ -111,6 +112,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			G.block()
 			await C.player.say("Sorry about this, little rock...")
 			_busy = true
+			Sound.play("splash")
 			var tw := create_tween()
 			tw.tween_property(self, "modulate", Color(0.6, 0.8, 1.4), 0.2)
 			tw.tween_property(self, "modulate", Color.WHITE, 0.6)

@@ -21,6 +21,7 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 	match item.script_name:
 		"Bucket":
 			await C.player.say("One bucket of kettle-hole water, coming up. Brr! It's icy.")
+			Sound.play("splash")
 			I.Bucket.remove()
 			I.BucketOfWater.add()
 			Globals.autosave()

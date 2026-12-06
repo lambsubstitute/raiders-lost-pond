@@ -50,6 +50,7 @@ func walk_and_say(lines: Array) -> void:
 
 ## A "to be continued" card over the room, at the end of a level.
 func show_end_card(text: String) -> void:
+	Sound.music("ending")
 	var layer := CanvasLayer.new()
 	layer.layer = 10
 	add_child(layer)
@@ -105,7 +106,7 @@ func choose(options: Array) -> int:
 			sb.set_corner_radius_all(14)
 			b.add_theme_stylebox_override(s, sb)
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-		b.pressed.connect(func(): _chosen.emit(i))
+		b.pressed.connect(func(): Sound.play("tick"); _chosen.emit(i))
 		box.add_child(b)
 	# G.block() shows the hourglass cursor; these buttons are clickable, so show the pointer
 	Cursor.show_cursor("normal", true)
@@ -118,6 +119,7 @@ func choose(options: Array) -> int:
 ## text closes, so a click in the middle of a cutscene could walk Beth off.
 func system_text(msg: String) -> void:
 	var was_blocked := G.is_blocked
+	Sound.from_text(msg)
 	await G.show_system_text(msg)
 	if was_blocked:
 		G.block()
