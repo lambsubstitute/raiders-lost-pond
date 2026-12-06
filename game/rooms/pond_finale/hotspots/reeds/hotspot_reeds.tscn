@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://co5qlwcgy4sm1"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/hotspots/reeds/hotspot_reeds.gd" id="1_1h2ex"]
+
+[node name="Reeds" type="Area2D" unique_id=532925750]
+script = ExtResource("1_1h2ex")
+script_name = "Reeds"
+description = "Reeds"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1897145471]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

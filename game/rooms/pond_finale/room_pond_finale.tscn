@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://cqp5dhuncql5a"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/room_pond_finale.gd" id="1_e4757"]
+[ext_resource type="PackedScene" uid="uid://jhijamx7whr7" path="res://game/rooms/pond_finale/walkable_areas/floor/walkable_area_floor.tscn" id="2_kjxyj"]
+[ext_resource type="PackedScene" uid="uid://ov68e8uhrpx3" path="res://game/rooms/pond_finale/props/core_table/prop_core_table.tscn" id="3_qftq3"]
+[ext_resource type="PackedScene" uid="uid://ghaynj16o8a2" path="res://game/rooms/pond_finale/hotspots/pond/hotspot_pond.tscn" id="3_ykprl"]
+[ext_resource type="PackedScene" uid="uid://cjb5xu2mgud6b" path="res://game/rooms/pond_finale/hotspots/erratic/hotspot_erratic.tscn" id="4_tm0yu"]
+[ext_resource type="PackedScene" uid="uid://gw8nron0xleg" path="res://game/rooms/pond_finale/hotspots/core_rig/hotspot_core_rig.tscn" id="5_86xgs"]
+[ext_resource type="PackedScene" uid="uid://b8afa6qpgntow" path="res://game/rooms/pond_finale/hotspots/sign/hotspot_sign.tscn" id="6_lo1xn"]
+[ext_resource type="PackedScene" uid="uid://co5qlwcgy4sm1" path="res://game/rooms/pond_finale/hotspots/reeds/hotspot_reeds.tscn" id="7_djfwg"]
+[ext_resource type="PackedScene" uid="uid://oc04pgttktio" path="res://game/rooms/pond_finale/hotspots/mountain/hotspot_mountain.tscn" id="8_y7xy2"]
+[ext_resource type="Texture2D" path="res://game/rooms/pond_finale/props/bg_pond_finale.png" id="9_bg"]
+[ext_resource type="PackedScene" path="res://game/characters/bertie/character_bertie.tscn" id="10_bertie"]
+[ext_resource type="PackedScene" path="res://game/characters/gneiss/character_gneiss.tscn" id="11_gneiss"]
+
+[node name="RoomPondFinale" type="Node2D" unique_id=122181939]
+script = ExtResource("1_e4757")
+script_name = "PondFinale"
+width = 1280
+height = 720
+
+[node name="Background" type="Sprite2D" parent="."]
+z_index = -10
+texture = ExtResource("9_bg")
+centered = false
+
+[node name="WalkableAreas" type="Node2D" parent="." unique_id=885932461]
+
+[node name="Floor" parent="WalkableAreas" unique_id=1290822639 instance=ExtResource("2_kjxyj")]
+position = Vector2(0, 0)
+interaction_polygon = Array[PackedVector2Array]([PackedVector2Array(10, 465, 1270, 465, 1270, 688, 10, 688)])
+
+[node name="Props" type="Node2D" parent="." unique_id=697860338]
+
+[node name="CoreTable" parent="Props" unique_id=1869001687 instance=ExtResource("3_qftq3")]
+position = Vector2(935, 479)
+description = "Logging table"
+baseline = 0
+walk_to_point = Vector2(-165, 8)
+interaction_polygon = PackedVector2Array(-115, -80, 115, -80, 115, 0, -115, 0)
+
+[node name="Hotspots" type="Node2D" parent="." unique_id=386682655]
+
+[node name="Pond" parent="Hotspots" unique_id=486277341 instance=ExtResource("3_ykprl")]
+position = Vector2(0, 0)
+description = "Kettle pond"
+baseline = 423
+walk_to_point = Vector2(532, 482)
+interaction_polygon = PackedVector2Array(224, 308, 911, 308, 911, 423, 224, 423)
+
+[node name="Erratic" parent="Hotspots" unique_id=908390760 instance=ExtResource("4_tm0yu")]
+position = Vector2(0, 0)
+description = "Big boulder"
+baseline = 389
+walk_to_point = Vector2(1004, 482)
+interaction_polygon = PackedVector2Array(861, 210, 1147, 210, 1147, 389, 861, 389)
+
+[node name="CoreRig" parent="Hotspots" unique_id=569128271 instance=ExtResource("5_86xgs")]
+position = Vector2(0, 0)
+description = "Coring rig"
+baseline = 427
+walk_to_point = Vector2(760, 477)
+interaction_polygon = PackedVector2Array(672, 254, 822, 254, 822, 427, 672, 427)
+
+[node name="Sign" parent="Hotspots" unique_id=1614709553 instance=ExtResource("6_lo1xn")]
+position = Vector2(0, 0)
+description = "Sign"
+baseline = 429
+walk_to_point = Vector2(1152, 482)
+interaction_polygon = PackedVector2Array(1076, 259, 1256, 259, 1256, 429, 1076, 429)
+
+[node name="Reeds" parent="Hotspots" unique_id=532925750 instance=ExtResource("7_djfwg")]
+position = Vector2(0, 0)
+description = "Reeds"
+baseline = 429
+walk_to_point = Vector2(203, 487)
+interaction_polygon = PackedVector2Array(51, 248, 284, 248, 284, 429, 51, 429)
+
+[node name="Mountain" parent="Hotspots" unique_id=1075357642 instance=ExtResource("8_y7xy2")]
+position = Vector2(0, 0)
+description = "Walking mountain"
+baseline = 201
+walk_to_point = Vector2(913, 487)
+interaction_polygon = PackedVector2Array(578, 0, 865, 0, 865, 201, 578, 201)
+
+[node name="Regions" type="Node2D" parent="." unique_id=1037749941]
+
+[node name="Markers" type="Node2D" parent="." unique_id=1796609028]
+
+[node name="Characters" type="Node2D" parent="." unique_id=1012990658]
+
+[node name="CharacterBertie" parent="Characters" instance=ExtResource("10_bertie")]
+position = Vector2(357, 506)
+
+[node name="CharacterGneiss" parent="Characters" instance=ExtResource("11_gneiss")]
+position = Vector2(1170, 526)

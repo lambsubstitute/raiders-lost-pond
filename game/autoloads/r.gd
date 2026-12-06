@@ -10,6 +10,7 @@ const PRBackLab := preload("res://game/rooms/back_lab/room_back_lab.gd")
 const PRGlacier := preload("res://game/rooms/glacier/room_glacier.gd")
 const PRIceCave := preload("res://game/rooms/ice_cave/room_ice_cave.gd")
 const PRLair := preload("res://game/rooms/lair/room_lair.gd")
+const PRPondFinale := preload("res://game/rooms/pond_finale/room_pond_finale.gd")
 # ---- classes
 
 # nodes ----
@@ -21,6 +22,7 @@ var BackLab: PRBackLab : get = get_BackLab
 var Glacier: PRGlacier : get = get_Glacier
 var IceCave: PRIceCave : get = get_IceCave
 var Lair: PRLair : get = get_Lair
+var PondFinale: PRPondFinale : get = get_PondFinale
 # ---- nodes
 
 # functions ----
@@ -32,5 +34,6 @@ func get_BackLab() -> PRBackLab: return get_runtime_room("BackLab")
 func get_Glacier() -> PRGlacier: return get_runtime_room("Glacier")
 func get_IceCave() -> PRIceCave: return get_runtime_room("IceCave")
 func get_Lair() -> PRLair: return get_runtime_room("Lair")
+func get_PondFinale() -> PRPondFinale: return get_runtime_room("PondFinale")
 # ---- functions
 

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cpivy86g58dw"]
+
+[ext_resource type="Script" path="res://game/inventory_items/ice_age_clay/inventory_item_ice_age_clay.gd" id="1_g6h3l"]
+[ext_resource type="Texture2D" path="res://game/inventory_items/ice_age_clay/ice_age_clay.png" id="2_icon"]
+
+[node name="ItemIceAgeClay" type="TextureRect" unique_id=386287944]
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 0
+stretch_mode = 5
+script = ExtResource("1_g6h3l")
+script_name = "IceAgeClay"
+description = "Ice Age Clay"
+texture = ExtResource("2_icon")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1955313111]

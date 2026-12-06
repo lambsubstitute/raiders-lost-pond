@@ -29,6 +29,8 @@ const DESCRIBE := {
 		"'Nobody can spell it. Not even me.'"],
 	"Basalt": ["Basalt. Dark and fine-grained: lava that cooled fast. Igneous."],
 	"Sandstone": ["Sandstone. Sand grains glued together, layer on layer. Sedimentary."],
+	"IceAgeClay": ["Ice Age clay. Twelve thousand years old, smooth and grey, and never touched by a neutrino beam.",
+		"Squeeze it and it holds its shape. It's sticky. Perfect for throwing."],
 	"GneissRock": ["A gneiss. Squeezed and heated deep underground until its minerals lined up in stripes. Metamorphic."],
 }
 

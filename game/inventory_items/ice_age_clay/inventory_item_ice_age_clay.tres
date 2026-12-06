@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://blv1b202lkfea"]
+
+[ext_resource type="Script" path="res://game/inventory_items/ice_age_clay/inventory_item_ice_age_clay_state.gd" id="1_7nhhi"]
+
+[resource]
+resource_name = "IceAgeClay"
+script = ExtResource("1_7nhhi")
+script_name = "IceAgeClay"
+scene = "res://game/inventory_items/ice_age_clay/inventory_item_ice_age_clay.tscn"

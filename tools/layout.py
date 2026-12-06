@@ -26,13 +26,13 @@ DESC = {
     "Globe": "Globe", "CaveMouth": "Ice cave", "Esker": "Esker", "River": "Meltwater river",
     "Helicopter": "Helicopter", "Volcano": "Volcano", "CaveExit": "Way out", "AshLayers": "Ash layers in the ice",
     "Fumarole": "Steam vent", "Icicles": "Icicles", "Hatch": "Hatch", "Columns": "Basalt columns",
-    "MapScreen": "Map screen", "Window": "Window", "Cannon": "Neutrino cannon", "lair/Desk": "Gneiss's desk",
+    "MapScreen": "Map screen", "Window": "Window", "Cannon": "Neutrino cannon", "lair/Desk": "Gneiss's desk", "Mountain": "Walking mountain",
 }
 CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Curator", "grumbold": "Grumbold", "gneiss": "Dr Gneiss"}
 ROOM_CHARS = {"kettle_pond": ["bertie"], "crisis_room": ["president", "aide"],
               "grand_hall": ["bertie", "curator"], "back_lab": ["bertie"],
               "glacier": ["bertie", "grumbold"], "ice_cave": ["bertie"],
-              "lair": ["bertie", "gneiss"]}
+              "lair": ["bertie", "gneiss"], "pond_finale": ["bertie", "gneiss"]}
 ROOM_FLAGS = {"title": {"has_player": "false", "hide_gui": "true"},
               "crisis_room": {"has_player": "false", "hide_gui": "true"}}
 PROPS = {  # room -> prop -> (png, hframes, description)
@@ -61,6 +61,7 @@ PROPS = {  # room -> prop -> (png, hframes, description)
         "LockPanel": ("lock_panel.png", 8, "Rock Cycle Lock"),
         "Lever": ("lever.png", 2, "Steering lever"),
     },
+    "pond_finale": {"CoreTable": ("core_table.png", 3, "Logging table")},
 }
 
 
@@ -252,7 +253,7 @@ def item_icon(item):
 
 
 if __name__ == "__main__":
-    for r in ("title", "crisis_room", "kettle_pond", "grand_hall", "back_lab", "glacier", "ice_cave", "lair"):
+    for r in ("title", "crisis_room", "kettle_pond", "grand_hall", "back_lab", "glacier", "ice_cave", "lair", "pond_finale"):
         layout_room(r)
     for c in CHARS:
         character(c)

@@ -492,6 +492,13 @@ def draw_rock(pen, cx, cy, kind, s=1.0):
             pen.arc((cx, y - 0.1 * s), 0.24 * s, 0.1 * s, 200, 340, 0.02 * s, rgb(c))
 
 
+def draw_clay(pen, cx, cy, s=1.0):
+    """A lump of grey-blue Ice Age clay, smooth and sticky."""
+    pen.ellipse((cx, cy), 0.3 * s, 0.24 * s, rgb("#8e9aa6"))
+    pen.ellipse((cx - 0.1 * s, cy + 0.08 * s), 0.08 * s, 0.05 * s, rgb("#b8c4ce"), ink=False)
+    pen.arc((cx + 0.04 * s, cy - 0.02 * s), 0.14 * s, 0.08 * s, 20, 160, 0.015 * s, rgb("#6e7a86"))
+
+
 def icons():
     S = 80
 
@@ -527,6 +534,7 @@ def icons():
     icon("diary_page", lambda p: draw_page(p, 0.5, 0.5))
     for kind in ROCKS:
         icon(ROCKS[kind], lambda p, k=kind: draw_rock(p, 0.5, 0.45, k, 1.3))
+    icon("ice_age_clay", lambda p: draw_clay(p, 0.5, 0.45, 1.3))
 
 
 def props():
@@ -714,6 +722,47 @@ def lair_props():
         fnt = ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial Black.ttf", round(0.1 * pen.h))
         pen.d.text(pen.p(0.4, 0.11), "WALK" if k == 0 else "STOP", font=fnt, fill=(255, 245, 220, 255), anchor="mm")
     save(img, w * 2, h, f"{lair}/lever/lever.png")
+    finale_props()
+
+
+def finale_props():
+    # Beth's logging table at the pond, 3 frames: empty, the pond core laid out on it, and the
+    # core with the Ice Age clay cut out of its bottom end. The core reads top (left) to bottom:
+    # brown varves, the black 2010 ash band, a pale dry-spell band, more varves, grey Ice Age clay.
+    w, h = 230, 80
+    img = canvas(w * 3, h)
+    W_ = w / h
+    for f in range(3):
+        pen = Pen(img, f * w * SS, h * SS, h * SS, outline=0.02)
+        for x in (0.25, W_ - 0.25):  # trestle legs
+            pen.capsule((x - 0.08, 0.02), (x + 0.04, 0.5), 0.05, rgb("#7a5230"))
+            pen.capsule((x + 0.08, 0.02), (x - 0.04, 0.5), 0.05, rgb("#7a5230"))
+        pen.poly([(0.06, 0.5), (W_ - 0.06, 0.5), (W_ - 0.06, 0.6), (0.06, 0.6)], rgb("#a8743f"))
+        if f == 0:
+            continue
+        x0, x1, y0, y1 = 0.16, W_ - 0.16, 0.62, 0.82
+        clay_x = x1 - 0.5
+        pen.poly([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], rgb("#9aa3ab"))  # the core liner
+        pen.poly([(x0 + 0.02, y0 + 0.03), (clay_x, y0 + 0.03), (clay_x, y1 - 0.03), (x0 + 0.02, y1 - 0.03)],
+                 rgb("#7a5a3c"), ink=False)
+        x = x0 + 0.04
+        k = 0
+        while x < clay_x - 0.01:  # varves: light summer silt, dark winter mud
+            pen.line((x, y0 + 0.03), (x, y1 - 0.03), 0.012, rgb("#c9a878" if k % 2 else "#4e3624"))
+            x += 0.028
+            k += 1
+        pen.poly([(0.42, y0 + 0.03), (0.46, y0 + 0.03), (0.46, y1 - 0.03), (0.42, y1 - 0.03)], rgb("#1c1a1c"),
+                 ink=False)  # the ash band
+        pen.poly([(1.2, y0 + 0.03), (1.3, y0 + 0.03), (1.3, y1 - 0.03), (1.2, y1 - 0.03)], rgb("#efe6cf"),
+                 ink=False)  # the pale band
+        if f == 1:  # the grey clay
+            pen.poly([(clay_x, y0 + 0.03), (x1 - 0.02, y0 + 0.03), (x1 - 0.02, y1 - 0.03), (clay_x, y1 - 0.03)],
+                     rgb("#8e9aa6"), ink=False)
+        else:
+            pen.poly([(clay_x, y0 + 0.03), (x1 - 0.02, y0 + 0.03), (x1 - 0.02, y1 - 0.03), (clay_x, y1 - 0.03)],
+                     rgb("#5a6068"), ink=False)
+            pen.ellipse((clay_x + 0.06, (y0 + y1) / 2), 0.04, 0.06, rgb("#8e9aa6"), ink=False)
+    save(img, w * 3, h, "game/rooms/pond_finale/props/core_table/core_table.png")
 
 
 if __name__ == "__main__":

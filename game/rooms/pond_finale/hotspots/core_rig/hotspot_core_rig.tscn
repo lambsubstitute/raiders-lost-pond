@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://gw8nron0xleg"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/hotspots/core_rig/hotspot_core_rig.gd" id="1_i82fr"]
+
+[node name="CoreRig" type="Area2D" unique_id=569128271]
+script = ExtResource("1_i82fr")
+script_name = "CoreRig"
+description = "Core Rig"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1107803424]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

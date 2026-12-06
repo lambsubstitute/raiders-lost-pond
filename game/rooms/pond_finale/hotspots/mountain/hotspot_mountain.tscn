@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://oc04pgttktio"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/hotspots/mountain/hotspot_mountain.gd" id="1_cx8lh"]
+
+[node name="Mountain" type="Area2D" unique_id=1075357642]
+script = ExtResource("1_cx8lh")
+script_name = "Mountain"
+description = "Mountain"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1197618107]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

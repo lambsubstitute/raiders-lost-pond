@@ -1,5 +1,5 @@
 extends "res://tests/test_base.gd"
-## Plays the lair: Gneiss's entrance, the map, the Rock Cycle Lock and the lever, to the end card.
+## Plays the lair: Gneiss's entrance, the map, the Rock Cycle Lock and the lever, on to the finale at the pond.
 
 
 func room_is(name: String) -> bool:
@@ -54,8 +54,7 @@ func run() -> void:
 
 	await click(lair.get_node("Props/Lever"))
 	check(Globals.mountain_stopped, "the lever stops the mountain beside the pond")
-	check(C.Gneiss.visible, "Gneiss comes back, furious")
-	check(not G.is_blocked, "the GUI is not left blocked")
-	var card := lair.find_children("*", "Label", true, false).filter(func(l): return "TO BE CONTINUED" in l.text)
-	check(not card.is_empty(), "the end card shows")
-	await shot("lair_end")
+	check(await until(func(): return room_is("PondFinale"), 30.0), "down to the pond for the finale")
+	check(await until(func(): return Globals.finale_intro and not G.is_blocked, 90.0), "Gneiss's cannon starts charging")
+	check(C.Gneiss.visible, "Gneiss is at the pond")
+	check(Globals.current_step() == "core", "first finale step: core the pond")

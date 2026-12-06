@@ -10,6 +10,8 @@ extends Node
 ## diary page out of the ash layers -> the eruption password -> the mountain stands up.
 ## Lair chain: Gneiss gloats -> the map (he's marching on Beth's pond, the antidote) -> three
 ## rock types into the Rock Cycle Lock -> the lever stops the mountain beside the pond.
+## Finale chain: core the pond -> hand lens on the core, find the Ice Age layer -> cut the clay
+## out with the penknife -> give it to Bertie, who bowls it into the cannon -> the end.
 
 const SAVE_SLOT := 1
 
@@ -51,6 +53,11 @@ var sandstone_taken := false
 var gneiss_rock_taken := false
 var lock_mask := 0             # Rock Cycle Lock sockets filled: 1 igneous, 2 sedimentary, 4 metamorphic
 var mountain_stopped := false  # pulled the lever: end of the lair level
+var finale_intro := false      # back at the pond, Gneiss's cannon charging
+var core_taken := false        # cored the pond right to the bottom
+var varves_read := false       # found the Ice Age clay at the bottom of the core
+var clay_taken := false        # cut the clay out with the penknife
+var antidote_fired := false    # Bertie bowled the clay into the cannon: the end of the game
 var entry := ""                # which door Beth just came through ("lab"), for where she appears
 
 
@@ -62,8 +69,10 @@ func _ready() -> void:
 
 ## Which puzzle step Beth is on, for Bertie's hints.
 func current_step() -> String:
-	if mountain_stopped:
+	if antidote_fired:
 		return "done"
+	if mountain_stopped:
+		return finale_step()
 	if iceland_done:
 		return lair_step()
 	if museum_done:
@@ -128,6 +137,16 @@ func lair_step() -> String:
 	if lock_mask != 7:
 		return "rocks"
 	return "lever"
+
+
+func finale_step() -> String:
+	if not core_taken:
+		return "core"
+	if not varves_read:
+		return "read"
+	if not clay_taken:
+		return "cut"
+	return "bowl"
 
 
 ## Saves after each puzzle step so Beth can close the laptop and carry on later.

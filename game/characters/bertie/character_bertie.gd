@@ -95,6 +95,24 @@ const HINTS := {
 		"Click a rock in your bag, then click the lock panel, and pick the socket that matches.",
 	],
 	"lever": ["The lock's open! Pull the lever!", "Click the lever on the console, Mum. STOP the mountain!"],
+	"core": [
+		"We need the mud from the very bottom of the pond. What do you usually use, Mum?",
+		"Click your coring rig on the pontoon!",
+	],
+	"read": [
+		"The core's on the table. The stripes are SO thin...",
+		"Look at the core through your hand lens, Mum.",
+		"Click the hand lens in your bag, then click the core on the table. Then pick the grey clay at the very bottom.",
+	],
+	"cut": [
+		"We need that grey clay out of the tube. Have you got something sharp?",
+		"Use the Curator's penknife on the core on the table!",
+	],
+	"bowl": [
+		"The cannon's way up high. Someone with a really good throwing arm could get the clay in...",
+		"I'm the best bowler in Year Six, Mum. Just saying.",
+		"Click the clay in your bag, then click ME.",
+	],
 	"done": ["Can I come in the helicopter? Can I? CAN I?"],
 }
 
@@ -186,6 +204,11 @@ func _on_item_used(item: PopochiuInventoryItem) -> void:
 			await say("Grumbold said not to use it on anything he's fond of. He's not fond of ME.")
 		"DiaryPage":
 			await say("'Nobody can spell it.' I can't spell anything, Mum. I'm basically a supervillain.")
+		"IceAgeClay":
+			if R.current.has_method("bowl"):
+				await R.current.bowl()
+			else:
+				await say("Squishy. Can I make a pot?")
 		"Sniffer":
 			await say("It's sniffing me! Do I smell of neutrinos? I smell of BANANAS.")
 		_:

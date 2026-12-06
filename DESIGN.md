@@ -27,7 +27,7 @@ A point-and-click comedy adventure made for Beth (a geologist who studies glacia
 3. **The Grand Museum of Geology (built, see below).** Exhibits are coming alive. Beth restores the Mohs hardness display with real scratch tests, gets into the back lab, learns that Dr Gneiss once worked there, and powers his old Neutrino Sniffer with a quartz crystal. It points to Iceland.
 4. **Iceland glacier and ice cave (built, see below).** Follow the Neutrino Sniffer to the beam's source under the ice. The gnome Grumbold Flintwhistle blocks the cave and only lets in someone who beats him in a rock-knowledge battle.
 5. **Gneiss's walking-mountain lair (built, see below).** Gneiss gloats; his map shows the mountain marching on Beth's own pond, to squash the antidote. Beth fills his Rock Cycle Lock and stops the mountain beside the pond, but his cannon starts charging.
-6. **Finale back at the pond.** Count back through the varves (real yearly glacial-lake mud layers) to the Ice Age layer, the one stuff neutrinos can't touch. Core it out and fire the antidote.
+6. **Finale back at the pond (built, see below).** Count back through the varves (real yearly glacial-lake mud layers) to the Ice Age layer, the one stuff neutrinos can't touch. Core it out and fire the antidote.
 
 The first playable slice is stops 1 and 2. It ends on a "To be continued" card.
 
@@ -123,7 +123,20 @@ One room: the control room inside the walking mountain. Built Dec 2026, with `te
 | 2 | Clicks the map screen | "Operation: Squash": a dotted line from Iceland to Beth's pond. Beth works out why: the Ice Age clay under her pond's varves is older than his beam, so it's the antidote, and he means to sit a mountain on it. | Varves are a yearly record; the bottom ones date from the end of the Ice Age. (Neutrino-proof clay is the game's nonsense science.) |
 | 3 | Picks up three rocks | Basalt broken off the columns, a sandstone doorstop, and Gneiss's gneiss paperweight ("a ROCK-trait"). | Basalt columns crack into hexagons as lava cools. |
 | 4 | Uses each rock on the Rock Cycle Lock | A menu: the volcano, layers or squeeze socket. A wrong pick gets the reason; the right one fills it. | Igneous, sedimentary, metamorphic: the rock cycle. |
-| 5 | Pulls the lever | WALK to STOP. The mountain sits down right next to the pond. Gneiss comes back and starts charging his cannon: ten minutes. "To be continued: the finale at the pond." | |
+| 5 | Pulls the lever | WALK to STOP. The mountain sits down right next to the pond. Gneiss comes back and starts charging his cannon: ten minutes. Beth and Bertie slide down the mountain's leg into their garden. | |
+
+## Finale: puzzle chain
+
+Back at the kettle pond (`PondFinale`, the pond's art re-rendered with the walking mountain parked in the field and its cannon aimed at the water). Gneiss stands by the sign calling out the cannon's charge after each step: 10, 30, 60, 90, 100 percent. It is only a countdown in words; nothing ever fires before Beth is ready, so there is no way to lose.
+
+| Step | Player does | Result | Real geology |
+|---|---|---|---|
+| 1 | Clicks the coring rig | Extension rods down to the bottom: a six-metre core, laid out on the logging table. | Coring is how you sample lake mud in order. |
+| 2 | Uses the hand lens on the core | Varves: light summer silt, dark winter mud, one pair a year. Twelve thousand is too many to count, so read the clues. A menu: the black band near the top, the pale band, the grey clay at the bottom. | The black band is ash from Eyjafjallajökull, 2010: 16 varves down (a callback to the ice cave). The pale band is a dry spell. Under the varves is Ice Age clay laid down in meltwater when the ice block melted and made the kettle hole. |
+| 3 | Uses the penknife on the core | Cuts out the Ice Age clay. | Clay holds its shape when squeezed. |
+| 4 | Uses the clay on Bertie | Bertie, "the best bowler in Year Six", bowls it into the cannon as it fires. The beam goes through the clay and comes out blue and calm; rocks stop hopping all over the world. The mountain sits down and becomes a hill ("a GNEISS hill"). The President phones. "Is it lunchtime yet?" "Yes, Bertie." Then the ending card. | |
+
+The ending card's text is `ENDING` in `game/rooms/pond_finale/room_pond_finale.gd`. For now it says "THE END / Merry Christmas, Dr Beth! / Love from all of us x"; the family's own message replaces it.
 
 ## Speech
 
@@ -152,4 +165,4 @@ The cleaner cartoon look is made by scripts, like Paul's Pub Crawl:
 - Family cameos, and whether the world leader is a family cameo.
 - Bertie's catchphrases beyond the rock puns.
 - Music and sound effects.
-- The ending message (written by the family).
+- The ending message (written by the family): replace `ENDING` in `room_pond_finale.gd`.

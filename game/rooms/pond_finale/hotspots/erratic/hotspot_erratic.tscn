@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cjb5xu2mgud6b"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/hotspots/erratic/hotspot_erratic.gd" id="1_851su"]
+
+[node name="Erratic" type="Area2D" unique_id=908390760]
+script = ExtResource("1_851su")
+script_name = "Erratic"
+description = "Erratic"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=574779420]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

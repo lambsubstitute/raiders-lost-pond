@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://ghaynj16o8a2"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/hotspots/pond/hotspot_pond.gd" id="1_5rcds"]
+
+[node name="Pond" type="Area2D" unique_id=486277341]
+script = ExtResource("1_5rcds")
+script_name = "Pond"
+description = "Pond"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1082541632]
+visible = false
+modulate = Color(1, 0, 1, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

@@ -8,7 +8,6 @@ extends GameRoom
 
 const Data := preload('room_lair_state.gd')
 const BETH_START := Vector2(353, 512)  # art/renders/lair.json spots.beth
-const END_TEXT := "TO BE CONTINUED...\n\nNext: the finale at the pond.\nCount back through the varves before the cannon fires!"
 const ROCKS := {  # prop/item -> [Globals flag, lock bit, the right socket, where it was]
 	"Basalt": ["basalt_taken", 1, 0, "A lump of dark rock that's broken off the columns."],
 	"Sandstone": ["sandstone_taken", 2, 1, "He's using a lump of sandstone as a doorstop."],
@@ -77,7 +76,7 @@ func _sync_props() -> void:
 
 func _resume_story() -> void:
 	if Globals.mountain_stopped:
-		await show_end_card(END_TEXT)
+		R.goto_room("PondFinale")  # saved just as the mountain stopped: on to the finale
 	elif not Globals.lair_intro:
 		await arrival()
 	else:
@@ -221,5 +220,6 @@ func pull_lever() -> void:
 	await C.Bertie.say("To the pond! This is getting SEDIMENTAL.")
 	Globals.mountain_stopped = true
 	Globals.autosave()
-	await show_end_card(END_TEXT)
+	await system_text("Beth and Bertie slide down the mountain's leg and land in their own back garden...")
 	G.unblock()
+	R.goto_room("PondFinale")

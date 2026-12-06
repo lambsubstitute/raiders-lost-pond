@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3 uid="uid://nnieccju3k3g"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/room_pond_finale_state.gd" id="1_p3t2i"]
+
+[resource]
+resource_name = "PondFinale"
+script = ExtResource("1_p3t2i")
+script_name = "PondFinale"
+scene = "res://game/rooms/pond_finale/room_pond_finale.tscn"

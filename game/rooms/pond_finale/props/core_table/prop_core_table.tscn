@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ov68e8uhrpx3"]
+
+[ext_resource type="Script" path="res://game/rooms/pond_finale/props/core_table/prop_core_table.gd" id="1_oycjb"]
+[ext_resource type="Texture2D" path="res://game/rooms/pond_finale/props/core_table/core_table.png" id="2_tex"]
+
+[node name="CoreTable" type="Area2D" unique_id=1869001687]
+script = ExtResource("1_oycjb")
+script_name = "CoreTable"
+description = "Core Table"
+cursor = 1
+interaction_polygon = PackedVector2Array()
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1311385351]
+texture = ExtResource("2_tex")
+hframes = 3
+offset = Vector2(0, -40.0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=800840901]
+
+[node name="InteractionPolygon" type="CollisionPolygon2D" parent="." unique_id=1001593013]
+visible = false
+modulate = Color(1, 1, 0, 1)
+polygon = PackedVector2Array(-115, -80, 115, -80, 115, 0, -115, 0)
+
+[node name="ObstaclePolygon" type="NavigationObstacle2D" parent="." unique_id=294224426]
+visible = false
+affect_navigation_mesh = true
+carve_navigation_mesh = true

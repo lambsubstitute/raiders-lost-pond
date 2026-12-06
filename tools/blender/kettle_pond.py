@@ -151,9 +151,39 @@ for i in range(30):  # grass tufts
         continue
     K.cyl("tuft", 0.12, 0.35, (x, y, 0.15), M["reed2"], verts=5, r2=0.0, outline=0.01)
 
-# ------------------------------------------------------------- projection ----
+# ---------------------------------------------------------------- finale ----
+# The same pond for the finale (tools/blender/pond_finale.py sets RLP_FINALE=1), with Dr Gneiss's
+# walking mountain sitting in the field behind, its neutrino cannon aimed at the pond.
+FINALE = os.environ.get("RLP_FINALE") == "1"
 WALK = {"Pond": (-1.6, -1.6), "Reeds": (-6.4, -1.8), "Erratic": (5.4, -1.6), "CoreRig": (1.8, -1.4),
         "Sign": (7.6, -1.6)}
+if FINALE:
+    import math as _m
+    from mathutils import Vector as _V
+    M["mrock"] = K.toon("mrock", (0.40, 0.36, 0.40))
+    M["mrock_dk"] = K.toon("mrock_dk", (0.28, 0.25, 0.29))
+    M["steel"] = K.toon("steel", (0.55, 0.58, 0.62))
+    M["glow"] = K.flat("glow", (0.55, 1.0, 0.75), strength=1.6)
+    MX, MY = 3.0, 24.0  # it has to fit under the top of the frame (about 6.5 m up)
+    mountain = [K.blob("mountain", 3.2, (MX, MY, 4.3), M["mrock"], scale=(1.6, 1.0, 0.8), jitter=0.12, seed=11,
+                       subdiv=2, smooth=False, outline=0.08)]
+    K.blob("snowcap", 1.4, (MX - 0.6, MY, 6.3), M["cloud"], scale=(1.4, 1, 0.35), subdiv=2, outline=0.05)
+    for k, dx in enumerate((-2.6, 2.6)):  # two stumpy legs and big flat feet
+        mountain.append(K.cyl(f"mleg{k}", 0.9, 2.4, (MX + dx, MY, 1.2), M["mrock_dk"], verts=10, outline=0.05))
+        mountain.append(K.blob(f"mfoot{k}", 1.2, (MX + dx, MY - 0.8, 0.25), M["mrock_dk"],
+                               scale=(1.1, 1.5, 0.35), subdiv=2, outline=0.05))
+    base, tip = _V((MX - 1.8, MY - 2.4, 4.4)), _V((MX - 4.2, MY - 6.5, 3.4))  # the cannon, aimed at the pond
+    d = tip - base
+    gun = K.cyl("cannon", 0.55, d.length, tuple((base + tip) / 2), M["steel"], verts=16, outline=0.04)
+    gun.rotation_mode = "QUATERNION"
+    gun.rotation_quaternion = d.to_track_quat("Z", "Y")
+    muzzle = K.cyl("muzzle", 0.7, 0.3, tuple(tip), M["glow"], verts=16, outline=0.04)
+    muzzle.rotation_mode = "QUATERNION"
+    muzzle.rotation_quaternion = d.to_track_quat("Z", "Y")
+    hot["Mountain"] = mountain + [gun, muzzle]
+    WALK["Mountain"] = (4.0, -1.8)
+
+# ------------------------------------------------------------- projection ----
 data = {
     "hotspots": {n: K.bbox_px(*objs) for n, objs in hot.items()},
     "walk_points": {n: [round(v) for v in K.to_px((x, y, 0))] for n, (x, y) in WALK.items()},
@@ -164,8 +194,10 @@ data = {
         "bucket": [round(v) for v in K.to_px((-6.9, 0.3, 0))],
         "beth": [round(v) for v in K.to_px((-2.5, -3.4, 0))],
         "bertie": [round(v) for v in K.to_px((-4.0, -2.4, 0))],
+        "gneiss": [round(v) for v in K.to_px((7.2, -3.0, 0))],
+        "coretable": [round(v) for v in K.to_px((4.4, -1.5, 0))],
     },
     "figure_px": round(K.to_px((0, -3.4, 0))[1] - K.to_px((0, -3.4, 1.7))[1]),
 }
-K.render("kettle_pond", data)
+K.render("pond_finale" if FINALE else "kettle_pond", data)
 print(data)

@@ -24,6 +24,7 @@ const PIIDiaryPage := preload("res://game/inventory_items/diary_page/inventory_i
 const PIIBasalt := preload("res://game/inventory_items/basalt/inventory_item_basalt.gd")
 const PIISandstone := preload("res://game/inventory_items/sandstone/inventory_item_sandstone.gd")
 const PIIGneissRock := preload("res://game/inventory_items/gneiss_rock/inventory_item_gneiss_rock.gd")
+const PIIIceAgeClay := preload("res://game/inventory_items/ice_age_clay/inventory_item_ice_age_clay.gd")
 # ---- classes
 
 # nodes ----
@@ -49,6 +50,7 @@ var DiaryPage: PIIDiaryPage : get = get_DiaryPage
 var Basalt: PIIBasalt : get = get_Basalt
 var Sandstone: PIISandstone : get = get_Sandstone
 var GneissRock: PIIGneissRock : get = get_GneissRock
+var IceAgeClay: PIIIceAgeClay : get = get_IceAgeClay
 # ---- nodes
 
 # functions ----
@@ -74,5 +76,6 @@ func get_DiaryPage() -> PIIDiaryPage: return get_item_instance("DiaryPage")
 func get_Basalt() -> PIIBasalt: return get_item_instance("Basalt")
 func get_Sandstone() -> PIISandstone: return get_item_instance("Sandstone")
 func get_GneissRock() -> PIIGneissRock: return get_item_instance("GneissRock")
+func get_IceAgeClay() -> PIIIceAgeClay: return get_item_instance("IceAgeClay")
 # ---- functions
 
