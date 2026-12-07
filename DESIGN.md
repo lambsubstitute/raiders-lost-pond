@@ -187,7 +187,7 @@ Story
 - [x] 7. A bigger ending: the President turns up in person ("Get me a MEDAL, STAT!"), then a credits roll before the family's message.
 
 Graphics
-- [ ] 8. Beth's, Bertie's and the Curator's real looks.
+- [ ] 8. Beth's, Bertie's and the Curator's real looks. Beth is done (white hair, from a photo). Bertie stays as drawn: the user is happy with it and won't share photos of him, for his privacy, so don't ask. Still open: the Curator.
 - [x] 9. Wasted screen: the bottom third of most rooms is empty floor, and the top 120 px is under the inventory bar (hiding the museum sign, the lair cannon, the icicles). The indoor and glacier cameras now look at z 2.8 instead of 2.0 (everything sits about 58 px lower), the walkable floor stops at y -2.4 so nobody walks off the bottom, and the museum banner hangs lower. The pond keeps its camera: its top is only sky.
 - [x] 10. Room fixes: the glacier is flat (crevasses, blue ice bands, far peaks); the ice cave's exit is a plain white disc and its ash bands float off the wall; the back lab has a bare wall and a stray shadow wedge; the café sign is cut off ("CA"); the lair window's sea is a flat strip and orange bars float on its walls. All fixed in the Blender scripts. The lab gained a deep time chart, a clock, a window on the hills and a rock cycle poster; the lair's bars are now glowing cracks in clear rock. `toon_kit.poly()` draws flat shapes flush on a wall.
 - [x] 11. Gentle movement: pond ripples, volcano smoke, the seismograph needle, the blinking map, steam. `game/ambient.gd` draws them in code over the background (z -9), set per room in its `ROOMS` table in background pixels; GameRoom adds it on ready.
