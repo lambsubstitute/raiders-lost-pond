@@ -39,7 +39,7 @@ def main():
     outlined(d, (640, 150), "RAIDERS OF THE", ImageFont.truetype(FONT, 76), (255, 214, 90))
     outlined(d, (640, 270), "LOST POND", ImageFont.truetype(FONT, 170), (255, 196, 60), stroke=10)
     outlined(d, (640, 385), "A DR BETH ADVENTURE", ImageFont.truetype(FONT2, 34), (255, 245, 225), stroke=5)
-    outlined(d, (640, 640), "Made for Beth, Christmas 2026", ImageFont.truetype(FONT2, 26), (255, 255, 255),
+    outlined(d, (640, 640), "Made for Beth and Bertie, Christmas 2026", ImageFont.truetype(FONT2, 26), (255, 255, 255),
              stroke=4)
     img.alpha_composite(over)
     out = ROOT / "game/rooms/title/props/bg_title.png"
