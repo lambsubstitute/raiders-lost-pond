@@ -28,7 +28,7 @@ DESC = {
     "Fumarole": "Steam vent", "Icicles": "Icicles", "Hatch": "Hatch", "Columns": "Basalt columns",
     "MapScreen": "Map screen", "Window": "Window", "Cannon": "Neutrino cannon", "lair/Desk": "Gneiss's desk", "Mountain": "Walking mountain",
 }
-CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Curator", "grumbold": "Grumbold", "gneiss": "Dr Gneiss"}
+CHARS = {"beth": "Beth", "bertie": "Bertie", "president": "Prime President", "aide": "Aide", "curator": "Inge Lehmann", "grumbold": "Grumbold", "gneiss": "Dr Gneiss"}
 ROOM_CHARS = {"kettle_pond": ["bertie"], "crisis_room": ["president", "aide"],
               "grand_hall": ["bertie", "curator"], "back_lab": ["bertie"],
               "glacier": ["bertie", "grumbold"], "ice_cave": ["bertie"],

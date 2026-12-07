@@ -9,7 +9,7 @@ script_name = "Curator"
 cursor = 8
 interaction_polygon = PackedVector2Array()
 text_color = Color(0.85, 0.7, 1, 1)
-description = "Curator"
+description = "Inge Lehmann"
 flips_when = 2
 
 [node name="ScalingPolygon" type="CollisionPolygon2D" parent="." unique_id=490366]

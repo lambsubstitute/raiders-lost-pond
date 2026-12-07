@@ -212,17 +212,30 @@ def aide_hair(hx, hy, r):
             (hx - r * 0.6, hy - r * 0.2)]
 
 
-def curator_hair(hx, hy, r):
-    return [(hx - r * 1.0, hy - r * 0.15), (hx - r * 0.95, hy + r * 0.8), (hx - r * 0.1, hy + r * 1.12),
-            (hx + r * 0.75, hy + r * 1.0), (hx + r * 1.0, hy + r * 0.7), (hx + r * 0.35, hy + r * 0.72),
-            (hx - r * 0.35, hy + r * 0.35), (hx - r * 0.55, hy - r * 0.25)]
+def lehmann_hair(hx, hy, r):
+    """Inge Lehmann: short, soft, wavy silver hair, swept back, down to the jaw at the back."""
+    return [(hx - r * 1.05, hy - r * 0.75), (hx - r * 1.2, hy - r * 0.1), (hx - r * 1.1, hy + r * 0.6),
+            (hx - r * 0.6, hy + r * 1.12), (hx + r * 0.2, hy + r * 1.22), (hx + r * 0.85, hy + r * 0.98),
+            (hx + r * 1.08, hy + r * 0.55), (hx + r * 0.6, hy + r * 0.66), (hx + r * 0.15, hy + r * 0.5),
+            (hx - r * 0.3, hy + r * 0.2), (hx - r * 0.5, hy - r * 0.35), (hx - r * 0.7, hy - r * 0.8)]
 
 
-def curator_bun(pen, hx, hy, r):
-    """Grey bun with a pencil stuck through it."""
-    pen.capsule((hx - r * 1.35, hy + r * 1.05), (hx - r * 0.55, hy + r * 1.5), r * 0.12, rgb("#f2c84b"))
-    pen.ellipse((hx - r * 0.85, hy + r * 1.05), r * 0.42, r * 0.38, rgb("#b9b5b0"))
-    pen.arc((hx - r * 0.85, hy + r * 1.05), r * 0.22, r * 0.2, 200, 340, 0.004, rgb("#8f8a85"))
+def lehmann_waves(pen, hx, hy, r):
+    """Soft waves in Inge Lehmann's hair."""
+    for cx, cy, a0, a1 in ((-0.55, 0.55, 20, 160), (0.15, 0.8, 20, 150), (-0.85, -0.1, 70, 200)):
+        pen.arc((hx + r * cx, hy + r * cy), r * 0.35, r * 0.22, a0, a1, 0.006, rgb("#a8a39b"))
+
+
+def oat_box(pen, hand):
+    """One of the oatmeal boxes Inge Lehmann kept her earthquake record cards in."""
+    x, y = hand[0] + 0.03, hand[1]
+    for k in range(3):  # record cards poking out of the top
+        pen.poly([(x - 0.03 + k * 0.03, y + 0.14), (x - 0.008 + k * 0.03, y + 0.14),
+                  (x - 0.008 + k * 0.03, y + 0.09), (x - 0.03 + k * 0.03, y + 0.09)], rgb("#fbf7ec"))
+    pen.poly([(x - 0.045, y + 0.1), (x + 0.07, y + 0.1), (x + 0.07, y - 0.07), (x - 0.045, y - 0.07)],
+             rgb("#e0a640"))
+    pen.poly([(x - 0.045, y + 0.035), (x + 0.07, y + 0.035), (x + 0.07, y - 0.015), (x - 0.045, y - 0.015)],
+             rgb("#c0392b"), ink=False)
 
 
 def gnome_hat_and_beard(pen, hx, hy, r):
@@ -301,11 +314,11 @@ LOOKS = {
         trousers=rgb("#4a2a5a"), trousers_dark=rgb("#3a2048"), shoe=rgb("#151515"),
         hair_top=gneiss_hair, hat=gneiss_goggles, head=0.1, torso_w=0.18,
     ),
-    "curator": dict(  # cameo slot: placeholder look until the family picks someone
-        skin=rgb("#f1c9ad"), skin_dark=rgb("#d8ab8d"), hair=rgb("#b9b5b0"), brow=rgb("#8f8a85"),
-        top=rgb("#8a6a3f"), sleeve=rgb("#8a6a3f"), sleeve_dark=rgb("#735733"), tie=rgb("#2f6b4f"),
-        trousers=rgb("#4f5a3a"), trousers_dark=rgb("#414a30"), shoe=rgb("#3a2a1c"),
-        hair_top=curator_hair, hat=curator_bun, glasses=True, head=0.1, torso_w=0.17,
+    "curator": dict(  # Inge Lehmann, Danish seismologist: silver hair, dark blue dress, an oatmeal box of cards
+        skin=rgb("#f3cdb4"), skin_dark=rgb("#d9af93"), hair=rgb("#d9d6d0"), brow=rgb("#a8a39b"),
+        top=rgb("#2f3d63"), sleeve=rgb("#2f3d63"), sleeve_dark=rgb("#25314f"), tie=None, belt=None,
+        trousers=rgb("#2f3d63"), trousers_dark=rgb("#25314f"), shoe=rgb("#2a1c14"),
+        hair_top=lehmann_hair, hat=lehmann_waves, head=0.102, torso_w=0.17, prop_in_hand=oat_box,
     ),
 }
 HEIGHTS = {"beth": 200, "bertie": 150, "president": 205, "aide": 196, "curator": 192, "grumbold": 100, "gneiss": 196}

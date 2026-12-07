@@ -27,7 +27,8 @@ THE PRIME PRESIDENT OF EARTH
 
 THE AIDE
 
-THE CURATOR
+DR INGE LEHMANN
+seismologist, who found the Earth's inner core
 
 GRUMBOLD FLINTWHISTLE
 guardian of the ice cave, aged 412

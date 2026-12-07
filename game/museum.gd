@@ -14,7 +14,7 @@ const TOOLS := ["Coin", "Penknife"]
 
 const DESCRIBE := {
 	"Coin": ["Bertie's emergency banana money. Copper: hardness about three and a half."],
-	"Penknife": ["The Curator's penknife. Steel: hardness about five and a half."],
+	"Penknife": ["Dr Lehmann's penknife. Steel: hardness about five and a half."],
 	"CrystalMilky": ["A milky, pearly crystal. No label. I'll have to test it."],
 	"CrystalPurple": ["A purple crystal, sort of cube-shaped. Colour can fool you, though. Test, don't guess."],
 	"CrystalClear": ["A clear, glassy crystal. Glass is glassy too. I'll test it."],

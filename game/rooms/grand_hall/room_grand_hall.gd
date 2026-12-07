@@ -30,7 +30,7 @@ const LOOKS := {
 		"B:Look at it go! That's what I call FOSSIL-ISING the dance floor."],
 	"MohsCase": [],
 	"Shutter": ["A steel security shutter, right over the lab door. 'LOCKED'.",
-		"The Curator said it lifts when the Mohs display is complete."],
+		"Dr Lehmann said it lifts when the Mohs display is complete."],
 	"LabDoor": [],
 }
 
@@ -99,7 +99,13 @@ func arrival() -> void:
 	await C.player.say("It's an ichthyosaur, Bertie. A sea reptile, not a dinosaur. ...But yes. It's dancing.")
 	await C.Curator.say("Oh, thank goodness. Are you the geologist?")
 	await C.player.say("Dr Beth Andrews, Earth Heritage Trust. And this is Bertie.")
-	await C.Curator.say("THE Beth Andrews? I came to your 'Stories in Deep Time' talk! Oh, what a relief.")
+	await C.Bertie.say("Who are YOU?")
+	await C.Curator.say("Inge Lehmann. Seismologist, from Copenhagen. I look after this museum.")
+	await C.player.say("THE Inge Lehmann? You found the Earth's inner core! From earthquake waves that shouldn't have been there!")
+	await C.Curator.say("In 1936. I called the paper 'P prime'. Just that. Two characters long.")
+	await C.Bertie.say("Aren't you a bit... historical?")
+	await C.Curator.say("The rocks woke up this morning, young man. Why not a seismologist?")
+	await C.Curator.say("And Dr Andrews, I came to your 'Stories in Deep Time' talk. Lovely. So many layers.")
 	await C.player.say("What happened here?")
 	await C.Curator.say("At nine o'clock this morning everything started hopping. The Mohs hardness display burst open...")
 	await C.Curator.say("...and the security shutter slammed down over the lab door. It won't lift until all ten minerals are back in the case.")

@@ -59,7 +59,7 @@ Flavour objects: the glacial erratic boulder, the coring rig, the nature-reserve
 
 The helicopter drops Beth and Bertie on the roof of the Grand Museum of Geology (a made-up museum). Inside, the neutrinos have got at the exhibits. Two rooms: the **Grand Hall** and the **Back Lab** behind it. About 12 to 15 minutes. As on the pond, every puzzle is real geology; only the Sniffer is nonsense.
 
-**New cast:** the Curator, who is hiding behind the reception desk (a family cameo slot; name and look still to choose).
+**New cast:** the Curator, who is hiding behind the reception desk. She is Inge Lehmann (1888-1993), the Danish seismologist who found the Earth's solid inner core in 1936 (the user's choice). Her 1936 paper was titled just "P′", and she kept her earthquake record cards in oatmeal boxes, so she carries one. Silver hair, dark blue dress. Bertie asks if she isn't "a bit historical"; she says the rocks woke up this morning, so why not a seismologist. In code she is still `Curator` (node, script_name, `C.Curator`); only the name on screen, her lines and her look changed. She's in the credits by name.
 
 **What Beth learns:** Dr Igneous Gneiss used to work here, until he was sacked for zapping the gift shop with a home-made neutrino gun. He left behind his Neutrino Sniffer, which can track the beam.
 
@@ -84,7 +84,7 @@ The helicopter drops Beth and Bertie on the roof of the Grand Museum of Geology 
 
 **Why this works for Beth:** she knows all of this for real, so it should feel like showing off, not homework. The Mohs and calcite tests are things a geologist does in their first year, and Iceland spar links the clue to the next level.
 
-**Built** (Dec 2026): both rooms, the Curator (placeholder tweed look), the chain above, hints for every step and `tests/museum_test.gd`. The café is a corner of the hall. **Still to decide:** the Curator cameo (who, and what they look like).
+**Built** (Dec 2026): both rooms, the Curator (placeholder tweed look), the chain above, hints for every step and `tests/museum_test.gd`. The café is a corner of the hall. The Curator cameo is Inge Lehmann (see New cast).
 
 ## Iceland: the rock-knowledge battle
 
@@ -187,7 +187,7 @@ Story
 - [x] 7. A bigger ending: the President turns up in person ("Get me a MEDAL, STAT!"), then a credits roll before the family's message.
 
 Graphics
-- [ ] 8. Beth's, Bertie's and the Curator's real looks. Beth is done (white hair, from a photo). Bertie stays as drawn: the user is happy with it and won't share photos of him, for his privacy, so don't ask. Still open: the Curator.
+- [x] 8. Beth's, Bertie's and the Curator's real looks. Beth is done (white hair, from a photo). Bertie stays as drawn: the user is happy with it and won't share photos of him, for his privacy, so don't ask. The Curator is Inge Lehmann (done).
 - [x] 9. Wasted screen: the bottom third of most rooms is empty floor, and the top 120 px is under the inventory bar (hiding the museum sign, the lair cannon, the icicles). The indoor and glacier cameras now look at z 2.8 instead of 2.0 (everything sits about 58 px lower), the walkable floor stops at y -2.4 so nobody walks off the bottom, and the museum banner hangs lower. The pond keeps its camera: its top is only sky.
 - [x] 10. Room fixes: the glacier is flat (crevasses, blue ice bands, far peaks); the ice cave's exit is a plain white disc and its ash bands float off the wall; the back lab has a bare wall and a stray shadow wedge; the café sign is cut off ("CA"); the lair window's sea is a flat strip and orange bars float on its walls. All fixed in the Blender scripts. The lab gained a deep time chart, a clock, a window on the hills and a rock cycle poster; the lair's bars are now glowing cracks in clear rock. `toon_kit.poly()` draws flat shapes flush on a wall.
 - [x] 11. Gentle movement: pond ripples, volcano smoke, the seismograph needle, the blinking map, steam. `game/ambient.gd` draws them in code over the background (z -9), set per room in its `ROOMS` table in background pixels; GameRoom adds it on ready.

@@ -35,13 +35,13 @@ const HINTS := {
 		"The streak test! Click the pebble, then click the streak plate.",
 	],
 	"crystals": [
-		"The Curator said three crystals hopped off. They must be in here somewhere.",
+		"Dr Lehmann said three crystals hopped off. They must be in here somewhere.",
 		"I saw something shiny by the big purple rock. And the gift shop pencils are wobbling.",
 		"Look by the geode, in the gift shop's pencil pot, and in the big plant pot!",
 	],
 	"test": [
 		"Mum, you always say test, don't guess.",
-		"Try scratching them with my coin. Or the Curator's penknife.",
+		"Try scratching them with my coin. Or Dr Lehmann's penknife.",
 		"Click my coin, then click a crystal in your bag. If the coin can't scratch it, try the penknife.",
 	],
 	"case": [
@@ -106,7 +106,7 @@ const HINTS := {
 	],
 	"cut": [
 		"We need that grey clay out of the tube. Have you got something sharp?",
-		"Use the Curator's penknife on the core on the table!",
+		"Use Dr Lehmann's penknife on the core on the table!",
 	],
 	"bowl": [
 		"The cannon's way up high. Someone with a really good throwing arm could get the clay in...",
