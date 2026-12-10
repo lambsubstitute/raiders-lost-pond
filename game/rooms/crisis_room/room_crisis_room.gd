@@ -48,7 +48,7 @@ func play_cold_open() -> void:
 	await C.President.say("Then get me a geologist, STAT!")
 	await C.Aide.say("Which geologist, sir?")
 	await C.President.say("The best one there is! Someone who knows rocks, ice AND mud!")
-	await C.Aide.say("There's only one, sir. Dr Beth Andrews, of the Earth Heritage Trust.")
+	await C.Aide.say("There's only one, sir. Dr Beth Andrews.")
 	await C.Aide.say("She knows every Ice Age pond in Herefordshire. And every boulder in Birmingham.")
 	await C.President.say("Ponds?! ...Perfect. Find her.")
 	await E.wait(0.4)

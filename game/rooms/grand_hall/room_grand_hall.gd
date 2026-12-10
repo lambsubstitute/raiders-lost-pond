@@ -98,7 +98,7 @@ func arrival() -> void:
 	await C.Bertie.say("Mum. That dinosaur is DANCING.")
 	await C.player.say("It's an ichthyosaur, Bertie. A sea reptile, not a dinosaur. ...But yes. It's dancing.")
 	await C.Curator.say("Oh, thank goodness. Are you the geologist?")
-	await C.player.say("Dr Beth Andrews, Earth Heritage Trust. And this is Bertie.")
+	await C.player.say("Dr Beth Andrews, geologist. And this is Bertie.")
 	await C.Bertie.say("Who are YOU?")
 	await C.Curator.say("Inge Lehmann. Seismologist, from Copenhagen. I look after this museum.")
 	await C.player.say("THE Inge Lehmann? You found the Earth's inner core! From earthquake waves that shouldn't have been there!")

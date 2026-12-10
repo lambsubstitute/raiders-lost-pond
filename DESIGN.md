@@ -11,7 +11,7 @@ A point-and-click comedy adventure made for Beth (a geologist who studies glacia
 
 ## Beth's real work (for personal touches)
 
-Beth Andrews is a geoconservation specialist with the Herefordshire and Worcestershire Earth Heritage Trust (outreach, and now a trustee and director). She records, protects and explains local geological heritage across the West Midlands: interpretation panels, public talks (such as "Stories in Deep Time"), Herefordshire's Ice Age landscapes and Ice Age ponds, the Malvern Hills quarries, and the Birmingham Erratic Boulders Project. The game nods to these: Gneiss is squashing a protected Ice Age pond (her job is protecting it), the erratic lines mention Birmingham's boulders, the mountain marches past the Malverns, the Curator has been to her talk, and at the end she promises an interpretation panel for Herefordshire's newest hill.
+Beth Andrews is a geoconservation specialist in Herefordshire and Worcestershire (she no longer works for the Earth Heritage Trust, so the game never names it). She records, protects and explains local geological heritage across the West Midlands: interpretation panels, public talks (such as "Stories in Deep Time"), Herefordshire's Ice Age landscapes and Ice Age ponds, the Malvern Hills quarries, and the Birmingham Erratic Boulders Project. The game nods to these: Gneiss is squashing a protected Ice Age pond (her job is protecting it), the erratic lines mention Birmingham's boulders, the mountain marches past the Malverns, the Curator has been to her talk, and at the end she promises an interpretation panel for Herefordshire's newest hill.
 
 ## Cast
 

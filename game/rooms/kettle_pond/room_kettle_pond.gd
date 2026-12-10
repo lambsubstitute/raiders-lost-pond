@@ -101,7 +101,7 @@ func streak_test() -> void:
 func phone_call() -> void:
 	await E.wait(0.4)
 	await system_text("Bring-bring! Bring-bring!")
-	await C.player.say("Hello? Beth Andrews, Earth Heritage Trust.")
+	await C.player.say("Hello? Beth Andrews, geologist.")
 	await system_text("PRIME PRESIDENT: Dr Beth? This is the Prime President of Earth. Rocks are hopping in forty-seven countries!")
 	await C.player.say("Forty-eight, sir. One of them's in my satchel.")
 	await system_text("PRIME PRESIDENT: Then you're our geologist! A helicopter is on its way.")
