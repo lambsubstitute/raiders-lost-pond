@@ -8,6 +8,10 @@ extends Control
 ## in Project Settings > Popochiu > GUI.
 @export var input_zone_height := 0
 
+## How many add/remove/replace animations are running. Each blocks the GUI while it plays, and
+## GameRoom.system_text waits for them so it doesn't mistake that for a cutscene's block.
+static var animating := 0
+
 var is_disabled := false
 var tween: Tween = null
 
@@ -98,20 +102,24 @@ func _input(event: InputEvent) -> void:
 func _on_item_added(item: PopochiuInventoryItem, character: PopochiuCharacter) -> void:
 	if character != PopochiuUtils.c.player: return
 
+	animating += 1
 	PopochiuUtils.g.block()
 	await show_item(item)
 	PopochiuUtils.i.item_add_done.emit(item, character)
 	PopochiuUtils.g.unblock(true)
+	animating -= 1
 
 
 # Called when [param item] is removed from [param character]'s inventory.
 func _on_item_removed(item: PopochiuInventoryItem, character: PopochiuCharacter) -> void:
 	if character != PopochiuUtils.c.player: return
 
+	animating += 1
 	PopochiuUtils.g.block()
 	await hide_item(item)
 	PopochiuUtils.i.item_remove_done.emit(item, character)
 	PopochiuUtils.g.unblock()
+	animating -= 1
 
 
 # Called when [param item] is replaced in [param character]'s inventory by [param new_item].
@@ -120,10 +128,12 @@ func _on_item_replaced(
 ) -> void:
 	if character != PopochiuUtils.c.player: return
 
+	animating += 1
 	PopochiuUtils.g.block()
 	await swap_item(item, new_item)
 	PopochiuUtils.i.item_replace_done.emit()
 	PopochiuUtils.g.unblock()
+	animating -= 1
 
 
 # Repopulates the bar when the player character changes.

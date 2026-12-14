@@ -12,6 +12,9 @@ extends PopochiuRoom
 ## landed between two lines made Beth wander off. Blocked means blocked here.
 
 
+const InventoryBar := preload("res://game/gui/templates/simple_click/components/simple_click_bar/simple_click_bar.gd")
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_READY and not Engine.is_editor_hint():
 		Ambient.add_to(self)
@@ -20,14 +23,16 @@ func _notification(what: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if G.is_blocked:
 		return
-	if I.active and PopochiuUtils.is_click_pressed(event) and _clickable_under_mouse():
+	if I.active and PopochiuUtils.is_click_pressed(event) and _clickable_under_mouse(event):
 		return
 	super(event)
 
 
-func _clickable_under_mouse() -> bool:
+## Uses the click's own position, not the system mouse: they can differ (input pushed by the
+## tests, and perhaps touch screens).
+func _clickable_under_mouse(event: InputEvent) -> bool:
 	var q := PhysicsPointQueryParameters2D.new()
-	q.position = get_global_mouse_position()
+	q.position = get_canvas_transform().affine_inverse() * (event as InputEventMouse).position
 	q.collide_with_areas = true
 	q.collide_with_bodies = false
 	for hit in get_world_2d().direct_space_state.intersect_point(q, 16):
@@ -168,7 +173,11 @@ func choose(options: Array, prompt := "") -> int:
 
 ## G.show_system_text, but a cutscene stays blocked: Popochiu unblocks the GUI when a system
 ## text closes, so a click in the middle of a cutscene could walk Beth off.
+## The inventory bar also blocks the GUI while an item slides in or out. That isn't a cutscene,
+## so wait for it first: re-blocking after it left the game stuck (the third rock in the lair).
 func system_text(msg: String) -> void:
+	while InventoryBar.animating > 0:
+		await get_tree().process_frame
 	var was_blocked := G.is_blocked
 	Sound.from_text(msg)
 	await G.show_system_text(msg)

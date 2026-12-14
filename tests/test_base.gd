@@ -7,6 +7,7 @@ var checks := 0
 
 
 func _ready() -> void:
+	AudioServer.set_bus_mute(0, true)  # silent test runs; the players still play, so sound checks work
 	await get_tree().create_timer(1.0).timeout
 	await run()
 	print("[result] %d checks, %d failed" % [checks, failures])
@@ -22,9 +23,17 @@ func _process(_delta: float) -> void:
 	for n in get_tree().root.find_children("*", "PopochiuDialogText", true, false):
 		if n.modulate.a > 0.0 and n._is_waiting_input:
 			n.disappear()
+	# System texts stay up a few frames, as for a player reading them: closing one in the frame it
+	# opened hid a bug where the game stayed blocked after the lair's "CLUNK!".
 	for n in get_tree().root.find_children("SystemText*", "", true, false):
 		if n is CanvasItem and n.visible and n.has_method("close"):
-			n.close()
+			var frames: int = n.get_meta("rlp_frames_up", 0) + 1
+			n.set_meta("rlp_frames_up", frames)
+			if frames > 5:
+				n.set_meta("rlp_frames_up", 0)
+				n.close()
+		elif n is CanvasItem:
+			n.set_meta("rlp_frames_up", 0)
 
 
 func check(cond: bool, what: String) -> void:
