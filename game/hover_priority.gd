@@ -6,9 +6,26 @@ extends Node
 ## tray), which was then nearly impossible to click. Things sit on top of bigger things, so the
 ## smaller interaction area wins.
 
+## Sorting once a frame wasn't enough: a quick tap enters both clickables and clicks in the same
+## physics pass, so the desk took the click before the sort (the gneiss paperweight in the lair).
+## Each clickable now sorts the stack straight after Popochiu adds it, before the click arrives.
+func _ready() -> void:
+	get_tree().node_added.connect(_on_node_added)
+
+
+func _on_node_added(node: Node) -> void:
+	if node is PopochiuClickable:
+		# connect after Popochiu's own handler, which it connects in _ready
+		node.ready.connect(func(): node.mouse_entered.connect(_sort), CONNECT_ONE_SHOT)
+
+
 ## Popochiu adds an overlapping clickable to the bottom of its hover stack without telling anyone,
-## so the stack is checked every frame (it rarely holds more than two).
+## so the stack is also checked every frame (it rarely holds more than two).
 func _process(_delta: float) -> void:
+	_sort()
+
+
+func _sort() -> void:
 	var queue: Array = E._hovered_queue
 	if queue.size() < 2:
 		return
